@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3E2F63">
+<title>115 改裝專案</title>
+<style>
+:root{
+  --p:#5B3F8C; --pl:#EEE8F6; --pbg:#F6F4FA;
+  --blue:#1F3A5F; --bluel:#E6EDF6; --green:#2E6F5E; --greenl:#E3F1E8; --purple:#5B3F8C; --purplel:#EEE8F6;
+  --ok:#2E6F5E; --okb:#E3F1E8; --warn:#B4540B; --warnb:#FCE9DA; --bad:#C00000; --badb:#FBE0E0;
+  --fg:#1F2330; --mut:#6B7280; --line:#E6E2EE; --r:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--pbg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:15px;line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:0 14px 120px}
+header.top{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#3E2F63,#5B3F8C);color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 16px 0;box-shadow:0 2px 12px rgba(40,20,80,.2)}
+.top-row{display:flex;align-items:center;gap:10px;max-width:900px;margin:0 auto}
+.top-row h1{font-size:18px;margin:0;flex:1;font-weight:700;letter-spacing:.5px}
+.top-row small{display:block;font-size:11px;font-weight:400;opacity:.75}
+.icon-btn{background:rgba(255,255,255,.16);border:0;color:#fff;width:38px;height:38px;border-radius:10px;font-size:18px;cursor:pointer}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0;max-width:900px;margin:0 auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;border-radius:999px;padding:7px 16px;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;white-space:nowrap}
+.tab.on{background:#fff;color:var(--p);font-weight:700}
+.card{background:#fff;border-radius:var(--r);border:1px solid var(--line);padding:16px;margin-top:14px}
+h2.sec{font-size:15px;margin:22px 2px 0;color:var(--mut);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.kpi .l{font-size:12px;color:var(--mut)}
+.kpi .v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.kpi .v.bad{color:var(--bad)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin-top:12px}
+.proj{cursor:pointer;margin-top:0;transition:box-shadow .15s}
+.proj:hover{box-shadow:0 4px 16px rgba(60,30,100,.1)}
+.proj.closed{opacity:.55}
+.sum-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sum-name{font-size:17px;font-weight:700}
+.sum-meta{color:var(--mut);font-size:13px}
+.count{font-size:20px;font-weight:700;color:var(--p);white-space:nowrap}
+.count.late{color:var(--bad)}
+.count.fix{color:#B4540B;font-size:15px;background:#FFF1E3;border-radius:999px;padding:3px 12px}
+.bars{display:grid;gap:8px;margin-top:12px}
+.bar-row{display:grid;grid-template-columns:4.2em 1fr auto;gap:10px;align-items:center;font-size:13px}
+.bar{height:9px;border-radius:9px;background:#EFEDF3;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px}
+.bar-v{color:var(--mut);font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:12px;padding:2px 9px;border-radius:999px;background:#F1F1F4;color:var(--mut);white-space:nowrap}
+.chip.ok{background:var(--okb);color:var(--ok)}
+.chip.warn{background:var(--warnb);color:var(--warn)}
+.chip.bad{background:var(--badb);color:var(--bad)}
+.chip b{font-weight:600}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px 14px;margin-top:12px;font-size:13px}
+.info-grid .l{color:var(--mut);font-size:12px}
+.contacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.contact{font-size:12px;background:var(--pbg);border:1px solid var(--line);border-radius:8px;padding:3px 8px}
+.contact span{color:var(--mut);margin-right:4px}
+.toolbar{display:flex;gap:8px;margin-top:14px;overflow-x:auto;align-items:center}
+.fbtn{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px}
+.fbtn.on{background:var(--p);border-color:var(--p);color:#fff}
+.addbtn{flex:none;margin-left:auto;border:0;background:var(--p);color:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600}
+.stage-h{margin:20px 2px 0;font-size:13px;color:var(--mut);font-weight:700;letter-spacing:1px}
+.item{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-top:10px}
+.item.attn{border-left:4px solid var(--bad)}
+.it-head{display:flex;gap:10px;align-items:flex-start}
+.no{flex:none;min-width:38px;height:28px;padding:0 8px;border-radius:8px;background:var(--pl);color:var(--p);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.it-name{font-weight:700;font-size:16px}
+.it-sub{color:var(--mut);font-size:12px}
+.note{margin-top:8px;font-size:13px;color:#4B5060;white-space:pre-line;background:#FAFAFC;border-radius:8px;padding:6px 10px}
+.blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:10px}
+.blk{border-radius:10px;padding:8px 10px;font-size:13px}
+.blk h4{margin:0 0 4px;font-size:12px;letter-spacing:.5px}
+.blk.d{background:var(--bluel)} .blk.d h4{color:var(--blue)}
+.blk.b{background:var(--greenl)} .blk.b h4{color:var(--green)}
+.blk.a{background:var(--purplel)} .blk.a h4{color:var(--purple)}
+.blk .row{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.blk .chip{background:#fff}
+.blk .chip.ok{background:#fff;color:var(--ok)} .blk .chip.warn{background:#fff;color:var(--warn)} .blk .chip.bad{background:var(--bad);color:#fff}
+.blk .t{color:#3B3F4C}
+.blk .txt{margin-top:4px;white-space:pre-line;color:#3B3F4C}
+.blk .txt.bad{color:#8A1010}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px;margin-top:10px}
+.thumb{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#E9E6EF;border:0;padding:0;cursor:zoom-in}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .more{position:absolute;inset:0;background:rgba(30,20,50,.55);color:#fff;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center}
+.acts{display:flex;gap:8px;margin-top:12px}
+.btn{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600;font-size:14px}
+.btn.main{background:var(--p);border-color:var(--p);color:#fff}
+.btn:disabled{opacity:.5}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(10,8,16,.96);display:none;flex-direction:column;touch-action:none}
+.lb.on{display:flex}
+.lb-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;color:#fff}
+.lb-count{font-size:14px;opacity:.85}
+.lb-close{flex:none;background:rgba(255,255,255,.14);border:0;color:#fff;width:40px;height:40px;border-radius:50%;font-size:22px;cursor:pointer}
+.lb-stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;transition:opacity .15s;user-select:none;-webkit-user-drag:none}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.14);border:0;color:#fff;width:46px;height:46px;border-radius:50%;font-size:24px;cursor:pointer}
+.lb-prev{left:10px}.lb-next{right:10px}
+.lb-cap{color:#ddd;font-size:13px;padding:10px 16px calc(env(safe-area-inset-bottom) + 14px);text-align:center;min-height:48px}
+.spin{position:absolute;width:34px;height:34px;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* sheet */
+.mask{position:fixed;inset:0;background:rgba(20,10,40,.45);z-index:80;display:none;align-items:flex-end;justify-content:center}
+.mask.on{display:flex}
+.sheet{background:#fff;width:100%;max-width:600px;border-radius:18px 18px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom) + 16px);max-height:92vh;overflow:auto}
+.sheet h3{margin:0 0 4px;font-size:17px}
+.sheet .sub{color:var(--mut);font-size:13px;margin-bottom:6px}
+.grp{border-radius:12px;padding:10px 12px 12px;margin-top:12px}
+.grp.i{background:#F7F7FA}.grp.d{background:var(--bluel)}.grp.b{background:var(--greenl)}.grp.a{background:var(--purplel)}
+.grp h4{margin:0;font-size:13px}
+.grp.d h4{color:var(--blue)}.grp.b h4{color:var(--green)}.grp.a h4{color:var(--purple)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
+.fld input,.fld select{min-width:0;max-width:100%}
+.fld input[type=date]{-webkit-appearance:none;appearance:none;min-height:42px}
+.fld{margin-top:10px}
+.fld label{display:block;font-size:12px;color:var(--mut);margin-bottom:3px}
+.fld input,.fld select,.fld textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff;font-size:16px}
+.fld textarea{min-height:64px;resize:vertical}
+.chk{display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:600}
+.chk input{width:20px;height:20px}
+.prev{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px;margin-top:8px}
+.prev img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.pick{display:flex;align-items:center;justify-content:center;gap:8px;border:2px dashed #C9BCE0;border-radius:12px;padding:18px;color:var(--p);font-weight:700;cursor:pointer;background:var(--pbg);margin-top:8px}
+.sheet .acts{position:sticky;bottom:-16px;background:#fff;padding:12px 0 4px;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:200;display:none;max-width:90vw;text-align:center}
+.toast.on{display:block}
+@media (min-width:700px){ .thumbs{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))} }
+.adminbar{display:none;background:#FFF6D6;color:#7A5B00;font-size:13px;text-align:center;padding:6px 10px}
+body.admin .adminbar{display:block}
+.icon-btn.on{background:#FFD866;color:#3E2F63}
+.lb-del{flex:none;margin-left:auto;background:rgba(255,80,80,.25);border:0;color:#fff;border-radius:999px;padding:8px 14px;cursor:pointer}
+.danger{color:var(--bad) !important;border-color:#F1C4C4 !important}
+.headbtns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.ro{color:var(--mut);font-size:12px;margin-top:6px}
+.units{display:flex;gap:0;max-width:900px;margin:12px auto 0;background:rgba(0,0,0,.18);border-radius:12px;padding:3px;overflow-x:auto}
+body.wide .units{max-width:1500px}
+.unit{flex:1;border:0;background:none;color:rgba(255,255,255,.8);padding:7px 10px;border-radius:9px;cursor:pointer;white-space:nowrap;font-weight:600;font-size:14px}
+.unit.on{background:#fff;color:var(--p)}
+.unit small{opacity:.7;font-weight:400;margin-left:3px}
+.ubadge{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;margin-right:6px;vertical-align:2px;color:#fff}
+.u-佳瑪{background:#D9822B}.u-艾瑪特{background:#5B3F8C}.u-JCPARK{background:#2E7D9A}.u-未分類{background:#8A94A3}
+h2.unit-h{display:flex;align-items:center;gap:8px;font-size:16px;margin:26px 2px 0;color:var(--fg)}
+/* 分區線、收合、上方捲軸 */
+table.grid th.gs,table.grid td.gs{border-left:2px solid #B9B0CC}
+.gh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.gtog{border:0;background:rgba(255,255,255,.22);color:#fff;border-radius:6px;width:24px;height:22px;cursor:pointer;font-size:12px;line-height:1}
+.gtog:hover{background:rgba(255,255,255,.4)}
+.topscroll{overflow-x:auto;overflow-y:hidden;height:16px;margin-top:12px;border-radius:8px;background:#ECE8F3}
+.topscroll>div{height:1px}
+.topscroll+.tblwrap{margin-top:4px}
+td.ed{cursor:text;position:relative}
+td.ed:hover{outline:2px solid rgba(91,63,140,.35);outline-offset:-2px}
+td.ed:hover::after{content:'✎';position:absolute;right:4px;top:3px;font-size:11px;color:var(--p);opacity:.6}
+td.editing{outline:2px solid var(--p) !important;outline-offset:-2px;background:#fff !important}
+td.editing::after{display:none}
+td.saving{opacity:.6}
+.cell-ed{width:100%;min-width:120px;border:1px solid var(--line);border-radius:6px;padding:5px 6px;font-size:13px;background:#fff}
+textarea.cell-ed{min-width:200px;resize:vertical}
+.ibtn.plus{background:transparent;border:1px dashed #C9BCE0;color:var(--p);padding:4px 8px}
+.ibtn.plus:hover{background:rgba(91,63,140,.06)}
+.ibtn.plus.re{border-color:#E9B98A;color:#B4540B}
+.ibtn.plus.re:hover{background:rgba(180,84,11,.06)}
+/* 表格模式 */
+body.wide .wrap{max-width:1500px}
+body.wide header.top .top-row, body.wide .tabs{max-width:1500px}
+.vtog{flex:none;display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.vtog button{border:0;background:none;padding:6px 12px;cursor:pointer;font-size:14px}
+.vtog button.on{background:var(--fg);color:#fff}
+.tblwrap{margin-top:12px;overflow:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff;max-height:calc(100vh - 150px)}
+table.grid{border-collapse:separate;border-spacing:0;width:100%;min-width:1180px;font-size:13px}
+table.grid th,table.grid td{padding:8px 10px;border-bottom:1px solid #EEEBF3;vertical-align:top;text-align:left}
+table.grid thead th{position:sticky;z-index:2;background:#fff;font-weight:700;white-space:nowrap}
+table.grid thead tr.g th{top:0;color:#fff;font-size:12px;letter-spacing:1px;padding:6px 10px}
+table.grid thead tr.c th{top:30px;font-size:12px;color:var(--mut);border-bottom:2px solid var(--line)}
+th.gr{background:#B4540B !important}td.cr{background:#FFF7EE}
+.blk.r{background:#FFF1E3}.blk.r h4{color:#B4540B}.grp.r{background:#FFF1E3}.grp.r h4{color:#B4540B}
+th.gi{background:#6B7280 !important}th.gd{background:var(--blue) !important}th.gb{background:var(--green) !important}th.ga{background:var(--purple) !important}th.gp{background:#3E2F63 !important}
+td.cd{background:#F6F8FC}td.cb{background:#F5FAF7}td.ca{background:#FAF8FD}
+tr.stage td{background:#F3F1F7;font-weight:700;color:var(--mut);font-size:12px;letter-spacing:1px;padding:5px 10px}
+tr.attn td:first-child{box-shadow:inset 4px 0 0 var(--bad)}
+table.grid tbody tr:hover td{background-image:linear-gradient(rgba(91,63,140,.05),rgba(91,63,140,.05))}
+table.grid td{white-space:nowrap}
+table.grid td .chips{flex-wrap:nowrap}
+.c-no{font-weight:700;color:var(--p);white-space:nowrap}
+body.wide .info-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+body.wide .bars{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+table.grid td.c-no,table.grid thead tr.c th:nth-child(1){position:sticky;left:0;min-width:58px;max-width:58px;width:58px}
+table.grid td.c-name,table.grid thead tr.c th:nth-child(2){position:sticky;left:58px;box-shadow:inset -1px 0 0 #E2DDEA}
+table.grid td.c-no,table.grid td.c-name{z-index:1;background:#fff}
+table.grid thead tr.c th:nth-child(1),table.grid thead tr.c th:nth-child(2){z-index:3}
+table.grid thead tr.g th:first-child{position:sticky;left:0;z-index:3}
+tr.stage .stk{position:sticky;left:10px}
+tr.attn td.c-no{box-shadow:inset 4px 0 0 var(--bad)}
+.c-name{font-weight:700;min-width:120px}
+.c-name small{display:block;font-weight:400;color:var(--mut)}
+table.grid td.c-txt,table.grid td.c-name{white-space:pre-line;min-width:160px;max-width:280px}
+table.grid td.c-name{min-width:130px;max-width:200px}
+.c-txt.bad{color:#8A1010}
+.c-date{white-space:nowrap;font-variant-numeric:tabular-nums}
+.c-mut{color:var(--mut)}
+.npin{margin-top:4px}
+.nbtn{border:0;background:#FFF3C4;color:#7A5B00;border-radius:6px;padding:1px 7px;font-size:11px;cursor:pointer}
+.ntext{margin-top:4px;background:#FFF9E0;border-radius:6px;padding:6px 8px;font-size:12px;color:#4B4020;white-space:pre-line;max-width:240px}
+.notebox{background:#FFF9E0;border-radius:10px;padding:8px 10px;font-size:13px;color:#4B4020;white-space:pre-line;margin-top:8px}
+table.grid td.c-note{color:#4B5060;font-size:12px}
+.mini{display:flex;gap:4px;align-items:center}
+.mini .thumb{width:44px;height:44px;flex:none;border-radius:6px;aspect-ratio:auto}
+.mini .more{font-size:12px}
+.ibtns{display:flex;gap:6px;white-space:nowrap}
+.ibtn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 9px;cursor:pointer;font-size:13px}
+.ibtn.main{background:var(--p);border-color:var(--p);color:#fff}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-row">
+    <h1>115 改裝專案<small id="updated">讀取中…</small></h1>
+    <button class="icon-btn" id="adminBtn" aria-label="管理模式" title="管理模式">⚙️</button>
+    <button class="icon-btn" id="reload" aria-label="重新整理">⟳</button>
+  </div>
+  <nav class="units" id="units"></nav>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+
+<div class="adminbar" id="adminBar">🔧 管理模式：所有欄位都能改、可新增／刪除項目與照片、可編輯專案　<a href="#" id="adminExit">離開管理模式</a></div>
+<main class="wrap" id="main"><div class="empty">讀取中…</div></main>
+
+<!-- 照片放大 -->
+<div class="lb" id="lb" aria-hidden="true">
+  <div class="lb-top"><span class="lb-count" id="lbCount"></span><button class="lb-del" id="lbDel">🗑 刪除這張</button><button class="lb-close" id="lbClose" aria-label="關閉">×</button></div>
+  <div class="lb-stage" id="lbStage">
+    <div class="spin" id="lbSpin"></div>
+    <img id="lbImg" alt="">
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一張">‹</button>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="下一張">›</button>
+  </div>
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<!-- 上傳 -->
+<div class="mask" id="upMask">
+  <div class="sheet">
+    <h3 id="upTitle">上傳照片</h3>
+    <div class="sub" id="upSub"></div>
+    <label class="pick" for="upFile">📷 拍照或選照片（可一次選多張）</label>
+    <input type="file" id="upFile" accept="image/*" multiple hidden>
+    <div class="prev" id="upPrev"></div>
+    <div class="fld"><label for="upDesc">說明（選填）</label><textarea id="upDesc" placeholder="例如：鏡子高度不一致"></textarea></div>
+    <div class="fld"><label for="upWho">你的名字</label><input id="upWho" placeholder="例如：于真"></div>
+    <div class="acts"><button class="btn" id="upCancel">取消</button><button class="btn main" id="upGo" disabled>上傳</button></div>
+  </div>
+</div>
+
+<!-- 填寫／新增 -->
+<div class="mask" id="edMask">
+  <div class="sheet">
+    <h3 id="edTitle">修改</h3>
+    <div class="sub" id="edSub"></div>
+    <div class="notebox" id="edNote" hidden></div>
+    <div class="grp i">
+      <h4>項目資訊</h4>
+      <div class="two">
+        <div class="fld"><label for="f階段">階段</label><select id="f階段"></select></div>
+        <div class="fld"><label for="f點位數">點位數</label><input id="f點位數" inputmode="numeric"></div>
+      </div>
+      <div class="fld"><label for="f項目">項目</label><input id="f項目"></div>
+      <div class="fld"><label for="f圖面編號">圖面編號</label><input id="f圖面編號"></div>
+      <div class="fld"><label for="f注意備註">注意／備註</label><textarea id="f注意備註"></textarea></div>
+    </div>
+    <div class="grp d">
+      <h4>設計進度｜專案設計填寫</h4>
+      <label class="chk"><input type="checkbox" id="f給檔"> 已給檔</label>
+      <div class="two">
+        <div class="fld"><label for="f預計給檔">預計給檔</label><input type="date" id="f預計給檔"></div>
+        <div class="fld"><label for="f實際給檔">實際給檔</label><input type="date" id="f實際給檔"></div>
+        <div class="fld"><label for="f設計人員">設計人員</label><input id="f設計人員"></div>
+        <div class="fld"><label for="f設計狀態">設計狀態</label><select id="f設計狀態"></select></div>
+      </div>
+    </div>
+    <div class="grp b">
+      <h4>發包與施工｜發包單位填寫</h4>
+      <div class="two">
+        <div class="fld"><label for="f發包窗口">發包窗口</label><input id="f發包窗口"></div>
+        <div class="fld"><label for="f施工廠商">施工廠商</label><input id="f施工廠商"></div>
+        <div class="fld"><label for="f施工日期">施工日期</label><input type="date" id="f施工日期"></div>
+        <div class="fld"><label for="f施工進度">施工進度</label><select id="f施工進度"></select></div>
+      </div>
+      <div class="fld"><label for="f施工回報">施工回報</label><textarea id="f施工回報"></textarea></div>
+    </div>
+    <div class="grp a">
+      <h4>驗收｜專案設計填寫</h4>
+      <div class="two">
+        <div class="fld"><label for="f驗收結果">驗收結果</label><select id="f驗收結果"></select></div>
+      </div>
+      <div class="fld"><label for="f問題說明">問題說明</label><textarea id="f問題說明"></textarea></div>
+    </div>
+    <div class="grp r">
+      <h4>複驗｜專案設計看完複驗照片後填寫</h4>
+      <div class="fld"><label for="f複驗結果">複驗結果</label><select id="f複驗結果"></select></div>
+    </div>
+    <div class="acts"><button class="btn danger" id="edDel">🗑 刪除</button><button class="btn" id="edCancel">取消</button><button class="btn main" id="edGo">儲存</button></div>
+  </div>
+</div>
+
+<!-- 專案資訊／新增分店（管理模式） -->
+<div class="mask" id="pjMask">
+  <div class="sheet">
+    <h3 id="pjTitle">專案資訊</h3>
+    <div class="sub" id="pjSub"></div>
+    <div id="pjBody"></div>
+    <div class="acts"><button class="btn" id="pjCancel">取消</button><button class="btn main" id="pjGo">儲存</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ★ Apps Script「網頁應用程式」網址（/exec 結尾）
+const API_URL = 'https://script.google.com/macros/s/AKfycby6YXSQcu8B2UoixocuK35NYFqOkfYTHknaezodxTc87eb5UEay7IhGfjA6hnlo5k6YLg/exec';
+
+const API = new URLSearchParams(location.search).get('api') || API_URL;
+const OVERVIEW = '__all__';
+const S = { data: null, tab: localStorage.getItem('km_tab') || OVERVIEW, unit: localStorage.getItem('km_unit') || '全部', filter: 'all',
+  view: localStorage.getItem('km_view') || (innerWidth >= 820 ? 'table' : 'card'),
+  col: (() => { try { return JSON.parse(localStorage.getItem('km_col')) || {}; } catch (e) { return {}; } })() };
+const FIELDS = ['階段', '項目', '點位數', '圖面編號', '注意備註', '給檔', '預計給檔', '實際給檔', '設計人員', '設計狀態', '發包窗口', '施工廠商', '施工日期', '施工進度', '施工回報', '驗收結果', '問題說明', '複驗結果'];
+const $ = (id) => document.getElementById(id);
+const isAdmin = () => !!localStorage.getItem('km_admin');
+const PUBLIC = ['發包窗口', '施工廠商', '施工日期', '施工進度', '施工回報'];
+
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  if (attrs) for (const k in attrs) {
+    if (k === 'class') e.className = attrs[k];
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), attrs[k]);
+    else if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+  }
+  kids.flat().forEach((c) => { if (c != null && c !== false && c !== '') e.append(c.nodeType ? c : document.createTextNode(String(c))); });
+  return e;
+}
+function toast(msg, ms = 2600) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), ms); }
+const thumbUrl = (id, w) => 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w' + w;
+const noLabel = (it) => it.no === '其他' ? '其他' : '#' + it.no;
+
+function chipCls(v) {
+  if (['已給檔', '已完工', '合格', '已簽核'].includes(v)) return 'chip ok';
+  if (['逾期', '逾期未施工', '延期', '需改善', '仍需改善'].includes(v)) return 'chip bad';
+  if (['取消', '不驗收'].includes(v)) return 'chip';
+  if (v) return 'chip warn';
+  return 'chip';
+}
+const chip = (label, v) => v ? h('span', { class: chipCls(v) }, label ? label + ' ' : '', h('b', null, v)) : null;
+const waitRecheck = (it) => it.accept === '需改善' && it.rephotos && it.rephotos.length && !it.recheck;
+function needsAttn(it) {
+  return it.dueRemind === '逾期' || it.buildRemind === '逾期未施工' || it.buildRemind === '延期' ||
+    (it.accept === '需改善' && it.recheck !== '合格') || it.recheck === '仍需改善';
+}
+
+// ── 讀資料 ──
+async function load(silent) {
+  if (!silent) $('updated').textContent = '讀取中…';
+  try {
+    const r = await fetch(API, { cache: 'no-store' });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || '讀取失敗');
+    S.data = j.data;
+    if (S.tab !== OVERVIEW && !S.data.projects.some((p) => p.tab === S.tab)) S.tab = OVERVIEW;
+    $('updated').textContent = '更新於 ' + new Date(S.data.updated).toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' });
+    if (silent && document.querySelector('td.editing, .mask.on')) { clearTimeout(S.reloadT); S.reloadT = setTimeout(() => load(true), 3000); return; }
+    if (silent) keepScroll(render); else render();
+  } catch (err) {
+    $('updated').textContent = '讀取失敗';
+    if (!S.data) $('main').replaceChildren(h('div', { class: 'empty' }, '讀取失敗：' + err.message, h('br'), '請確認網路，或按右上角 ⟳ 再試一次。'));
+    else toast('更新失敗：' + err.message);
+  }
+}
+
+function unitList() {
+  const base = (S.data.units || ['佳瑪', '艾瑪特', 'JCPARK']).slice();
+  S.data.projects.forEach((p) => { if (p.unit && !base.includes(p.unit)) base.push(p.unit); });
+  return base;
+}
+const inUnit = () => S.data.projects.filter((p) => S.unit === '全部' || p.unit === S.unit);
+const ubadge = (u) => h('span', { class: 'ubadge u-' + u }, u);
+
+function go(tab) { S.tab = tab; S.filter = 'all'; localStorage.setItem('km_tab', tab); render(); scrollTo({ top: 0 }); }
+
+function render() {
+  document.body.classList.toggle('admin', isAdmin());
+  $('adminBtn').classList.toggle('on', isAdmin());
+  const units = unitList();
+  if (S.unit !== '全部' && !units.includes(S.unit)) S.unit = '全部';
+  $('units').replaceChildren(...['全部'].concat(units).map((u) => {
+    const n = u === '全部' ? S.data.projects.filter((p) => p.status !== '結案').length : S.data.projects.filter((p) => p.unit === u && p.status !== '結案').length;
+    return h('button', { class: 'unit' + (S.unit === u ? ' on' : ''), onclick: () => { S.unit = u; localStorage.setItem('km_unit', u); go(OVERVIEW); } }, u, h('small', null, n));
+  }));
+  const P = inUnit();
+  if (S.tab !== OVERVIEW && !P.some((p) => p.tab === S.tab)) S.tab = OVERVIEW;
+  $('tabs').replaceChildren(
+    h('button', { class: 'tab' + (S.tab === OVERVIEW ? ' on' : ''), onclick: () => go(OVERVIEW) }, S.unit === '全部' ? '總覽' : S.unit + '總覽'),
+    ...P.map((p) => h('button', { class: 'tab' + (p.tab === S.tab ? ' on' : ''), onclick: () => go(p.tab) }, p.tab + (p.status === '結案' ? '（結案）' : ''))));
+  if (S.tab === OVERVIEW) return renderOverview();
+  const p = P.find((x) => x.tab === S.tab);
+  if (p) renderProject(p);
+}
+
+function bars(p) {
+  const bar = (label, v, color) => h('div', { class: 'bar-row' },
+    h('span', null, label),
+    h('div', { class: 'bar' }, h('i', { style: 'width:' + (p.total ? Math.min(100, v / p.total * 100) : 0) + '%;background:' + color })),
+    h('span', { class: 'bar-v' }, v + ' / ' + p.total));
+  return h('div', { class: 'bars' }, bar('設計給檔', p.delivered, '#1F3A5F'), bar('施工完工', p.built, '#2E6F5E'), bar('驗收', p.accepted, '#5B3F8C'));
+}
+function alertChips(p) {
+  const c = h('div', { class: 'chips' });
+  const add = (n, label, cls) => { if (n > 0) c.append(h('span', { class: 'chip ' + cls }, label + ' ', h('b', null, n))); };
+  add(p.lateGive, '給檔逾期', 'bad'); add(p.soonGive, '給檔即將到期', 'warn');
+  add(p.lateBuild, '施工逾期', 'bad'); add(p.delayed, '延期', 'bad'); add(p.soonBuild, '即將施工', 'warn');
+  add(p.recheck, '驗收待複驗', 'bad');
+  if (!c.childNodes.length) c.append(h('span', { class: 'chip ok' }, p.status === '結案' ? '已結案' : '目前正常'));
+  return c;
+}
+function projHead(p) {
+  return h('div', { class: 'sum-top' },
+    h('div', null, h('div', { class: 'sum-name' }, ubadge(p.unit), p.name), h('div', { class: 'sum-meta' }, '完工日 ' + (p.finish || '未設定'))),
+    p.status === '完工後改善' ? h('div', { class: 'count fix' }, '🔧 完工後改善') : h('div', { class: 'count' + (/逾期/.test(p.countdown) ? ' late' : '') }, p.countdown || ''));
+}
+
+function pgrid(list) {
+  return h('div', { class: 'pgrid' }, list.map((p) => h('div', { class: 'card proj' + (p.status === '結案' ? ' closed' : ''), onclick: () => go(p.tab) },
+    projHead(p), bars(p), alertChips(p))));
+}
+
+function renderOverview() {
+  document.body.classList.remove('wide');
+  const P = inUnit();
+  const act = P.filter((p) => p.status !== '結案');
+  const sum = (k) => act.reduce((t, p) => t + p[k], 0);
+  const attn = sum('lateGive') + sum('lateBuild') + sum('delayed') + sum('recheck');
+  const kpi = (l, v, bad) => h('div', { class: 'kpi' }, h('div', { class: 'l' }, l), h('div', { class: 'v' + (bad ? ' bad' : '') }, v));
+  const sorted = P.slice().sort((a, b) => (a.status === '結案') - (b.status === '結案') || String(a.finish).localeCompare(String(b.finish)));
+  $('main').replaceChildren(
+    h('div', { class: 'kpis' },
+      kpi('進行中專案' + (act.some((p) => p.status === '完工後改善') ? '（含完工後改善 ' + act.filter((p) => p.status === '完工後改善').length + '）' : ''), act.length + ' 個'),
+      kpi('設計給檔', sum('delivered') + ' / ' + sum('total')),
+      kpi('施工完工', sum('built') + ' / ' + sum('total')),
+      kpi('需要處理', attn + ' 項', attn > 0)),
+    h('h2', { class: 'sec' }, (S.unit === '全部' ? '' : S.unit + ' ') + '各店進度（點卡片進入）'),
+    ...(isAdmin() ? [h('div', { class: 'headbtns' }, h('button', { class: 'addbtn', style: 'margin-left:0', onclick: openCreate }, '＋ 新增分店專案'))] : []),
+    ...(sorted.length ? (S.unit === '全部'
+      ? unitList().filter((u) => sorted.some((p) => p.unit === u)).flatMap((u) => [h('h2', { class: 'unit-h' }, ubadge(u), u === '佳瑪' ? '佳瑪生活百貨' : u === '艾瑪特' ? '艾瑪特服飾' : u === 'JCPARK' ? 'JCPARK 食尚廣場' : u), pgrid(sorted.filter((p) => p.unit === u))])
+      : [pgrid(sorted)])
+      : [h('div', { class: 'empty' }, S.unit + ' 目前沒有改裝專案' + (isAdmin() ? '，可以按「＋ 新增分店專案」建立。' : '。'))]));
+}
+
+function renderProject(p) {
+  const info = h('div', { class: 'info-grid' },
+    [['主辦單位', p.host], ['給檔期限', p.due], ['進場施工日', p.entry], ['開幕／完工日', p.finish]].map(([l, v]) =>
+      h('div', null, h('div', { class: 'l' }, l), h('div', null, v || '—'))));
+  const contacts = p.contacts.some((c) => c.who) ? h('div', { class: 'contacts' }, p.contacts.filter((c) => c.who).map((c) => h('span', { class: 'contact' }, h('span', null, c.unit), c.who))) : null;
+  const summary = h('div', { class: 'card' }, projHead(p), bars(p), alertChips(p), info, contacts,
+    isAdmin() ? h('div', { class: 'headbtns' }, h('button', { class: 'btn', style: 'flex:none', onclick: () => openProject(p) }, '✏️ 編輯專案資訊／狀態')) : null);
+
+  const all = p.items;
+  const F = {
+    all: ['全部', all],
+    attn: ['需處理', all.filter(needsAttn)],
+    nogive: ['未給檔', all.filter((i) => i.no !== '其他' && !i.given)],
+    nobuild: ['未完工', all.filter((i) => i.no !== '其他' && i.build !== '已完工')],
+    photo: ['有照片', all.filter((i) => i.photos.length)]
+  };
+  const toolbar = h('div', { class: 'toolbar' },
+    Object.entries(F).map(([k, [t, l]]) => h('button', { class: 'fbtn' + (S.filter === k ? ' on' : ''), onclick: () => { S.filter = k; render(); } }, t + ' ' + l.length)),
+    h('div', { class: 'vtog', style: 'margin-left:auto' },
+      [['table', '▦ 表格'], ['card', '▤ 卡片']].map(([k, t]) => h('button', { class: S.view === k ? 'on' : '', onclick: () => { S.view = k; localStorage.setItem('km_view', k); render(); } }, t))),
+    isAdmin() ? h('button', { class: 'addbtn', style: 'margin-left:0', onclick: () => openEdit(p, null) }, '＋ 新增項目') : null);
+
+  const list = F[S.filter][1];
+  document.body.classList.toggle('wide', S.view === 'table');
+  if (S.view === 'table') {
+    $('main').replaceChildren(summary, toolbar, list.length ? tableView(p, list) : h('div', { class: 'empty' }, '沒有符合的項目'));
+    return;
+  }
+  const out = [];
+  let stage = null;
+  list.forEach((it) => {
+    const st = it.stage || '未分階段';
+    if (st !== stage) { stage = st; out.push(h('div', { class: 'stage-h' }, st)); }
+    out.push(itemCard(p, it));
+  });
+  $('main').replaceChildren(summary, toolbar, ...(out.length ? out : [h('div', { class: 'empty' }, '沒有符合的項目')]));
+}
+
+function tableView(p, list) {
+  const C = S.col;
+  const tog = (k) => h('button', { class: 'gtog', title: C[k] ? '展開' : '收起', onclick: () => { C[k] = !C[k]; localStorage.setItem('km_col', JSON.stringify(C)); render(); } }, C[k] ? '▸' : '◂');
+  // 各區欄位
+  const G = {
+    d: { name: '設計進度｜專案設計', cols: C.d ? ['設計'] : ['注意／備註', '設計狀態', '預計給檔', '實際給檔', '設計人員'] },
+    b: { name: '發包與施工｜發包單位', cols: C.b ? ['施工'] : ['施工進度', '施工日期', '廠商', '窗口', '施工回報'] },
+    a: { name: '驗收｜專案設計', cols: C.a ? ['驗收'] : ['驗收結果', '問題說明', '驗收照片'] },
+    r: { name: '複驗｜發包單位上傳照片', cols: C.r ? ['複驗'] : ['複驗照片', '複驗結果'] }
+  };
+  const g = h('tr', { class: 'g' },
+    h('th', { class: 'gi', colspan: 2 }, '項目資訊'),
+    ...['d', 'b', 'a', 'r'].map((k) => h('th', { class: 'g' + k + ' gs', colspan: G[k].cols.length }, h('div', { class: 'gh' }, C[k] ? { d: '設計', b: '施工', a: '驗收', r: '複驗' }[k] : G[k].name, tog(k)))));
+  const heads = ['項次', '項目'].map((t) => h('th', null, t));
+  ['d', 'b', 'a', 'r'].forEach((k) => G[k].cols.forEach((t, i) => heads.push(h('th', { class: i === 0 ? 'gs' : '' }, t))));
+  const c = h('tr', { class: 'c' }, heads);
+  const ncol = heads.length;
+
+  const tb = h('tbody');
+  let stage = null;
+  list.forEach((it) => {
+    const st = it.stage || '未分階段';
+    if (st !== stage) { stage = st; tb.append(h('tr', { class: 'stage' }, h('td', { colspan: ncol }, h('span', { class: 'stk' }, st)))); }
+    const isOther = it.no === '其他';
+    const td = (cls, ...k) => h('td', { class: cls }, ...k);
+    const chips = (...vals) => h('div', { class: 'chips', style: 'margin:0' }, vals.map((v) => chip('', v)));
+    const row = [
+      td('c-no', noLabel(it)),
+      nameCell(p, it, isOther)];
+    // 設計
+    if (C.d) row.push(td('cd gs', isOther ? '' : chips(it.design || (it.given ? '已給檔' : ''), it.dueRemind)));
+    else if (isOther) row.push(td('cd gs'), td('cd'), td('cd'), td('cd'), td('cd'));
+    else row.push(ecell('cd gs c-txt c-note', p, it, '注意備註', it.note),
+      ecell('cd', p, it, '設計狀態', chips(it.design || (it.given ? '已給檔' : ''), it.dueRemind)),
+      ecell('cd c-date', p, it, '預計給檔', it.planDate), ecell('cd c-date', p, it, '實際給檔', it.givenDate), ecell('cd', p, it, '設計人員', it.designer));
+    // 施工
+    if (C.b) row.push(td('cb gs', chips(it.build, it.buildRemind)));
+    else row.push(ecell('cb gs', p, it, '施工進度', chips(it.build, it.buildRemind)),
+      ecell('cb c-date', p, it, '施工日期', it.buildDate), ecell('cb', p, it, '施工廠商', it.vendor), ecell('cb', p, it, '發包窗口', it.contact), ecell('cb c-txt', p, it, '施工回報', it.report));
+    // 驗收
+    const reBtn = h('button', { class: 'ibtn plus re', title: '上傳複驗照片（改善後）', onclick: () => openUpload(p, it, '複驗') }, '📷＋');
+    const upBtn = h('button', { class: 'ibtn plus', title: '上傳驗收照片', onclick: () => openUpload(p, it) }, '📷＋');
+    if (C.a) row.push(td('ca gs', chips(it.accept), it.photos.length ? h('small', { class: 'c-mut' }, '照片 ' + it.photos.length) : null));
+    else row.push(ecell('ca gs', p, it, '驗收結果', chips(it.accept)),
+      ecell('ca c-txt' + (it.accept === '需改善' && it.recheck !== '合格' ? ' bad' : ''), p, it, '問題說明', it.issue),
+      td('ca', h('div', { class: 'mini' }, miniThumbs(it.photos, it, '驗收'), upBtn)));
+    const needRe = it.accept === '需改善' || it.rephotos.length || it.recheck;
+    if (C.r) row.push(td('cr gs', chips(it.recheck), it.rephotos.length ? h('small', { class: 'c-mut' }, '照片 ' + it.rephotos.length) : null));
+    else row.push(td('cr gs', h('div', { class: 'mini' }, miniThumbs(it.rephotos, it, '複驗'), needRe ? reBtn : null)),
+      ecell('cr', p, it, '複驗結果', chips(it.recheck)));
+    tb.append(h('tr', { class: needsAttn(it) ? 'attn' : '' }, row));
+  });
+  const table = h('table', { class: 'grid' }, h('thead', null, g, c), tb);
+  const wrap = h('div', { class: 'tblwrap' }, table);
+  const top = h('div', { class: 'topscroll' }, h('div'));
+  // 上方捲軸與表格同步
+  let lock = false;
+  top.addEventListener('scroll', () => { if (lock) return; lock = true; wrap.scrollLeft = top.scrollLeft; lock = false; });
+  wrap.addEventListener('scroll', () => { if (lock) return; lock = true; top.scrollLeft = wrap.scrollLeft; lock = false; });
+  requestAnimationFrame(() => { top.firstChild.style.width = table.scrollWidth + 'px'; top.hidden = table.scrollWidth <= wrap.clientWidth + 2; top.scrollLeft = wrap.scrollLeft; });
+  return h('div', null, top, wrap);
+}
+
+// ── 直接點格子修改 ──
+const FMAP = { 注意備註: 'note', 設計狀態: 'design', 預計給檔: 'planDate', 實際給檔: 'givenDate', 設計人員: 'designer',
+  施工進度: 'build', 施工日期: 'buildDate', 施工廠商: 'vendor', 發包窗口: 'contact', 施工回報: 'report',
+  驗收結果: 'accept', 問題說明: 'issue', 複驗結果: 'recheck' };
+const FTYPE = { 注意備註: 'area', 施工回報: 'area', 問題說明: 'area', 預計給檔: 'date', 實際給檔: 'date', 施工日期: 'date',
+  設計狀態: 'select', 施工進度: 'select', 驗收結果: 'select', 複驗結果: 'select' };
+const canField = (f) => isAdmin() || PUBLIC.includes(f);
+function ecell(cls, p, it, field, content) {
+  const ok = canField(field);
+  const cell = h('td', { class: cls + (ok ? ' ed' : ''), title: ok ? '點一下修改' : '' }, content);
+  if (ok) cell.addEventListener('click', (e) => { if (e.target.closest('button,a,input,select,textarea')) return; startEdit(cell, p, it, field); });
+  return cell;
+}
+function startEdit(cell, p, it, field) {
+  if (cell.classList.contains('editing')) return;
+  const type = FTYPE[field] || 'text';
+  const cur = it[FMAP[field]] || '';
+  let el;
+  if (type === 'select') {
+    el = h('select');
+    const opts = [''].concat(S.data.options[field] || []);
+    if (cur && !opts.includes(cur)) opts.push(cur);
+    el.replaceChildren(...opts.map((v) => new Option(v || '（空白）', v)));
+    el.value = cur;
+  } else if (type === 'date') {
+    el = h('input', { type: 'date' }); el.value = toISO(cur, p);
+  } else if (type === 'area') {
+    el = h('textarea', { rows: 3 }); el.value = cur;
+  } else {
+    el = h('input', { type: 'text' }); el.value = cur;
+  }
+  el.className = 'cell-ed';
+  const old = [...cell.childNodes];
+  cell.classList.add('editing');
+  cell.replaceChildren(el);
+  el.focus();
+  if (el.select && type !== 'select' && type !== 'date') el.select();
+  let done = false;
+  const finish = async (save) => {
+    if (done) return; done = true;
+    const v = el.value.trim();
+    const orig = type === 'date' ? toISO(cur, p) : cur;
+    if (!save || v === orig) { cell.classList.remove('editing'); cell.replaceChildren(...old); return; }
+    cell.classList.add('saving');
+    cell.replaceChildren(h('span', { class: 'c-mut' }, type === 'date' && v ? v.slice(5).replace('-', '/') : v || '（空白）'));
+    try {
+      await post({ action: 'update', tab: p.tab, no: it.no, fields: { [field]: v } });
+      it[FMAP[field]] = type === 'date' && v ? (+v.slice(5, 7)) + '/' + (+v.slice(8, 10)) : v;
+      toast('已儲存');
+      keepScroll(render);
+      clearTimeout(S.reloadT); S.reloadT = setTimeout(() => load(true), 1500);   // 讓提醒欄重新計算
+    } catch (err) {
+      toast('儲存失敗：' + err.message, 4000);
+      cell.classList.remove('editing', 'saving'); cell.replaceChildren(...old);
+    }
+  };
+  if (type === 'select' || type === 'date') el.addEventListener('change', () => finish(true));
+  el.addEventListener('blur', () => finish(true));
+  el.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); finish(false); }
+    if (e.key === 'Enter' && (type === 'text' || (type === 'area' && (e.ctrlKey || e.metaKey)))) { e.preventDefault(); finish(true); }
+  });
+}
+// 重畫時保留捲動位置
+function keepScroll(fn) {
+  const w = document.querySelector('.tblwrap');
+  const st = { x: w ? w.scrollLeft : 0, y: w ? w.scrollTop : 0, wy: scrollY };
+  fn();
+  const w2 = document.querySelector('.tblwrap');
+  if (w2) { w2.scrollLeft = st.x; w2.scrollTop = st.y; }
+  scrollTo(0, st.wy);
+}
+
+function nameCell(p, it, isOther) {
+  const cell = h('td', { class: 'c-name' + (isAdmin() ? ' ed' : ''), title: isAdmin() ? '點一下修改項目（名稱、點位、圖面、已給檔、刪除）' : '' },
+    it.name, (it.qty || it.drawing) ? h('small', null, [it.qty && '點位 ' + it.qty, it.drawing && '圖 ' + it.drawing].filter(Boolean).join('　')) : null,
+    null);
+  if (isAdmin()) cell.addEventListener('click', (e) => { if (!e.target.closest('button')) openEdit(p, it); });
+  return cell;
+}
+
+function notePin(text) {
+  const box = h('div', { class: 'npin' });
+  const full = h('div', { class: 'ntext', hidden: '' }, text);
+  const b = h('button', { class: 'nbtn', onclick: () => { full.hidden = !full.hidden; b.textContent = full.hidden ? '📌 注意' : '📌 收起'; } }, '📌 注意');
+  box.append(b, full);
+  return box;
+}
+
+function miniThumbs(list, it, kind) {
+  const out = [];
+  list.slice(0, 3).forEach((ph, i) => out.push(h('button', { class: 'thumb', 'aria-label': '放大照片', onclick: () => openLB(list, it, i, kind) }, h('img', { src: thumbUrl(ph.id, 200), loading: 'lazy', alt: '' }))));
+  if (list.length > 3) out.push(h('button', { class: 'thumb', onclick: () => openLB(list, it, 3, kind) }, h('span', { class: 'more' }, '+' + (list.length - 3))));
+  return out;
+}
+
+const canEdit = () => true;
+
+function itemCard(p, it) {
+  const isOther = it.no === '其他';
+  const sub = [it.qty && '點位 ' + it.qty, it.drawing && '圖面 ' + it.drawing].filter(Boolean).join('　');
+  const thumbs = (list, kind) => {
+    const box = h('div', { class: 'thumbs' });
+    const MAX = 8;
+    list.slice(0, MAX).forEach((ph, i) => {
+      const b = h('button', { class: 'thumb', 'aria-label': '放大照片 ' + (i + 1), onclick: () => openLB(list, it, i, kind) }, h('img', { src: thumbUrl(ph.id, 400), loading: 'lazy', alt: '' }));
+      if (i === MAX - 1 && list.length > MAX) b.append(h('span', { class: 'more' }, '+' + (list.length - MAX + 1)));
+      box.append(b);
+    });
+    return box;
+  };
+  const blocks = h('div', { class: 'blocks' });
+  if (!isOther) {
+    blocks.append(h('div', { class: 'blk d' }, h('h4', null, '設計'),
+      it.note ? h('div', { class: 'txt', style: 'margin:0 0 6px' }, it.note) : null,
+      h('div', { class: 'row' }, chip('', it.design || (it.given ? '已給檔' : '')), chip('', it.dueRemind),
+        h('span', { class: 't' }, [it.planDate && '預計 ' + it.planDate, it.givenDate && '實際 ' + it.givenDate, it.designer].filter(Boolean).join('　')))));
+  }
+  if (!isOther || it.build || it.report || it.vendor) {
+    blocks.append(h('div', { class: 'blk b' }, h('h4', null, '發包・施工'),
+      h('div', { class: 'row' }, chip('', it.build), chip('', it.buildRemind),
+        h('span', { class: 't' }, [it.buildDate, it.vendor, it.contact && '窗口 ' + it.contact].filter(Boolean).join('　'))),
+      it.report ? h('div', { class: 'txt' }, it.report) : null));
+  }
+  blocks.append(h('div', { class: 'blk a' }, h('h4', null, '驗收'),
+    h('div', { class: 'row' }, chip('', it.accept) || h('span', { class: 't' }, '尚未驗收')),
+    it.issue ? h('div', { class: 'txt' + (it.accept === '需改善' && it.recheck !== '合格' ? ' bad' : '') }, it.issue) : null,
+    it.photos.length ? h('div', { class: 't', style: 'margin-top:8px' }, '驗收照片 ' + it.photos.length) : null,
+    it.photos.length ? thumbs(it.photos, '驗收') : null,
+    null));
+  if (it.accept === '需改善' || it.rephotos.length || it.recheck) {
+    blocks.append(h('div', { class: 'blk r' }, h('h4', null, '複驗｜發包單位上傳改善後照片'),
+      it.rephotos.length ? thumbs(it.rephotos, '複驗') : h('div', { class: 't' }, '還沒有複驗照片'),
+      h('div', { class: 'row', style: 'margin-top:8px' }, h('span', { class: 't' }, '複驗結果'), chip('', it.recheck) || h('span', { class: 't' }, '待複驗')),
+      h('button', { class: 'ibtn', style: 'margin-top:8px;border-color:#E9B98A;color:#B4540B', onclick: () => openUpload(p, it, '複驗') }, '📷 上傳複驗照片（改善後）')));
+  }
+
+  return h('div', { class: 'item' + (needsAttn(it) ? ' attn' : ''), id: 'it-' + it.no },
+    h('div', { class: 'it-head' }, h('div', { class: 'no' }, noLabel(it)),
+      h('div', null, h('div', { class: 'it-name' }, it.name), sub ? h('div', { class: 'it-sub' }, sub) : null)),
+    blocks,
+    h('div', { class: 'acts' },
+      h('button', { class: 'btn main', onclick: () => openUpload(p, it) }, '📷 上傳驗收照片'),
+      canEdit(it) ? h('button', { class: 'btn', onclick: () => openEdit(p, it) }, isAdmin() ? '✏️ 修改' : '✏️ 填寫施工') : null));
+}
+
+// ── 放大看照片 ──
+const LB = { list: [], i: 0, title: '' };
+function openLB(list, it, i, kind) {
+  LB.list = list; LB.i = i; LB.title = (kind ? kind + '照片｜' : '') + noLabel(it) + ' ' + it.name;
+  $('lb').classList.add('on'); $('lb').setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  showLB();
+}
+function showLB() {
+  const ph = LB.list[LB.i]; if (!ph) return;
+  const img = $('lbImg');
+  $('lbSpin').style.display = 'block'; img.style.opacity = '0';
+  img.onload = () => { $('lbSpin').style.display = 'none'; img.style.opacity = '1'; };
+  img.onerror = () => { $('lbSpin').style.display = 'none'; toast('這張照片打不開，可能還在處理中'); };
+  img.src = thumbUrl(ph.id, 2000);
+  $('lbCount').textContent = LB.title + '　' + (LB.i + 1) + ' / ' + LB.list.length;
+  $('lbCap').textContent = [ph.desc, ph.who, ph.time].filter(Boolean).join('　·　');
+  $('lbPrev').style.visibility = LB.i > 0 ? 'visible' : 'hidden';
+  $('lbNext').style.visibility = LB.i < LB.list.length - 1 ? 'visible' : 'hidden';
+  if (LB.list[LB.i + 1]) { const n = new Image(); n.src = thumbUrl(LB.list[LB.i + 1].id, 2000); }
+}
+function stepLB(d) { const n = LB.i + d; if (n >= 0 && n < LB.list.length) { LB.i = n; showLB(); } }
+function closeLB() {
+  $('lb').classList.remove('on'); $('lb').setAttribute('aria-hidden', 'true'); document.body.style.overflow = '';
+  const im = $('lbImg'); im.onload = im.onerror = null; im.removeAttribute('src');
+}
+$('lbClose').onclick = closeLB;
+$('lbPrev').onclick = (e) => { e.stopPropagation(); stepLB(-1); };
+$('lbNext').onclick = (e) => { e.stopPropagation(); stepLB(1); };
+$('lbStage').addEventListener('click', (e) => { if (e.target.id === 'lbStage') closeLB(); });
+document.addEventListener('keydown', (e) => {
+  if (!$('lb').classList.contains('on')) return;
+  if (e.key === 'Escape') closeLB(); if (e.key === 'ArrowLeft') stepLB(-1); if (e.key === 'ArrowRight') stepLB(1);
+});
+(() => {
+  let x0 = null, y0 = null;
+  const st = $('lbStage');
+  st.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  st.addEventListener('touchend', (e) => {
+    if (x0 == null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) stepLB(dx < 0 ? 1 : -1);
+    else if (dy > 90) closeLB();
+    x0 = y0 = null;
+  });
+})();
+
+// ── 送出（含密碼） ──
+async function post(payload) {
+  const send = () => fetch(API, { method: 'POST', body: JSON.stringify({ ...payload, pin: localStorage.getItem('km_pin') || '', admin: localStorage.getItem('km_admin') || '' }) }).then((r) => r.json());
+  let j = await send();
+  if (!j.ok && j.error === 'PIN') {
+    const v = prompt('請輸入填寫密碼');
+    if (!v) throw new Error('需要密碼');
+    localStorage.setItem('km_pin', v.trim());
+    j = await send();
+    if (!j.ok && j.error === 'PIN') { localStorage.removeItem('km_pin'); throw new Error('密碼不對'); }
+  }
+  if (!j.ok) throw new Error(j.error === '未知的動作' ? '後台還是舊版，請到 Apps Script 更新 Code.gs 並部署新版本' : (j.error || '失敗'));
+  return j;
+}
+
+// ── 上傳照片 ──
+const UP = { p: null, it: null, files: [], kind: '' };
+function openUpload(p, it, kind) {
+  UP.p = p; UP.it = it; UP.files = []; UP.kind = kind || '';
+  $('upTitle').textContent = (UP.kind === '複驗' ? '上傳複驗照片（改善後）｜' : '上傳驗收照片｜') + noLabel(it) + ' ' + it.name;
+  $('upSub').textContent = p.name;
+  $('upPrev').replaceChildren(); $('upDesc').value = ''; $('upFile').value = '';
+  $('upWho').value = localStorage.getItem('km_who') || '';
+  $('upGo').disabled = true; $('upGo').textContent = '上傳';
+  $('upMask').classList.add('on');
+}
+$('upFile').onchange = (e) => {
+  UP.files = [...e.target.files];
+  $('upPrev').replaceChildren(...UP.files.map((f) => h('img', { src: URL.createObjectURL(f), alt: '' })));
+  $('upGo').disabled = !UP.files.length;
+  $('upGo').textContent = UP.files.length ? '上傳 ' + UP.files.length + ' 張' : '上傳';
+};
+$('upCancel').onclick = () => $('upMask').classList.remove('on');
+$('upGo').onclick = async () => {
+  const who = $('upWho').value.trim();
+  if (!who) { toast('請填你的名字'); $('upWho').focus(); return; }
+  localStorage.setItem('km_who', who);
+  const btn = $('upGo'); btn.disabled = true;
+  let done = 0;
+  try {
+    for (const f of UP.files) {
+      btn.textContent = '上傳中 ' + (done + 1) + ' / ' + UP.files.length + '…';
+      const data = await compress(f);
+      await post({ action: 'upload', kind: UP.kind || '驗收', tab: UP.p.tab, no: UP.it.no, desc: $('upDesc').value.trim(), who, mime: 'image/jpeg', data });
+      done++;
+    }
+    $('upMask').classList.remove('on');
+    toast('已上傳 ' + done + ' 張，整理中…');
+    setTimeout(() => load(true), 2500);
+  } catch (err) {
+    toast('上傳失敗（已傳 ' + done + ' 張）：' + err.message, 4000);
+    btn.disabled = false; btn.textContent = '再試一次';
+    UP.files = UP.files.slice(done);
+  }
+};
+function compress(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const max = 1600, s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      res(c.toDataURL('image/jpeg', 0.82));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('讀不到這張照片')); };
+    img.src = url;
+  });
+}
+
+// ── 修改／新增項目 ──
+const ED = { p: null, it: null, orig: null };
+function fillSelect(id, opts, cur) {
+  const list = [''].concat(opts || []);
+  if (cur && !list.includes(cur)) list.push(cur);
+  $(id).replaceChildren(...list.map((v) => new Option(v || '（未填）', v)));
+  $(id).value = cur || '';
+}
+function toISO(d, p) {
+  const m = String(d || '').match(/^(?:(\d{4})[\/-])?(\d{1,2})[\/-](\d{1,2})$/);
+  if (!m) return '';
+  const y = m[1] || (String(p.finish || p.due).match(/^(\d{4})/) || [])[1] || new Date().getFullYear();
+  return y + '-' + String(m[2]).padStart(2, '0') + '-' + String(m[3]).padStart(2, '0');
+}
+function openEdit(p, it) {
+  ED.p = p; ED.it = it;
+  const o = S.data.options || {};
+  const v = it || {};
+  const isOther = it && it.no === '其他';
+  $('edTitle').textContent = it ? '修改｜' + noLabel(it) + ' ' + it.name : '新增項目';
+  $('edSub').textContent = p.name + (it ? '' : '｜項次會自動編號');
+  fillSelect('f階段', o['階段'], v.stage || (it ? '' : (p.items.filter((x) => x.no !== '其他').slice(-1)[0] || {}).stage));
+  $('f項目').value = isOther ? '' : (v.name || '');
+  $('f點位數').value = v.qty || '';
+  $('f圖面編號').value = v.drawing || '';
+  $('f注意備註').value = v.note || '';
+  $('f給檔').checked = !!v.given;
+  $('f預計給檔').value = toISO(v.planDate, p);
+  $('f實際給檔').value = toISO(v.givenDate, p);
+  $('f設計人員').value = v.designer || '';
+  fillSelect('f設計狀態', o['設計狀態'], v.design);
+  $('f發包窗口').value = v.contact || '';
+  $('f施工廠商').value = v.vendor || '';
+  $('f施工日期').value = toISO(v.buildDate, p);
+  fillSelect('f施工進度', o['施工進度'], v.build);
+  $('f施工回報').value = v.report || '';
+  fillSelect('f驗收結果', o['驗收結果'], v.accept);
+  fillSelect('f複驗結果', o['複驗結果'], v.recheck);
+  $('f問題說明').value = v.issue || '';
+  // 「其他」列只開驗收
+  const adm = isAdmin();
+  document.querySelectorAll('#edMask .grp').forEach((g) => {
+    g.hidden = adm ? (isOther && (g.classList.contains('d') || g.classList.contains('i'))) : !g.classList.contains('b');
+  });
+  if (!adm) $('edTitle').textContent = '填寫施工｜' + noLabel(it) + ' ' + it.name;
+  $('edNote').hidden = adm || !(it && it.note && !isOther);
+  $('edNote').textContent = it && it.note ? '📌 注意／備註\n' + it.note : '';
+  $('edDel').hidden = !(adm && it && !isOther);
+  ED.orig = readEdit();
+  $('edGo').disabled = false; $('edGo').textContent = it ? '儲存' : '新增';
+  $('edMask').classList.add('on');
+  $('edMask').querySelector('.sheet').scrollTop = 0;
+}
+function readEdit() {
+  const f = {};
+  FIELDS.forEach((k) => { const el = $('f' + k); f[k] = el.type === 'checkbox' ? el.checked : el.value.trim(); });
+  return f;
+}
+$('edCancel').onclick = () => $('edMask').classList.remove('on');
+$('edGo').onclick = async () => {
+  const now = readEdit(), fields = {};
+  for (const k in now) if (now[k] !== ED.orig[k]) fields[k] = now[k];
+  if (ED.it && ED.it.no === '其他') delete fields['項目'];
+  if (!isAdmin()) Object.keys(fields).forEach((k) => { if (!PUBLIC.includes(k)) delete fields[k]; });
+  if (!ED.it && !now['項目']) { toast('請填項目名稱'); $('f項目').focus(); return; }
+  if (!Object.keys(fields).length) { $('edMask').classList.remove('on'); return; }
+  const btn = $('edGo'); btn.disabled = true; btn.textContent = '儲存中…';
+  try {
+    const j = await post(ED.it ? { action: 'update', tab: ED.p.tab, no: ED.it.no, fields } : { action: 'add', tab: ED.p.tab, fields: now });
+    $('edMask').classList.remove('on');
+    toast(ED.it ? '已儲存' : '已新增 #' + j.item.no);
+    load(true);
+  } catch (err) {
+    toast('儲存失敗：' + err.message, 4000);
+    btn.disabled = false; btn.textContent = ED.it ? '儲存' : '新增';
+  }
+};
+document.querySelectorAll('.mask').forEach((m) => m.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('on'); }));
+
+$('edDel').onclick = async () => {
+  if (!ED.it || !confirm('確定刪除「' + noLabel(ED.it) + ' ' + ED.it.name + '」？\n（照片不會刪，試算表那一列會清空）')) return;
+  try { await post({ action: 'remove', tab: ED.p.tab, no: ED.it.no }); $('edMask').classList.remove('on'); toast('已刪除'); load(true); }
+  catch (err) { toast('刪除失敗：' + err.message, 4000); }
+};
+
+$('lbDel').onclick = async (e) => {
+  e.stopPropagation();
+  const ph = LB.list[LB.i]; if (!ph) return;
+  if (!isAdmin() && !(await adminLogin('刪除照片要輸入管理密碼'))) return;
+  if (!confirm(ph.web ? '刪除這張照片？（會移到雲端硬碟垃圾桶）' : '這張是巡檢表單上傳的，只會從網頁隱藏，不會動到表單資料。確定？')) return;
+  try {
+    await post({ action: 'deletePhoto', id: ph.id });
+    LB.list.splice(LB.i, 1);
+    if (!LB.list.length) closeLB(); else { LB.i = Math.min(LB.i, LB.list.length - 1); showLB(); }
+    toast('已刪除'); load(true);
+  } catch (err) { toast('刪除失敗：' + err.message, 4000); }
+};
+
+// ── 管理模式：專案資訊／新增分店 ──
+const PJ = { mode: '', p: null };
+function pjUnit(cur) {
+  const x = pjField('事業單位（主辦單位）', 'pj主辦單位', '', 'select');
+  const opts = unitList().filter((u) => u !== '未分類');
+  if (cur && !opts.includes(cur)) opts.push(cur);
+  x.el.replaceChildren(new Option('請選擇', ''), ...opts.map((v) => new Option(v, v)));
+  x.el.value = cur || '';
+  return x;
+}
+function pjField(label, id, val, type) {
+  const box = h('div', { class: 'fld' }, h('label', { for: id }, label));
+  if (type === 'select') {
+    const s = h('select', { id }); box.append(s);
+    return { box, el: s };
+  }
+  const el = h('input', { id, type: type || 'text' }); el.value = val || ''; box.append(el);
+  return { box, el };
+}
+function openProject(p) {
+  PJ.mode = 'edit'; PJ.p = p;
+  $('pjTitle').textContent = '編輯專案資訊'; $('pjSub').textContent = '分頁：' + p.tab;
+  const f = [
+    pjField('專案名稱（要包含「XX店」）', 'pj專案名稱', p.name),
+    pjUnit(p.host),
+    pjField('給檔期限', 'pj給檔期限', toISO(p.due, p), 'date'),
+    pjField('進場施工日', 'pj進場施工日', toISO(p.entry, p), 'date'),
+    pjField('開幕／完工日', 'pj完工日', toISO(p.finish, p), 'date'),
+    pjField('專案狀態', 'pj狀態', '', 'select')];
+  const st = f[5].el; const opts = (S.data.options['專案狀態'] || ['進行中', '結案']).slice();
+  if (p.status && !opts.includes(p.status)) opts.push(p.status);
+  st.replaceChildren(...opts.map((v) => new Option(v, v))); st.value = p.status || '進行中';
+  const cg = h('div', { class: 'grp i' }, h('h4', null, '聯絡窗口'),
+    h('div', { class: 'two' }, p.contacts.map((c, i) => { const x = pjField(c.unit, 'pjc' + i, c.who); x.el.dataset.cell = c.cell; x.el.dataset.orig = c.who; return x.box; })));
+  $('pjBody').replaceChildren(h('div', { class: 'grp i' }, h('h4', null, '基本資訊'), f.map((x) => x.box)), p.contacts.length ? cg : '');
+  PJ.orig = readPJ();
+  $('pjGo').textContent = '儲存'; $('pjGo').disabled = false;
+  $('pjMask').classList.add('on');
+}
+function openCreate() {
+  PJ.mode = 'create'; PJ.p = null;
+  $('pjTitle').textContent = '新增分店專案'; $('pjSub').textContent = '會從「範本」分頁複製一份，並加進總表';
+  const f = [
+    pjField('分頁名稱（例如：楊梅1月）', 'pjTab', ''),
+    pjField('專案名稱（要包含「XX店」，例如：502楊梅店改裝）', 'pj專案名稱', ''),
+    pjUnit(S.unit !== '全部' ? S.unit : ''),
+    pjField('給檔期限', 'pj給檔期限', '', 'date'),
+    pjField('進場施工日', 'pj進場施工日', '', 'date'),
+    pjField('開幕／完工日', 'pj完工日', '', 'date')];
+  $('pjBody').replaceChildren(h('div', { class: 'grp i' }, f.map((x) => x.box)));
+  $('pjGo').textContent = '建立'; $('pjGo').disabled = false;
+  $('pjMask').classList.add('on');
+}
+function readPJ() {
+  const f = {};
+  ['專案名稱', '主辦單位', '給檔期限', '進場施工日', '完工日', '狀態'].forEach((k) => { const el = $('pj' + k); if (el) f[k] = el.value.trim(); });
+  return f;
+}
+$('pjCancel').onclick = () => $('pjMask').classList.remove('on');
+$('pjGo').onclick = async () => {
+  const btn = $('pjGo'); const now = readPJ();
+  try {
+    if (PJ.mode === 'create') {
+      const tab = $('pjTab').value.trim();
+      if (!tab) { toast('請填分頁名稱'); return; }
+      if (!/[^0-9\s]{2}店/.test(now['專案名稱'])) { toast('專案名稱要包含「XX店」'); return; }
+      if (!now['主辦單位']) { toast('請選事業單位'); return; }
+      btn.disabled = true; btn.textContent = '建立中…';
+      await post({ action: 'create', tab, fields: now });
+      $('pjMask').classList.remove('on'); toast('已建立「' + tab + '」'); S.tab = tab; S.unit = now['主辦單位'] || S.unit; localStorage.setItem('km_tab', tab); localStorage.setItem('km_unit', S.unit); load(true);
+    } else {
+      const fields = {}; for (const k in now) if (now[k] !== PJ.orig[k]) fields[k] = now[k];
+      const contacts = [...document.querySelectorAll('#pjBody input[data-cell]')].filter((el) => el.value.trim() !== el.dataset.orig).map((el) => ({ cell: el.dataset.cell, who: el.value.trim() }));
+      if (!Object.keys(fields).length && !contacts.length) { $('pjMask').classList.remove('on'); return; }
+      btn.disabled = true; btn.textContent = '儲存中…';
+      await post({ action: 'project', tab: PJ.p.tab, fields, contacts });
+      $('pjMask').classList.remove('on'); toast('已儲存'); load(true);
+    }
+  } catch (err) { toast('失敗：' + err.message, 4000); btn.disabled = false; btn.textContent = PJ.mode === 'create' ? '建立' : '儲存'; }
+};
+
+// ── 登入／離開管理模式 ──
+async function adminLogin(msg) {
+  const v = prompt(msg || '請輸入管理密碼');
+  if (!v) return false;
+  try {
+    const j = await fetch(API, { method: 'POST', body: JSON.stringify({ action: 'login', admin: v.trim() }) }).then((r) => r.json());
+    if (!j.ok) throw new Error(j.error === '未知的動作' ? '後台還是舊版，請到 Apps Script 更新 Code.gs 並部署新版本' : (j.error || '密碼不對'));
+    localStorage.setItem('km_admin', v.trim()); toast('已進入管理模式'); render();
+    return true;
+  } catch (err) { toast(err.message, 4000); return false; }
+}
+$('adminBtn').onclick = async () => {
+  if (isAdmin()) { if (confirm('離開管理模式？')) { localStorage.removeItem('km_admin'); render(); } return; }
+  adminLogin();
+};
+$('adminExit').onclick = (e) => { e.preventDefault(); localStorage.removeItem('km_admin'); render(); };
+
+$('reload').onclick = () => load();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.data) load(true); });
+load();
+</script>
+</body>
+</html>
