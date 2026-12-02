@@ -4,7 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#3E2F63">
-<title>115 改裝專案</title>
+<title>設計專案管理表</title>
+<meta name="description" content="各店設計、施工、驗收進度與現場照片">
+<meta property="og:title" content="設計專案管理表">
+<meta property="og:description" content="各店設計、施工、驗收進度與現場照片">
+<meta property="og:type" content="website">
 <style>
 :root{
   --p:#5B3F8C; --pl:#EEE8F6; --pbg:#F6F4FA;
@@ -168,25 +172,36 @@ textarea.cell-ed{min-width:200px;resize:vertical}
 /* 列印 */
 #printArea{display:none}
 .prbtn{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600}
+.pr{color:#000;font-size:11px;font-family:inherit}
+.pr h1{font-size:18px;margin:0}
+.pr .meta{color:#555;margin:2px 0 10px}
+.pr .k{display:flex;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.pr .k div{border:1px solid #bbb;border-radius:6px;padding:6px 10px;min-width:110px}
+.pr .k b{display:block;font-size:16px}
+.pr h2{font-size:13px;margin:14px 0 6px;border-left:4px solid #5B3F8C;padding-left:6px;color:#000}
+.pr table{border-collapse:collapse;width:100%}
+.pr th,.pr td{border:1px solid #bbb;padding:4px 6px;text-align:left;vertical-align:top;white-space:pre-line}
+.pr th{background:#EEE8F6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pr tr{break-inside:avoid}
+.pr .bad{color:#C00000;font-weight:700}
+.pr .fix{color:#B4540B;font-weight:700}
+.pr .sign{display:flex;gap:40px;margin-top:24px}
+.pr .sign div{border-top:1px solid #000;width:180px;padding-top:4px;text-align:center}
+/* 預覽 */
+.pv{position:fixed;inset:0;z-index:150;background:#2A2433;display:none;flex-direction:column}
+.pv.on{display:flex}
+.pv-bar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px}
+.pv-bar b{flex:1 1 auto;font-size:15px;color:#fff;min-width:140px}
+.pv-bar select{border-radius:8px;border:0;padding:8px 10px;color:var(--fg);background:#fff}
+.pv-bar .btn{color:var(--fg);padding:8px 14px}
+.pv-bar .btn.main{color:#fff}
+.pv-body{flex:1;overflow:auto;padding:10px 16px 30px}
+.paper{background:#fff;width:297mm;min-height:210mm;padding:12mm;margin:0 auto;box-shadow:0 6px 30px rgba(0,0,0,.4);transform-origin:top left}
 @media print{
   @page{size:A4 landscape;margin:12mm}
   html,body{background:#fff !important}
   body>*:not(#printArea){display:none !important}
-  #printArea{display:block;color:#000;font-size:11px}
-  .pr h1{font-size:18px;margin:0}
-  .pr .meta{color:#555;margin:2px 0 10px}
-  .pr .k{display:flex;gap:10px;margin-bottom:10px}
-  .pr .k div{border:1px solid #bbb;border-radius:6px;padding:6px 10px;min-width:120px}
-  .pr .k b{display:block;font-size:16px}
-  .pr h2{font-size:13px;margin:14px 0 6px;border-left:4px solid #5B3F8C;padding-left:6px}
-  .pr table{border-collapse:collapse;width:100%}
-  .pr th,.pr td{border:1px solid #bbb;padding:4px 6px;text-align:left;vertical-align:top}
-  .pr th{background:#EEE8F6 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .pr tr{break-inside:avoid}
-  .pr .bad{color:#C00000;font-weight:700}
-  .pr .fix{color:#B4540B;font-weight:700}
-  .pr .sign{display:flex;gap:40px;margin-top:24px}
-  .pr .sign div{border-top:1px solid #000;width:180px;padding-top:4px;text-align:center}
+  #printArea{display:block}
 }
 /* 表格模式 */
 body.wide .wrap{max-width:1500px}
@@ -243,7 +258,7 @@ table.grid td.c-note{color:#4B5060;font-size:12px}
 
 <header class="top">
   <div class="top-row">
-    <h1>115 改裝專案<small id="updated">讀取中…</small></h1>
+    <h1>設計專案管理表<small id="updated">讀取中…</small></h1>
     <button class="icon-btn" id="adminBtn" aria-label="管理模式" title="管理模式">⚙️</button>
     <button class="icon-btn" id="reload" aria-label="重新整理">⟳</button>
   </div>
@@ -251,7 +266,7 @@ table.grid td.c-note{color:#4B5060;font-size:12px}
   <nav class="tabs" id="tabs"></nav>
 </header>
 
-<div class="adminbar" id="adminBar">🔧 管理模式：所有欄位都能改、可新增／刪除項目與照片、可編輯專案　<a href="#" id="adminExit">離開管理模式</a></div>
+<div class="adminbar" id="adminBar"></div>
 <main class="wrap" id="main"><div class="empty">讀取中…</div></main>
 
 <!-- 照片放大 -->
@@ -343,6 +358,13 @@ table.grid td.c-note{color:#4B5060;font-size:12px}
 
 <div class="toast" id="toast"></div>
 <div id="printArea"></div>
+<div class="pv" id="pv">
+  <div class="pv-bar"><b>列印預覽（A4 橫式）</b>
+    <select id="pvUnit" aria-label="事業單位"></select>
+    <button class="btn main" id="pvPrint" style="flex:none">🖨 列印／存 PDF</button>
+    <button class="btn" id="pvClose" style="flex:none">關閉</button></div>
+  <div class="pv-body" id="pvBody"></div>
+</div>
 
 <script>
 // ★ Apps Script「網頁應用程式」網址（/exec 結尾）
@@ -465,18 +487,18 @@ function attnReasons(it) {
   else if (it.accept === '需改善' && it.recheck !== '合格') r.push(it.rephotos && it.rephotos.length ? '待複驗（已上傳改善照片）' : '驗收需改善');
   return r;
 }
-function printOverview() {
-  const P = inUnit().slice().sort((a, b) => (a.status === '結案') - (b.status === '結案') || String(a.finish).localeCompare(String(b.finish)));
+function buildReport(unit) {
+  const P = S.data.projects.filter((p) => unit === '全部' || p.unit === unit).slice().sort((a, b) => (a.status === '結案') - (b.status === '結案') || String(a.finish).localeCompare(String(b.finish)));
   const act = P.filter((p) => p.status !== '結案');
   const sum = (k) => act.reduce((t, p) => t + p[k], 0);
   const today = new Date().toLocaleDateString('zh-TW');
-  const unitName = S.unit === '全部' ? '全部事業單位' : S.unit;
+  const unitName = unit === '全部' ? '全部事業單位' : unit;
   const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '-';
   const alerts = (p) => [p.lateGive && '給檔逾期 ' + p.lateGive, p.lateBuild && '施工逾期 ' + p.lateBuild, p.delayed && '延期 ' + p.delayed, p.recheck && '待複驗 ' + p.recheck].filter(Boolean).join('、') || '正常';
   const rows = [];
   act.forEach((p) => p.items.forEach((it) => { const r = attnReasons(it); if (r.length) rows.push([p, it, r]); }));
   const box = h('div', { class: 'pr' },
-    h('h1', null, '115 改裝專案進度報告｜' + unitName),
+    h('h1', null, '設計專案進度報告｜' + unitName),
     h('div', { class: 'meta' }, '列印日期：' + today + '　資料更新：' + new Date(S.data.updated).toLocaleString('zh-TW')),
     h('div', { class: 'k' },
       [['進行中專案', act.length + ' 個'], ['設計給檔', sum('delivered') + ' / ' + sum('total')], ['施工完工', sum('built') + ' / ' + sum('total')], ['驗收', sum('accepted') + ' / ' + sum('total')],
@@ -499,9 +521,30 @@ function printOverview() {
         h('td', null, [it.issue, it.report].filter(Boolean).join('\n')),
         h('td', null, r.some((x) => /施工|驗收|複驗/.test(x)) ? (it.vendor || it.contact || '發包單位') : (it.designer || '設計')))))) : h('div', null, '目前沒有需要處理的項目。'),
     h('div', { class: 'sign' }, h('div', null, '製表'), h('div', null, '審核'), h('div', null, '核准')));
-  $('printArea').replaceChildren(box);
-  setTimeout(() => window.print(), 100);
+  return box;
 }
+function printOverview() {
+  const sel = $('pvUnit');
+  sel.replaceChildren(...['全部'].concat(unitList()).map((u) => new Option(u === '全部' ? '全部事業單位' : u, u)));
+  sel.value = S.unit;
+  showPreview();
+  $('pv').classList.add('on'); document.body.style.overflow = 'hidden';
+}
+function showPreview() {
+  const paper = h('div', { class: 'paper' }, buildReport($('pvUnit').value));
+  $('pvBody').replaceChildren(paper);
+  // 手機上縮小紙張
+  requestAnimationFrame(() => {
+    const avail = $('pvBody').clientWidth - 32, w = paper.offsetWidth;
+    if (w > avail) { const k = avail / w; paper.style.transform = 'scale(' + k + ')'; paper.style.marginBottom = -(paper.offsetHeight * (1 - k)) + 'px'; paper.style.marginLeft = '0'; }
+  });
+}
+$('pvUnit').onchange = showPreview;
+$('pvClose').onclick = () => { $('pv').classList.remove('on'); document.body.style.overflow = ''; };
+$('pvPrint').onclick = () => {
+  $('printArea').replaceChildren(buildReport($('pvUnit').value));
+  setTimeout(() => window.print(), 50);
+};
 
 function pgrid(list) {
   return h('div', { class: 'pgrid' }, list.map((p) => h('div', { class: 'card proj' + (p.status === '結案' ? ' closed' : ''), onclick: () => go(p.tab) },
@@ -522,12 +565,12 @@ function renderOverview() {
       kpi('設計給檔', sum('delivered') + ' / ' + sum('total')),
       kpi('施工完工', sum('built') + ' / ' + sum('total')),
       kpi('需要處理', attn + ' 項', attn > 0)),
-    h('div', { class: 'toolbar', style: 'margin-top:18px' }, h('h2', { class: 'sec', style: 'margin:0;flex:1' }, (S.unit === '全部' ? '' : S.unit + ' ') + '各店進度（點卡片進入）'), h('button', { class: 'prbtn', onclick: printOverview }, '🖨 列印總覽報告')),
+    h('div', { class: 'toolbar', style: 'margin-top:18px' }, h('h2', { class: 'sec', style: 'margin:0;flex:1' }, (S.unit === '全部' ? '' : S.unit + ' ') + '各店進度（點卡片進入）'), h('button', { class: 'prbtn', onclick: printOverview }, '🖨 列印預覽')),
     ...(isAdmin() ? [h('div', { class: 'headbtns' }, h('button', { class: 'addbtn', style: 'margin-left:0', onclick: openCreate }, '＋ 新增分店專案'))] : []),
     ...(sorted.length ? (S.unit === '全部'
       ? unitList().filter((u) => sorted.some((p) => p.unit === u)).flatMap((u) => [h('h2', { class: 'unit-h' }, ubadge(u), u === '佳瑪' ? '佳瑪生活百貨' : u === '艾瑪特' ? '艾瑪特服飾' : u === 'JCPARK' ? 'JCPARK 食尚廣場' : u), pgrid(sorted.filter((p) => p.unit === u))])
       : [pgrid(sorted)])
-      : [h('div', { class: 'empty' }, S.unit + ' 目前沒有改裝專案' + (isAdmin() ? '，可以按「＋ 新增分店專案」建立。' : '。'))]));
+      : [h('div', { class: 'empty' }, S.unit + ' 目前沒有專案' + (isAdmin() ? '，可以按「＋ 新增分店專案」建立。' : '。'))]));
 }
 
 function renderProject(p) {
@@ -1090,7 +1133,8 @@ $('adminBtn').onclick = async () => {
   if (isAdmin()) { if (confirm('離開管理模式？')) { localStorage.removeItem('km_admin'); render(); } return; }
   adminLogin();
 };
-$('adminExit').onclick = (e) => { e.preventDefault(); localStorage.removeItem('km_admin'); render(); };
+$('adminBar').replaceChildren('🔧 管理模式：所有欄位都能改、可新增／刪除項目與照片、可編輯專案　',
+  h('a', { href: '#', onclick: (e) => { e.preventDefault(); localStorage.removeItem('km_admin'); render(); } }, '離開管理模式'));
 
 $('reload').onclick = () => load();
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.data) load(true); });
