@@ -304,6 +304,9 @@ body.wide .bars{gap:28px}
 .blk .chip.bad{background:#FDECEC;color:#B00000}
 /* 表格：去掉各區底色，改成細頂線 */
 td.cd,td.cb,td.ca,td.cr{background:#fff}
+/* 專案設計負責的區塊＝紫色；發包單位負責的區塊維持綠／橘 */
+th.gi,th.gd,th.ga{background:var(--purple) !important}
+table.grid thead tr.g th+th{border-left:2px solid #fff}
 .gtog{background:rgba(255,255,255,.22);color:#fff}
 .gtog:hover{background:rgba(255,255,255,.35)}
 table.grid th.gs,table.grid td.gs{border-left:1px solid #E2DFE8}
