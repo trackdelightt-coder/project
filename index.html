@@ -169,6 +169,20 @@ textarea.cell-ed{min-width:200px;resize:vertical}
 .ibtn.plus:hover{background:rgba(91,63,140,.06)}
 .ibtn.plus.re{border-color:#E9B98A;color:#B4540B}
 .ibtn.plus.re:hover{background:rgba(180,84,11,.06)}
+/* 問題總結 */
+.sumbox{margin-top:12px;background:#FFF8E1;border:1px solid #F3DE9A;border-radius:12px;padding:10px 12px}
+.sumbox.ed{cursor:text}
+.sumbox.ed:hover{border-color:#E0C25A}
+.sumh{display:flex;justify-content:space-between;font-weight:700;font-size:13px;color:#7A5B00}
+.sumhint{font-weight:400;font-size:12px;opacity:.7}
+.sumtxt{margin-top:4px;white-space:pre-line;font-size:14px;color:#3F3510}
+.sumgrid{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:4px 18px;font-size:14px;color:#3F3510}
+.sumgrid li{display:flex;gap:6px;align-items:flex-start;min-width:0}
+.sumgrid .sn{flex:none;min-width:20px;height:20px;border-radius:6px;background:#F3DE9A;color:#6A4E00;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.pr .sumgrid{grid-template-columns:repeat(3,minmax(0,1fr));font-size:11px;color:#000;gap:2px 14px}
+.pr .sumgrid .sn{min-width:16px;height:16px;font-size:10px;background:#eee;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sumtxt.empty{color:#A89A6A}
+.sumline{margin-top:8px;font-size:13px;color:#7A5B00;background:#FFF8E1;border-radius:8px;padding:6px 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
 /* 列印 */
 #printArea{display:none}
 .prbtn{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600}
@@ -513,6 +527,9 @@ function buildReport(unit) {
         h('td', null, p.built + '/' + p.total + '（' + pct(p.built, p.total) + '）'),
         h('td', null, p.accepted + '/' + p.total),
         h('td', { class: alerts(p) === '正常' ? '' : 'bad' }, alerts(p)))))),
+    ...(P.some((p) => p.summary) ? [h('h2', null, '問題總結'), h('table', null,
+      h('thead', null, h('tr', null, h('th', { style: 'width:22%' }, '專案'), h('th', null, '問題總結'))),
+      h('tbody', null, P.filter((p) => p.summary).map((p) => h('tr', null, h('td', null, p.name), h('td', null, sumList(p.summary))))))] : []),
     h('h2', null, '需要處理的項目（' + rows.length + ' 項）'),
     rows.length ? h('table', null,
       h('thead', null, h('tr', null, ['分店', '項次', '項目', '狀況', '說明／回報', '負責'].map((t) => h('th', null, t)))),
@@ -546,9 +563,41 @@ $('pvPrint').onclick = () => {
   setTimeout(() => window.print(), 50);
 };
 
+// ── 問題總結（每個專案一欄，存在總表 N 欄） ──
+function sumList(text, cls) {
+  const lines = String(text).split(/\n+/).map((l) => l.trim()).filter(Boolean);
+  return h('ol', { class: 'sumgrid' + (cls ? ' ' + cls : '') }, lines.map((l) => {
+    const m = l.match(/^(\d+)[\.、．)）]\s*(.*)$/);
+    return h('li', null, h('span', { class: 'sn' }, m ? m[1] : '•'), h('span', null, m ? m[2] : l));
+  }));
+}
+function summaryBox(p) {
+  const adm = isAdmin();
+  if (!p.summary && !adm) return null;
+  const txt = p.summary ? sumList(p.summary) : h('div', { class: 'sumtxt empty' }, '（點一下填寫這個專案目前的問題重點）');
+  const box = h('div', { class: 'sumbox' + (adm ? ' ed' : '') }, h('div', { class: 'sumh' }, '⚠️ 問題總結', adm ? h('span', { class: 'sumhint' }, '點一下修改') : null), txt);
+  if (adm) box.addEventListener('click', () => {
+    if (box.querySelector('textarea')) return;
+    const ta = h('textarea', { class: 'cell-ed', rows: 4 }); ta.value = p.summary || '';
+    const save = h('button', { class: 'ibtn main' }, '儲存'), cancel = h('button', { class: 'ibtn' }, '取消');
+    txt.replaceWith(h('div', null, ta, h('div', { class: 'ibtns', style: 'margin-top:6px' }, save, cancel)));
+    ta.focus();
+    cancel.onclick = (e) => { e.stopPropagation(); render(); };
+    save.onclick = async (e) => {
+      e.stopPropagation();
+      const v = ta.value.trim();
+      if (v === (p.summary || '')) return render();
+      save.disabled = true; save.textContent = '儲存中…';
+      try { await post({ action: 'project', tab: p.tab, fields: { 問題總結: v } }); p.summary = v; toast('已儲存'); keepScroll(render); }
+      catch (err) { toast('儲存失敗：' + err.message, 4000); save.disabled = false; save.textContent = '儲存'; }
+    };
+  });
+  return box;
+}
+
 function pgrid(list) {
   return h('div', { class: 'pgrid' }, list.map((p) => h('div', { class: 'card proj' + (p.status === '結案' ? ' closed' : ''), onclick: () => go(p.tab) },
-    projHead(p), bars(p), alertChips(p))));
+    projHead(p), p.summary ? h('div', { class: 'sumline' }, '⚠️ ' + p.summary) : null, bars(p), alertChips(p))));
 }
 
 function renderOverview() {
@@ -578,7 +627,7 @@ function renderProject(p) {
     [['主辦單位', p.host], ['給檔期限', p.due], ['進場施工日', p.entry], ['開幕／完工日', p.finish]].map(([l, v]) =>
       h('div', null, h('div', { class: 'l' }, l), h('div', null, v || '—'))));
   const contacts = p.contacts.some((c) => c.who) ? h('div', { class: 'contacts' }, p.contacts.filter((c) => c.who).map((c) => h('span', { class: 'contact' }, h('span', null, c.unit), c.who))) : null;
-  const summary = h('div', { class: 'card' }, projHead(p), bars(p), alertChips(p), info, contacts,
+  const summary = h('div', { class: 'card' }, projHead(p), summaryBox(p), bars(p), alertChips(p), info, contacts,
     isAdmin() ? h('div', { class: 'headbtns' }, h('button', { class: 'btn', style: 'flex:none', onclick: () => openProject(p) }, '✏️ 編輯專案資訊／狀態')) : null);
 
   const all = p.items;
