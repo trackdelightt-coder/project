@@ -165,6 +165,29 @@ textarea.cell-ed{min-width:200px;resize:vertical}
 .ibtn.plus:hover{background:rgba(91,63,140,.06)}
 .ibtn.plus.re{border-color:#E9B98A;color:#B4540B}
 .ibtn.plus.re:hover{background:rgba(180,84,11,.06)}
+/* 列印 */
+#printArea{display:none}
+.prbtn{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600}
+@media print{
+  @page{size:A4 landscape;margin:12mm}
+  html,body{background:#fff !important}
+  body>*:not(#printArea){display:none !important}
+  #printArea{display:block;color:#000;font-size:11px}
+  .pr h1{font-size:18px;margin:0}
+  .pr .meta{color:#555;margin:2px 0 10px}
+  .pr .k{display:flex;gap:10px;margin-bottom:10px}
+  .pr .k div{border:1px solid #bbb;border-radius:6px;padding:6px 10px;min-width:120px}
+  .pr .k b{display:block;font-size:16px}
+  .pr h2{font-size:13px;margin:14px 0 6px;border-left:4px solid #5B3F8C;padding-left:6px}
+  .pr table{border-collapse:collapse;width:100%}
+  .pr th,.pr td{border:1px solid #bbb;padding:4px 6px;text-align:left;vertical-align:top}
+  .pr th{background:#EEE8F6 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pr tr{break-inside:avoid}
+  .pr .bad{color:#C00000;font-weight:700}
+  .pr .fix{color:#B4540B;font-weight:700}
+  .pr .sign{display:flex;gap:40px;margin-top:24px}
+  .pr .sign div{border-top:1px solid #000;width:180px;padding-top:4px;text-align:center}
+}
 /* 表格模式 */
 body.wide .wrap{max-width:1500px}
 body.wide header.top .top-row, body.wide .tabs{max-width:1500px}
@@ -291,7 +314,7 @@ table.grid td.c-note{color:#4B5060;font-size:12px}
         <div class="fld"><label for="f施工日期">施工日期</label><input type="date" id="f施工日期"></div>
         <div class="fld"><label for="f施工進度">施工進度</label><select id="f施工進度"></select></div>
       </div>
-      <div class="fld"><label for="f施工回報">施工回報</label><textarea id="f施工回報"></textarea></div>
+      <div class="fld"><label for="f施工回報">回報／進度</label><textarea id="f施工回報"></textarea></div>
     </div>
     <div class="grp a">
       <h4>驗收｜專案設計填寫</h4>
@@ -319,6 +342,7 @@ table.grid td.c-note{color:#4B5060;font-size:12px}
 </div>
 
 <div class="toast" id="toast"></div>
+<div id="printArea"></div>
 
 <script>
 // ★ Apps Script「網頁應用程式」網址（/exec 結尾）
@@ -432,6 +456,53 @@ function projHead(p) {
     p.status === '完工後改善' ? h('div', { class: 'count fix' }, '🔧 完工後改善') : h('div', { class: 'count' + (/逾期/.test(p.countdown) ? ' late' : '') }, p.countdown || ''));
 }
 
+function attnReasons(it) {
+  const r = [];
+  if (it.dueRemind === '逾期') r.push('給檔逾期');
+  if (it.buildRemind === '逾期未施工') r.push('施工逾期');
+  if (it.buildRemind === '延期') r.push('施工延期');
+  if (it.recheck === '仍需改善') r.push('複驗仍需改善');
+  else if (it.accept === '需改善' && it.recheck !== '合格') r.push(it.rephotos && it.rephotos.length ? '待複驗（已上傳改善照片）' : '驗收需改善');
+  return r;
+}
+function printOverview() {
+  const P = inUnit().slice().sort((a, b) => (a.status === '結案') - (b.status === '結案') || String(a.finish).localeCompare(String(b.finish)));
+  const act = P.filter((p) => p.status !== '結案');
+  const sum = (k) => act.reduce((t, p) => t + p[k], 0);
+  const today = new Date().toLocaleDateString('zh-TW');
+  const unitName = S.unit === '全部' ? '全部事業單位' : S.unit;
+  const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '-';
+  const alerts = (p) => [p.lateGive && '給檔逾期 ' + p.lateGive, p.lateBuild && '施工逾期 ' + p.lateBuild, p.delayed && '延期 ' + p.delayed, p.recheck && '待複驗 ' + p.recheck].filter(Boolean).join('、') || '正常';
+  const rows = [];
+  act.forEach((p) => p.items.forEach((it) => { const r = attnReasons(it); if (r.length) rows.push([p, it, r]); }));
+  const box = h('div', { class: 'pr' },
+    h('h1', null, '115 改裝專案進度報告｜' + unitName),
+    h('div', { class: 'meta' }, '列印日期：' + today + '　資料更新：' + new Date(S.data.updated).toLocaleString('zh-TW')),
+    h('div', { class: 'k' },
+      [['進行中專案', act.length + ' 個'], ['設計給檔', sum('delivered') + ' / ' + sum('total')], ['施工完工', sum('built') + ' / ' + sum('total')], ['驗收', sum('accepted') + ' / ' + sum('total')],
+        ['需要處理', (sum('lateGive') + sum('lateBuild') + sum('delayed') + sum('recheck')) + ' 項']].map(([l, v]) => h('div', null, l, h('b', null, v)))),
+    h('h2', null, '各店進度'),
+    h('table', null,
+      h('thead', null, h('tr', null, ['事業單位', '專案', '狀態', '完工日', '距完工', '設計給檔', '施工完工', '驗收', '提醒'].map((t) => h('th', null, t)))),
+      h('tbody', null, P.map((p) => h('tr', null,
+        h('td', null, p.unit), h('td', null, p.name), h('td', { class: p.status === '完工後改善' ? 'fix' : '' }, p.status || ''),
+        h('td', null, p.finish || ''), h('td', { class: /逾期/.test(p.countdown) ? 'bad' : '' }, p.status === '完工後改善' ? '—' : (p.countdown || '')),
+        h('td', null, p.delivered + '/' + p.total + '（' + pct(p.delivered, p.total) + '）'),
+        h('td', null, p.built + '/' + p.total + '（' + pct(p.built, p.total) + '）'),
+        h('td', null, p.accepted + '/' + p.total),
+        h('td', { class: alerts(p) === '正常' ? '' : 'bad' }, alerts(p)))))),
+    h('h2', null, '需要處理的項目（' + rows.length + ' 項）'),
+    rows.length ? h('table', null,
+      h('thead', null, h('tr', null, ['分店', '項次', '項目', '狀況', '說明／回報', '負責'].map((t) => h('th', null, t)))),
+      h('tbody', null, rows.map(([p, it, r]) => h('tr', null,
+        h('td', null, p.tab), h('td', null, noLabel(it)), h('td', null, it.name), h('td', { class: 'bad' }, r.join('、')),
+        h('td', null, [it.issue, it.report].filter(Boolean).join('\n')),
+        h('td', null, r.some((x) => /施工|驗收|複驗/.test(x)) ? (it.vendor || it.contact || '發包單位') : (it.designer || '設計')))))) : h('div', null, '目前沒有需要處理的項目。'),
+    h('div', { class: 'sign' }, h('div', null, '製表'), h('div', null, '審核'), h('div', null, '核准')));
+  $('printArea').replaceChildren(box);
+  setTimeout(() => window.print(), 100);
+}
+
 function pgrid(list) {
   return h('div', { class: 'pgrid' }, list.map((p) => h('div', { class: 'card proj' + (p.status === '結案' ? ' closed' : ''), onclick: () => go(p.tab) },
     projHead(p), bars(p), alertChips(p))));
@@ -451,7 +522,7 @@ function renderOverview() {
       kpi('設計給檔', sum('delivered') + ' / ' + sum('total')),
       kpi('施工完工', sum('built') + ' / ' + sum('total')),
       kpi('需要處理', attn + ' 項', attn > 0)),
-    h('h2', { class: 'sec' }, (S.unit === '全部' ? '' : S.unit + ' ') + '各店進度（點卡片進入）'),
+    h('div', { class: 'toolbar', style: 'margin-top:18px' }, h('h2', { class: 'sec', style: 'margin:0;flex:1' }, (S.unit === '全部' ? '' : S.unit + ' ') + '各店進度（點卡片進入）'), h('button', { class: 'prbtn', onclick: printOverview }, '🖨 列印總覽報告')),
     ...(isAdmin() ? [h('div', { class: 'headbtns' }, h('button', { class: 'addbtn', style: 'margin-left:0', onclick: openCreate }, '＋ 新增分店專案'))] : []),
     ...(sorted.length ? (S.unit === '全部'
       ? unitList().filter((u) => sorted.some((p) => p.unit === u)).flatMap((u) => [h('h2', { class: 'unit-h' }, ubadge(u), u === '佳瑪' ? '佳瑪生活百貨' : u === '艾瑪特' ? '艾瑪特服飾' : u === 'JCPARK' ? 'JCPARK 食尚廣場' : u), pgrid(sorted.filter((p) => p.unit === u))])
@@ -503,7 +574,7 @@ function tableView(p, list) {
   // 各區欄位
   const G = {
     d: { name: '設計進度｜專案設計', cols: C.d ? ['設計'] : ['注意／備註', '設計狀態', '預計給檔', '實際給檔', '設計人員'] },
-    b: { name: '發包與施工｜發包單位', cols: C.b ? ['施工'] : ['施工進度', '施工日期', '廠商', '窗口', '施工回報'] },
+    b: { name: '發包與施工｜發包單位', cols: C.b ? ['施工'] : ['施工進度', '施工日期', '廠商', '窗口', '回報／進度'] },
     a: { name: '驗收｜專案設計', cols: C.a ? ['驗收'] : ['驗收結果', '問題說明', '驗收照片'] },
     r: { name: '複驗｜發包單位上傳照片', cols: C.r ? ['複驗'] : ['複驗照片', '複驗結果'] }
   };
