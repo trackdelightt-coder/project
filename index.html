@@ -482,6 +482,55 @@ main.wrap>.card:first-child{box-shadow:var(--shadow);border-color:var(--line2)}
 .sum-l>div:last-child{min-width:0}
 .sum-name{font-size:16px;line-height:1.35}
 .proj .count{flex:none;font-size:15px}
+
+/* ===== 各店時程 ===== */
+.tg{margin-top:18px;padding:16px 18px 14px}
+.tg-hd{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tg-hd h3{margin:0;font-size:15px;letter-spacing:.5px;flex:1}
+.tg-lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#6B7080;align-items:center}
+.tg-lg i{display:inline-block;width:16px;height:8px;border-radius:4px;margin-right:5px;vertical-align:0}
+.tg-lg em{display:inline-block;width:8px;height:8px;transform:rotate(45deg);margin-right:6px;vertical-align:1px}
+.tg-mode button{padding:4px 10px}
+.tg-scroll{overflow-x:auto;margin-top:12px}
+.tg-g{min-width:720px}
+.tg-mh,.tg-row,.tg-tlayer{display:grid;grid-template-columns:230px 1fr 92px}
+.tg-months{position:relative;height:24px;border-bottom:1px solid #E7E4EE}
+.tg-months span{position:absolute;top:3px;font-size:12px;color:#8A8F9B;padding-left:6px;white-space:nowrap}
+.tg-months small{font-size:10.5px;opacity:.8}
+.tg-rows{position:relative}
+.tg-row{cursor:pointer;border-radius:8px}
+.tg-row:hover{background:#F8F6FC}
+.tg-row>div{border-bottom:1px solid #F0EEF4}
+.tg-nm{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 4px;min-width:0}
+.tg-nm>div{min-width:0}
+.tg-nm b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tg-nm small{display:block;font-size:11px;color:#8A8F9B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tg-tl{position:relative;height:54px;overflow:hidden}
+.tg-vl{position:absolute;top:0;bottom:0;width:1px;background:#F0EEF4}
+.tg-bar{position:absolute;top:21px;height:12px;border-radius:6px}
+.tg-d{background:#C9D6EA}
+.tg-b{background:#9ED2BF}
+.tg-gap{background:none;border-top:2px dotted #C9CCD6;height:0;top:26px;border-radius:0}
+.tg-ov{background:repeating-linear-gradient(135deg,#F7C9CF 0 5px,#FBE3E6 5px 10px);box-shadow:inset 0 0 0 1px #E8A0AA}
+.tg-fx{background:repeating-linear-gradient(135deg,#F6D9BC 0 5px,#FBEBDB 5px 10px);box-shadow:inset 0 0 0 1px #E2B07F}
+.tg-ms{position:absolute;top:21px;width:11px;height:11px;margin-left:-5.5px;transform:rotate(45deg);border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.08);z-index:2}
+.tg-ms.give,.tg-lg em.give{background:#1F3A5F}
+.tg-ms.fin,.tg-lg em.fin{background:#2E6F5E}
+.tg-ms.ent{background:#8A8F9B}
+.tg-tip{position:absolute;top:3px;font-size:11px;font-weight:700;white-space:nowrap;background:rgba(255,255,255,.9);padding:0 4px;border-radius:4px;z-index:3}
+.tg-tip.r{color:#C62F43}.tg-tip.o{color:#A6510F}
+.tg-cd{display:flex;align-items:center;justify-content:flex-end;font-size:13px;font-weight:700;color:#3D2D68;font-variant-numeric:tabular-nums;padding-right:4px}
+.tg-cd.late{color:#C62F43}.tg-cd.soon{color:#A6510F}.tg-cd.fix{color:#A6510F;font-size:12px}
+.tg-tlayer{position:absolute;inset:0;pointer-events:none}
+.tg-tcol{position:relative}
+.tg-today{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#6A4BB8;z-index:4}
+.tg-today span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:700;color:#fff;background:#6A4BB8;padding:1px 7px;border-radius:5px;white-space:nowrap}
+.tg-rows{margin-bottom:24px}
+.tg-cap{font-size:11.5px;color:#8A8F9B}
+.tg-nm .ubadge{flex:none;white-space:nowrap}
+.pgrid{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+.sum-meta{white-space:nowrap}
+@media (max-width:640px){.tg-mh,.tg-row,.tg-tlayer{grid-template-columns:118px 1fr 66px}.tg-g{min-width:620px}.tg-lg{display:none}.tg-nm .ubadge{display:none}.tg-nm small{display:none}.tg-nm b{font-size:12.5px;white-space:normal;line-height:1.3}.tg-cd{font-size:12px}.tg-nm{position:sticky;left:0;background:#fff;z-index:5}}
 </style>
 </head>
 <body>
@@ -602,7 +651,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycby6YXSQcu8B2UoixocuK35N
 
 const API = new URLSearchParams(location.search).get('api') || API_URL;
 const OVERVIEW = '__all__';
-const S = { data: null, tab: localStorage.getItem('km_tab') || OVERVIEW, unit: localStorage.getItem('km_unit') || '全部', filter: 'all',
+const S = { tlMode: (() => { try { return localStorage.getItem('km_tl') || '6'; } catch (e) { return '6'; } })(), data: null, tab: localStorage.getItem('km_tab') || OVERVIEW, unit: localStorage.getItem('km_unit') || '全部', filter: 'all',
   view: localStorage.getItem('km_view') || (innerWidth >= 820 ? 'table' : 'card'),
   col: (() => { try { return JSON.parse(localStorage.getItem('km_col')) || { d: true }; } catch (e) { return { d: true }; } })() };
 const FIELDS = ['階段', '項目', '點位數', '圖面編號', '注意備註', '給檔', '預計給檔', '實際給檔', '設計人員', '設計狀態', '發包窗口', '施工廠商', '施工日期', '施工進度', '施工回報', '驗收結果', '問題說明', '複驗結果'];
@@ -682,7 +731,7 @@ function render() {
   $('tabs').replaceChildren(
     h('button', { class: 'tab' + (S.tab === OVERVIEW ? ' on' : ''), onclick: () => go(OVERVIEW) }, S.unit === '全部' ? '總覽' : S.unit + '總覽'),
     ...P.map((p) => h('button', { class: 'tab' + (p.tab === S.tab ? ' on' : ''), onclick: () => go(p.tab) }, p.tab + (p.status === '結案' ? '（結案）' : ''))));
-  if (S.tab === OVERVIEW) return renderOverview();
+  if (S.tab === OVERVIEW) { renderOverview(); requestAnimationFrame(tlScroll); return; }
   const p = P.find((x) => x.tab === S.tab);
   if (p) renderProject(p);
 }
@@ -824,6 +873,68 @@ function pgrid(list) {
     projHead(p), p.summary ? h('div', { class: 'sumline' }, '⚠️ ' + p.summary) : null, bars(p), alertChips(p))));
 }
 
+
+// ── 各店時程（總覽） ─────────────────────────────
+function pdate(d, p) { const v = toISO(d, p); if (!v) return null; const [y, m, dd] = v.split('-').map(Number); return new Date(y, m - 1, dd); }
+function timeline(list) {
+  const DAY = 864e5, T = new Date(); T.setHours(0, 0, 0, 0);
+  const rows = list.filter((p) => p.status !== '結案').map((p) => {
+    const fin = pdate(p.finish, p), due = pdate(p.due, p) || fin, entry = pdate(p.entry, p);
+    if (!fin) return null;
+    // 設計期起點：最早的預計／實際給檔日；沒有或不早於給檔期限 → 給檔期限前 21 天
+    const ds = p.items.map((it) => pdate(it.planDate, p) || pdate(it.givenDate, p)).filter(Boolean);
+    let st = ds.length ? new Date(Math.min(...ds)) : null;
+    if (!st || st >= due) st = new Date(due - 21 * DAY);
+    return { p, st, due, entry: entry && entry > due ? entry : null, fin };
+  }).filter(Boolean).sort((a, b) => a.fin - b.fin);
+  if (!rows.length) return null;
+  const mode = S.tlMode || '6';
+  const mStart = (d) => new Date(d.getFullYear(), d.getMonth(), 1);
+  let A, B;
+  if (mode === 'all') { A = mStart(new Date(Math.min(...rows.map((r) => r.st), T))); B = new Date(Math.max(...rows.map((r) => r.fin), T)); B = new Date(B.getFullYear(), B.getMonth() + 1, 1); }
+  else { const back = mode === '3' ? 1 : 4, fwd = 2; A = new Date(T.getFullYear(), T.getMonth() - back, 1); B = new Date(T.getFullYear(), T.getMonth() + fwd, 1); }
+  const span = B - A, X = (d) => Math.max(0, Math.min(100, (d - A) / span * 100));
+  const md = (d) => (d.getMonth() + 1) + '/' + d.getDate();
+  const seg = (cls, a, b, extra) => { if (b <= A || a >= B) return null; return h('div', { class: 'tg-bar ' + cls, style: 'left:' + X(a) + '%;width:' + (X(b) - X(a)) + '%;' + (extra || '') }); };
+  const dot = (cls, d, tip) => (d < A || d > B) ? null : h('div', { class: 'tg-ms ' + cls, style: 'left:' + X(d) + '%', title: tip });
+  const grid = () => { const g = []; for (let d = new Date(A); d <= B; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) g.push(h('div', { class: 'tg-vl', style: 'left:' + X(d) + '%' })); return g; };
+  const months = []; for (let d = new Date(A); d < B; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) months.push(h('span', { style: 'left:' + X(d) + '%' }, (d.getMonth() + 1) + ' 月', d.getMonth() === 0 ? h('small', null, ' ' + d.getFullYear()) : null));
+  const body = rows.map(({ p, st, due, entry, fin }) => {
+    const fix = p.status === '完工後改善', late = !fix && fin < T;
+    const days = Math.round((fin - T) / DAY);
+    const bs = entry || due;
+    const tl = h('div', { class: 'tg-tl' }, ...grid(),
+      seg('tg-d', st, due),
+      entry ? seg('tg-gap', due, entry) : null,
+      seg('tg-b', bs, fin),
+      (late || fix) ? seg(fix ? 'tg-fx' : 'tg-ov', fin, T) : null,
+      dot('give', due, '給檔期限 ' + md(due)),
+      entry ? dot('ent', entry, '進場施工 ' + md(entry)) : null,
+      dot('fin', fin, '完工日 ' + md(fin)),
+      (late || fix) && fin >= A ? h('div', { class: 'tg-tip ' + (fix ? 'o' : 'r'), style: 'left:calc(' + X(fin) + '% + 6px)' }, fix ? '改善中' : '逾期 ' + (-days) + ' 天') : null);
+    return h('div', { class: 'tg-row', onclick: () => go(p.tab), title: '點一下進入 ' + p.name },
+      h('div', { class: 'tg-nm' }, ubadge(p.unit), h('div', null, h('b', null, p.name), h('small', null, '給檔 ' + md(due) + (entry ? '・進場 ' + md(entry) : '') + '・完工 ' + md(fin)))),
+      tl,
+      h('div', { class: 'tg-cd' + (late ? ' late' : fix ? ' fix' : days <= 7 ? ' soon' : '') }, fix ? '完工後改善' : late ? '逾期 ' + (-days) + ' 天' : days === 0 ? '今天完工' : days + ' 天'));
+  });
+  const today = T >= A && T <= B ? h('div', { class: 'tg-today', style: 'left:' + X(T) + '%' }, h('span', null, '今天 ' + md(T))) : null;
+  const mbtn = (v, l) => h('button', { class: mode === v ? 'on' : '', onclick: () => { S.tlMode = v; try { localStorage.setItem('km_tl', v); } catch (e) {} render(); } }, l);
+  return h('div', { class: 'card tg' },
+    h('div', { class: 'tg-hd' }, h('h3', null, '各店時程'),
+      h('div', { class: 'tg-lg' }, h('span', null, h('i', { class: 'tg-d' }), '設計期'), h('span', null, h('i', { class: 'tg-b' }), '施工期'), h('span', null, h('i', { class: 'tg-ov' }), '逾期'), h('span', null, h('i', { class: 'tg-fx' }), '完工後改善'),
+        h('span', null, h('em', { class: 'give' }), '給檔期限'), h('span', null, h('em', { class: 'fin' }), '完工日')),
+      h('div', { class: 'vtog tg-mode' }, mbtn('3', '3 個月'), mbtn('6', '6 個月'), mbtn('all', '全部'))),
+    h('div', { class: 'tg-scroll' }, h('div', { class: 'tg-g' },
+      h('div', { class: 'tg-mh' }, h('div'), h('div', { class: 'tg-months' }, ...months), h('div')),
+      h('div', { class: 'tg-rows' }, ...body, h('div', { class: 'tg-tlayer' }, h('div'), h('div', { class: 'tg-tcol' }, today), h('div'))))),
+    h('div', { class: 'tg-cap' }, '點任一列直接進入該店頁面'));
+}
+
+function tlScroll() {
+  const sc = document.querySelector('.tg-scroll'), t = document.querySelector('.tg-today');
+  if (!sc || !t || sc.scrollWidth <= sc.clientWidth + 2) return;
+  sc.scrollLeft = Math.max(0, t.getBoundingClientRect().left - sc.getBoundingClientRect().left + sc.scrollLeft - sc.clientWidth * 0.55);
+}
 function renderOverview() {
   document.body.classList.remove('wide'); document.body.classList.add('ov');
   const P = inUnit();
@@ -833,7 +944,7 @@ function renderOverview() {
   const IC = {
     proj: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
     design: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
-    build: '<path d="M2 20h20"/><path d="M5 20V9l7-5 7 5v11"/><path d="M10 20v-5h4v5"/>',
+    build: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
     alert: '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/>' };
   const kpi = (l, v, bad, ic, pct) => {
     const k = h('div', { class: 'kpi' + (bad ? ' is-bad' : '') },
@@ -854,6 +965,7 @@ function renderOverview() {
       kpi('設計給檔', sum('delivered') + ' / ' + sum('total'), false, 'design', pc(sum('delivered'), sum('total'))),
       kpi('施工完工', sum('built') + ' / ' + sum('total'), false, 'build', pc(sum('built'), sum('total'))),
       kpi('需要處理', attn + ' 項', attn > 0, 'alert')),
+    timeline(P),
     h('div', { class: 'toolbar', style: 'margin-top:18px' }, h('h2', { class: 'sec', style: 'margin:0;flex:1' }, (S.unit === '全部' ? '' : S.unit + ' ') + '各店進度（點卡片進入）'), h('button', { class: 'prbtn', onclick: printOverview }, '🖨 列印預覽')),
     ...(isAdmin() ? [h('div', { class: 'headbtns' }, h('button', { class: 'addbtn', style: 'margin-left:0', onclick: openCreate }, '＋ 新增分店專案'))] : []),
     ...(sorted.length ? (S.unit === '全部'
