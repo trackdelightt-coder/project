@@ -333,6 +333,137 @@ td.c-note:hover .clamp{-webkit-line-clamp:unset}
 .pgrid .ubadge{display:none}
 .online{margin-left:10px;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;white-space:nowrap}
 .online::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#5BE38A;margin-right:5px;vertical-align:1px}
+
+/* ===== 專業版：一個主色、乾淨層次、精準細節 ===== */
+:root{--r:12px;--ink:#1B1F2A;--line2:#E7E4EE;--shadow:0 1px 2px rgba(24,16,48,.04),0 4px 14px rgba(24,16,48,.05)}
+html,body{background:#F5F4F8;color:var(--ink);-webkit-font-smoothing:antialiased}
+/* 上方：深紫，極淡的漸層，細底線 */
+header.top{background:linear-gradient(180deg,#3D2D68 0%,#46337A 100%);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.top-row h1{font-size:17px;font-weight:700;letter-spacing:.8px}
+.top-row small{opacity:.7;letter-spacing:.3px}
+.icon-btn{border-radius:10px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);width:36px;height:36px;font-size:16px}
+.icon-btn.on{background:#fff;color:#3D2D68;border-color:#fff}
+.units{background:rgba(0,0,0,.16);border:0;border-radius:10px;padding:3px}
+.unit{border-radius:8px;font-weight:600;font-size:13px;letter-spacing:.3px}
+.unit.on{background:#fff;color:#3D2D68;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tab{border-radius:0;padding:9px 14px 10px;margin:0;font-size:14px;color:rgba(255,255,255,.65);border-bottom:2px solid transparent}
+.tab.on{background:none;color:#fff;font-weight:700;border:0;border-bottom:2px solid #fff}
+.tabs{padding:4px 0 0}
+.online{background:rgba(255,255,255,.10);border:0;font-size:11px}
+.online::before{background:#4ADE80;box-shadow:none}
+/* 卡片：白底、細框、極輕陰影 */
+.card,.kpi,.item{border-radius:var(--r);border:1px solid var(--line2);box-shadow:var(--shadow)}
+.proj{transition:border-color .15s,box-shadow .15s}
+.proj:hover{border-color:#CFC6E2;box-shadow:0 6px 20px rgba(24,16,48,.08)}
+/* KPI：小標＋大數字，左側主色細條 */
+.kpi{position:relative;padding:14px 16px 14px 18px}
+.kpi::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:#5B3F8C}
+.kpi:last-child::before{background:#D23B4E}
+.kpi .l{font-size:12px;letter-spacing:.4px;color:#7A7F8C}
+.kpi .v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.3px}
+.kpi .v.bad{color:#C62F43}
+h2.sec{font-size:13px;letter-spacing:.6px;color:#7A7F8C}
+h2.unit-h{font-size:15px;font-weight:700;letter-spacing:.5px;padding-bottom:8px;border-bottom:1px solid var(--line2)}
+.sum-name{font-weight:700;letter-spacing:.2px}
+.count{color:#3D2D68;font-weight:700;font-variant-numeric:tabular-nums}
+.count.late{color:#C62F43}
+.count.fix{background:#FBF1E6;color:#A6510F;font-size:13px;font-weight:700}
+/* 按鈕：方中帶圓，實色，不發光 */
+.fbtn{border-radius:8px;background:#fff;border:1px solid var(--line2);font-size:13px;padding:6px 12px;color:#4A4F5C}
+.fbtn.on{background:#3D2D68;border-color:#3D2D68;color:#fff;box-shadow:none}
+.vtog{border-radius:8px;border-color:var(--line2)}
+.vtog button{font-size:13px}
+.vtog button.on{background:#3D2D68;box-shadow:none}
+.addbtn,.btn.main,.ibtn.main{background:#5B3F8C;border-color:#5B3F8C;color:#fff;box-shadow:none;font-weight:600}
+.addbtn{border-radius:8px}
+.addbtn:hover,.btn.main:hover,.ibtn.main:hover{background:#4C3478}
+.btn{border-radius:10px;border-color:var(--line2)}
+.prbtn{border-radius:8px;border-color:var(--line2);font-size:13px}
+.ibtn{border-radius:8px}
+.ibtn.plus{border-radius:8px;border-style:dashed}
+/* 進度條：細、純色 */
+.bar{height:6px;background:#EEEBF3}
+.bar i{background-image:none;box-shadow:none}
+.bar-row{font-size:12.5px;color:#4A4F5C}
+/* 標籤 */
+.chip.bad,.blk .chip.bad{background:#FCEBED;color:#B4283C;border-radius:6px;font-weight:600}
+.chip.warn{color:#A6510F}
+/* 表格 */
+.tblwrap{border-radius:var(--r);border-color:var(--line2);box-shadow:var(--shadow)}
+table.grid thead tr.g th{font-size:11.5px;letter-spacing:1.2px;font-weight:700}
+table.grid thead tr.c th{font-size:11.5px;letter-spacing:.4px;color:#8A8F9B}
+table.grid th,table.grid td{border-bottom-color:#F0EEF4}
+table.grid tbody tr:hover td{background-image:linear-gradient(rgba(91,63,140,.035),rgba(91,63,140,.035))}
+.topscroll{height:8px;border-radius:8px;background:#ECE9F2}
+.no{border-radius:6px}
+/* 問題總結：淡米色、細框 */
+.sumbox{border-radius:10px;background:#FDFAF1;border-color:#EFE3BF}
+.sumh{color:#6E5410;letter-spacing:.4px}
+.sumgrid .sn{border-radius:4px;background:#EFE3BF}
+.sumline{background:#FDFAF1;border-top-color:#FDFAF1;border-bottom-color:#FDFAF1;color:#6E5410}
+/* 視窗、輸入框 */
+.sheet{border-radius:16px 16px 0 0}
+.grp{border-radius:10px}
+.fld input,.fld select,.fld textarea{border-radius:8px;border-color:var(--line2)}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:#5B3F8C;box-shadow:0 0 0 3px rgba(91,63,140,.12)}
+.toast{background:#1B1F2A;box-shadow:0 6px 20px rgba(0,0,0,.18);border-radius:10px}
+.pick{border-radius:10px}
+
+/* ===== 專業版 2：紫色主視覺延伸到內容區，卡片疊在色帶上 ===== */
+html{background:#F3F2F7}
+html body{background:transparent}
+body::before{content:'';position:absolute;z-index:-1;left:0;right:0;top:0;height:250px;
+  background:radial-gradient(ellipse at 85% 0%,rgba(140,110,220,.35),transparent 55%),linear-gradient(180deg,#3B2B66 0%,#46337A 100%)}
+header.top{background:transparent;box-shadow:none;backdrop-filter:none}
+header.top.stuck{background:#3D2D68;box-shadow:0 4px 16px rgba(24,16,48,.18)}
+.tabs{border-bottom:1px solid rgba(255,255,255,.12)}
+main.wrap{padding-top:6px}
+main.wrap>.kpis:first-child,main.wrap>.card:first-child{margin-top:18px}
+main.wrap>.card:first-child{box-shadow:0 10px 30px rgba(24,16,48,.16);border-color:transparent}
+/* KPI：圖示＋大數字＋進度細條 */
+.kpis{gap:14px}
+.kpi{padding:16px 18px;border:0;box-shadow:0 10px 30px rgba(24,16,48,.14)}
+.kpi::before{display:none}
+.kpi-top{display:flex;justify-content:space-between;align-items:center}
+.kic{width:32px;height:32px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;background:#F0EBFA;color:#5B3F8C}
+.kpi.is-bad .kic{background:#FCEBED;color:#C62F43}
+.kpi .v{font-size:28px;margin-top:6px;letter-spacing:.5px}
+.kbar{height:4px;border-radius:4px;background:#EEEBF3;margin-top:10px;overflow:hidden}
+.ksub{font-size:12px;color:#A6510F;margin-top:8px}
+.kbar i{display:block;height:100%;background:#5B3F8C;border-radius:4px}
+h2.sec{color:#5A5F6C}
+/* 分店區塊標題：色塊徽章＋粗字 */
+h2.unit-h{font-size:16px;border-bottom:0;padding-bottom:0;margin-top:30px}
+h2.unit-h .ubadge{font-size:11px;padding:3px 8px;border-radius:6px}
+/* 專案卡：頂部主色細線 */
+.proj{border-top:3px solid #5B3F8C}
+.proj.closed{border-top-color:#B9B4C6}
+@media print{body::before{display:none !important}html{background:#fff !important}}
+
+/* ===== 專業版 3：大標題色帶、進度環、細緻質感 ===== */
+body::before{height:250px;background:
+  radial-gradient(circle,rgba(255,255,255,.07) 1px,transparent 1.2px) 0 0/18px 18px,
+  radial-gradient(ellipse at 88% -10%,rgba(120,220,210,.28),transparent 45%),
+  radial-gradient(ellipse at 10% 0%,rgba(170,140,255,.35),transparent 50%),
+  linear-gradient(180deg,#36285F 0%,#4A3680 100%)}
+body.ov::before{height:330px}
+.hero{color:#fff;padding:22px 2px 4px}
+.hero-t{font-size:26px;font-weight:800;letter-spacing:1px}
+.hero-s{font-size:13px;opacity:.78;margin-top:4px;letter-spacing:.3px}
+body.ov main.wrap>.kpis{margin-top:18px}
+.kpi{border-radius:14px;background:rgba(255,255,255,.97)}
+.kpi .v{font-size:30px}
+/* 進度環 */
+.sum-l{display:flex;gap:12px;align-items:center;min-width:0}
+.ring{position:relative;flex:none;width:48px;height:48px}
+.ring svg{display:block}
+.ring circle{transition:stroke-dasharray .6s ease}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#3D2D68;font-variant-numeric:tabular-nums}
+.ring b small{font-size:9px;font-weight:700;margin-left:1px;opacity:.7}
+.card.proj{padding:18px}
+.proj .bars{margin-top:14px}
+.proj:hover{transform:translateY(-2px)}
+.proj{transition:transform .15s,border-color .15s,box-shadow .15s}
 </style>
 </head>
 <body>
@@ -340,7 +471,7 @@ td.c-note:hover .clamp{-webkit-line-clamp:unset}
 <header class="top">
   <div class="top-row">
     <h1>執行長室｜設計專案管理表<small><span id="updated">讀取中…</span><span id="online" class="online" hidden></span></small></h1>
-    <button class="icon-btn" id="adminBtn" aria-label="管理模式" title="管理模式">⚙️</button>
+    <button class="icon-btn" id="adminBtn" aria-label="管理模式" title="管理模式"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     <button class="icon-btn" id="reload" aria-label="重新整理">⟳</button>
   </div>
   <nav class="units" id="units"></nav>
@@ -554,9 +685,16 @@ function alertChips(p) {
   if (!c.childNodes.length) c.append(h('span', { class: 'chip ok' }, p.status === '結案' ? '已結案' : '目前正常'));
   return c;
 }
+function ring(p) {
+  const v = p.total ? Math.round((p.delivered + p.built + p.accepted) / (3 * p.total) * 100) : 0;
+  const C = 2 * Math.PI * 20, el = h('div', { class: 'ring', title: '整體進度（設計＋施工＋驗收）' + v + '%' });
+  el.innerHTML = '<svg viewBox="0 0 48 48" width="48" height="48"><circle cx="24" cy="24" r="20" fill="none" stroke="#ECE8F4" stroke-width="5"/>' +
+    '<circle cx="24" cy="24" r="20" fill="none" stroke="' + (v >= 100 ? '#2E9E7E' : '#6A4BB8') + '" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + (C * v / 100) + ' ' + C + '" transform="rotate(-90 24 24)"/></svg><b>' + v + '<small>%</small></b>';
+  return el;
+}
 function projHead(p) {
   return h('div', { class: 'sum-top' },
-    h('div', null, h('div', { class: 'sum-name' }, ubadge(p.unit), p.name), h('div', { class: 'sum-meta' }, '完工日 ' + (p.finish || '未設定'))),
+    h('div', { class: 'sum-l' }, ring(p), h('div', null, h('div', { class: 'sum-name' }, ubadge(p.unit), p.name), h('div', { class: 'sum-meta' }, '完工日 ' + (p.finish || '未設定')))),
     p.status === '完工後改善' ? h('div', { class: 'count fix' }, '🔧 完工後改善') : h('div', { class: 'count' + (/逾期/.test(p.countdown) ? ' late' : '') }, p.countdown || ''));
 }
 
@@ -669,19 +807,35 @@ function pgrid(list) {
 }
 
 function renderOverview() {
-  document.body.classList.remove('wide');
+  document.body.classList.remove('wide'); document.body.classList.add('ov');
   const P = inUnit();
   const act = P.filter((p) => p.status !== '結案');
   const sum = (k) => act.reduce((t, p) => t + p[k], 0);
   const attn = sum('lateGive') + sum('lateBuild') + sum('delayed') + sum('recheck');
-  const kpi = (l, v, bad) => h('div', { class: 'kpi' }, h('div', { class: 'l' }, l), h('div', { class: 'v' + (bad ? ' bad' : '') }, v));
+  const IC = {
+    proj: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    design: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+    build: '<path d="M2 20h20"/><path d="M5 20V9l7-5 7 5v11"/><path d="M10 20v-5h4v5"/>',
+    alert: '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/>' };
+  const kpi = (l, v, bad, ic, pct) => {
+    const k = h('div', { class: 'kpi' + (bad ? ' is-bad' : '') },
+      h('div', { class: 'kpi-top' }, h('div', { class: 'l' }, l), h('span', { class: 'kic' })),
+      h('div', { class: 'v' + (bad ? ' bad' : '') }, v));
+    k.querySelector('.kic').innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + IC[ic] + '</svg>';
+    if (pct != null) k.append(h('div', { class: 'kbar' }, h('i', { style: 'width:' + Math.round(pct * 100) + '%' })));
+    return k;
+  };
+  const pc = (a, b) => (b ? a / b : 0);
   const sorted = P.slice().sort((a, b) => (a.status === '結案') - (b.status === '結案') || String(a.finish).localeCompare(String(b.finish)));
+  const d = new Date(), wk = '日一二三四五六'[d.getDay()];
   $('main').replaceChildren(
+    h('div', { class: 'hero' }, h('div', { class: 'hero-t' }, S.unit === '全部' ? '專案總覽' : S.unit + '｜專案總覽'),
+      h('div', { class: 'hero-s' }, (d.getFullYear() - 1911) + ' 年 ' + (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日（' + wk + '）　·　' + act.length + ' 個進行中專案' + (attn ? '，' + attn + ' 項需要處理' : '，目前都正常'))),
     h('div', { class: 'kpis' },
-      kpi('進行中專案' + (act.some((p) => p.status === '完工後改善') ? '（含完工後改善 ' + act.filter((p) => p.status === '完工後改善').length + '）' : ''), act.length + ' 個'),
-      kpi('設計給檔', sum('delivered') + ' / ' + sum('total')),
-      kpi('施工完工', sum('built') + ' / ' + sum('total')),
-      kpi('需要處理', attn + ' 項', attn > 0)),
+      (() => { const k = kpi('進行中專案', act.length + ' 個', false, 'proj'); const f = act.filter((p) => p.status === '完工後改善').length; if (f) k.append(h('div', { class: 'ksub' }, '含完工後改善 ' + f)); return k; })(),
+      kpi('設計給檔', sum('delivered') + ' / ' + sum('total'), false, 'design', pc(sum('delivered'), sum('total'))),
+      kpi('施工完工', sum('built') + ' / ' + sum('total'), false, 'build', pc(sum('built'), sum('total'))),
+      kpi('需要處理', attn + ' 項', attn > 0, 'alert')),
     h('div', { class: 'toolbar', style: 'margin-top:18px' }, h('h2', { class: 'sec', style: 'margin:0;flex:1' }, (S.unit === '全部' ? '' : S.unit + ' ') + '各店進度（點卡片進入）'), h('button', { class: 'prbtn', onclick: printOverview }, '🖨 列印預覽')),
     ...(isAdmin() ? [h('div', { class: 'headbtns' }, h('button', { class: 'addbtn', style: 'margin-left:0', onclick: openCreate }, '＋ 新增分店專案'))] : []),
     ...(sorted.length ? (S.unit === '全部'
@@ -716,7 +870,7 @@ function renderProject(p) {
     isAdmin() ? h('button', { class: 'addbtn', style: 'margin-left:0', onclick: () => openEdit(p, null) }, '＋ 新增項目') : null);
 
   const list = F[S.filter][1];
-  document.body.classList.toggle('wide', S.view === 'table');
+  document.body.classList.toggle('wide', S.view === 'table'); document.body.classList.remove('ov');
   if (S.view === 'table') {
     $('main').replaceChildren(summary, toolbar, list.length ? tableView(p, list) : h('div', { class: 'empty' }, '沒有符合的項目'));
     return;
@@ -1282,6 +1436,7 @@ $('adminBar').replaceChildren('🔧 管理模式：所有欄位都能改、可�
   h('a', { href: '#', onclick: (e) => { e.preventDefault(); localStorage.removeItem('km_admin'); render(); } }, '離開管理模式'));
 
 $('reload').onclick = () => load();
+addEventListener('scroll', () => document.querySelector('header.top').classList.toggle('stuck', scrollY > 60), { passive: true });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.data) load(true); });
 
 // ── 在線人數 ──
