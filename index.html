@@ -331,13 +331,15 @@ td.c-note:hover .clamp{-webkit-line-clamp:unset}
 .count.late{color:#B00000}
 .ubadge{font-size:10px;padding:1px 6px}
 .pgrid .ubadge{display:none}
+.online{margin-left:10px;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;white-space:nowrap}
+.online::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#5BE38A;margin-right:5px;vertical-align:1px}
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="top-row">
-    <h1>執行長室｜設計專案管理表<small id="updated">讀取中…</small></h1>
+    <h1>執行長室｜設計專案管理表<small><span id="updated">讀取中…</span><span id="online" class="online" hidden></span></small></h1>
     <button class="icon-btn" id="adminBtn" aria-label="管理模式" title="管理模式">⚙️</button>
     <button class="icon-btn" id="reload" aria-label="重新整理">⟳</button>
   </div>
@@ -1254,6 +1256,22 @@ $('adminBar').replaceChildren('🔧 管理模式：所有欄位都能改、可�
 
 $('reload').onclick = () => load();
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.data) load(true); });
+
+// ── 在線人數 ──
+const CID = (() => { try { let v = sessionStorage.getItem('km_cid'); if (!v) { v = Math.random().toString(36).slice(2, 12); sessionStorage.setItem('km_cid', v); } return v; } catch (e) { return Math.random().toString(36).slice(2, 12); } })();
+async function ping() {
+  if (document.hidden) return;
+  try {
+    const j = await fetch(API, { method: 'POST', body: JSON.stringify({ action: 'ping', id: CID }) }).then((r) => r.json());
+    const el = $('online');
+    if (j.ok && typeof j.online === 'number') { el.textContent = j.online + ' 人在線'; el.title = '最近 2 分鐘內開著這個網頁的人數'; el.hidden = false; }
+  } catch (e) { /* 在線人數只是參考，失敗就不顯示 */ }
+}
+function leave() { try { navigator.sendBeacon(API, JSON.stringify({ action: 'ping', id: CID, leave: 1 })); } catch (e) {} }
+setInterval(ping, 60000);
+document.addEventListener('visibilitychange', () => { if (document.hidden) leave(); else ping(); });
+window.addEventListener('pagehide', leave);
+ping();
 load();
 </script>
 </body>
