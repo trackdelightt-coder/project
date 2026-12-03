@@ -162,7 +162,7 @@ td.ed:hover{outline:2px solid rgba(91,63,140,.35);outline-offset:-2px}
 td.ed:hover::after{content:'✎';position:absolute;right:4px;top:3px;font-size:11px;color:var(--p);opacity:.6}
 td.editing{outline:2px solid var(--p) !important;outline-offset:-2px;background:#fff !important}
 td.editing::after{display:none}
-td.saving{opacity:.6}
+td.saving{position:relative}td.saving::after{content:'';position:absolute;right:6px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--purple);animation:blink .8s infinite alternate}@keyframes blink{to{opacity:.2}}
 .cell-ed{width:100%;min-width:120px;border:1px solid var(--line);border-radius:6px;padding:5px 6px;font-size:13px;background:#fff}
 textarea.cell-ed{min-width:200px;resize:vertical}
 .ibtn.plus{background:transparent;border:1px dashed #C9BCE0;color:var(--p);padding:4px 8px}
@@ -491,10 +491,12 @@ function needsAttn(it) {
 // ── 讀資料 ──
 async function load(silent) {
   if (!silent) $('updated').textContent = '讀取中…';
+  const seq = S.wseq || 0;
   try {
     const r = await fetch(API, { cache: 'no-store' });
     const j = await r.json();
     if (!j.ok) throw new Error(j.error || '讀取失敗');
+    if (S.data && (S.pending || seq !== (S.wseq || 0))) { clearTimeout(S.reloadT); S.reloadT = setTimeout(() => load(true), 1500); return; }
     S.data = j.data;
     if (S.tab !== OVERVIEW && !S.data.projects.some((p) => p.tab === S.tab)) S.tab = OVERVIEW;
     $('updated').textContent = '更新於 ' + new Date(S.data.updated).toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' });
@@ -793,6 +795,7 @@ function tableView(p, list) {
 }
 
 // ── 直接點格子修改 ──
+const isoMD = (v) => (+v.slice(5, 7)) + '/' + (+v.slice(8, 10));
 const FMAP = { 注意備註: 'note', 設計狀態: 'design', 預計給檔: 'planDate', 實際給檔: 'givenDate', 設計人員: 'designer',
   施工進度: 'build', 施工日期: 'buildDate', 施工廠商: 'vendor', 發包窗口: 'contact', 施工回報: 'report',
   驗收結果: 'accept', 問題說明: 'issue', 複驗結果: 'recheck' };
@@ -802,7 +805,11 @@ const canField = (f) => isAdmin() || PUBLIC.includes(f);
 function ecell(cls, p, it, field, content) {
   const ok = canField(field);
   const cell = h('td', { class: cls + (ok ? ' ed' : ''), title: ok ? '點一下修改' : '' }, content);
-  if (ok) cell.addEventListener('click', (e) => { if (e.target.closest('button,a,input,select,textarea')) return; startEdit(cell, p, it, field); });
+  // 用 mousedown 而不是 click：上一格關閉時列高會變，click 會落空，要點兩次才打得開
+  if (ok) cell.addEventListener('mousedown', (e) => {
+    if (e.button !== 0 || cell.classList.contains('editing') || e.target.closest('button,a,input,select,textarea')) return;
+    e.preventDefault(); startEdit(cell, p, it, field);
+  });
   return cell;
 }
 function startEdit(cell, p, it, field) {
@@ -836,19 +843,21 @@ function startEdit(cell, p, it, field) {
     const orig = type === 'date' ? toISO(cur, p) : cur;
     if (!save || v === orig) { cell.classList.remove('editing'); cell.replaceChildren(...old); return; }
     cell.classList.add('saving');
-    cell.replaceChildren(h('span', { class: 'c-mut' }, type === 'date' && v ? v.slice(5).replace('-', '/') : v || '（空白）'));
+    cell.replaceChildren(h('span', null, type === 'date' && v ? isoMD(v) : v || '（空白）'));
     try {
       await post({ action: 'update', tab: p.tab, no: it.no, fields: { [field]: v } });
-      it[FMAP[field]] = type === 'date' && v ? (+v.slice(5, 7)) + '/' + (+v.slice(8, 10)) : v;
+      it[FMAP[field]] = type === 'date' && v ? isoMD(v) : v;
       toast('已儲存');
-      keepScroll(render);
+      if (document.querySelector('td.editing, .mask.on')) { cell.classList.remove('editing', 'saving'); cell.replaceChildren(h('span', null, type === 'date' && v ? isoMD(v) : v)); }
+      else keepScroll(render);
       clearTimeout(S.reloadT); S.reloadT = setTimeout(() => load(true), 1500);   // 讓提醒欄重新計算
     } catch (err) {
       toast('儲存失敗：' + err.message, 4000);
       cell.classList.remove('editing', 'saving'); cell.replaceChildren(...old);
     }
   };
-  if (type === 'select' || type === 'date') el.addEventListener('change', () => finish(true));
+  if (type === 'select') el.addEventListener('change', () => finish(true));
+  if (type === 'date') { let t; el.addEventListener('change', () => { clearTimeout(t); t = setTimeout(() => finish(true), 800); }); }
   el.addEventListener('blur', () => finish(true));
   el.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { e.preventDefault(); finish(false); }
@@ -987,6 +996,11 @@ document.addEventListener('keydown', (e) => {
 
 // ── 送出（含密碼） ──
 async function post(payload) {
+  if (payload.action !== 'ping') { S.pending = (S.pending || 0) + 1; S.wseq = (S.wseq || 0) + 1; }
+  try { return await post0(payload); }
+  finally { if (payload.action !== 'ping') S.pending--; }
+}
+async function post0(payload) {
   const send = () => fetch(API, { method: 'POST', body: JSON.stringify({ ...payload, pin: localStorage.getItem('km_pin') || '', admin: localStorage.getItem('km_admin') || '' }) }).then((r) => r.json());
   let j = await send();
   if (!j.ok && j.error === 'PIN') {
@@ -1128,7 +1142,12 @@ $('edGo').onclick = async () => {
     const j = await post(ED.it ? { action: 'update', tab: ED.p.tab, no: ED.it.no, fields } : { action: 'add', tab: ED.p.tab, fields: now });
     $('edMask').classList.remove('on');
     toast(ED.it ? '已儲存' : '已新增 #' + j.item.no);
-    load(true);
+    if (ED.it) {
+      for (const k in fields) if (FMAP[k]) ED.it[FMAP[k]] = FTYPE[k] === 'date' && fields[k] ? isoMD(fields[k]) : fields[k];
+      if ('項目' in fields) ED.it.name = fields['項目'];
+      keepScroll(render);
+    }
+    clearTimeout(S.reloadT); S.reloadT = setTimeout(() => load(true), 800);
   } catch (err) {
     toast('儲存失敗：' + err.message, 4000);
     btn.disabled = false; btn.textContent = ED.it ? '儲存' : '新增';
