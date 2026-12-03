@@ -464,6 +464,24 @@ body.ov main.wrap>.kpis{margin-top:18px}
 .proj .bars{margin-top:14px}
 .proj:hover{transform:translateY(-2px)}
 .proj{transition:transform .15s,border-color .15s,box-shadow .15s}
+
+/* ===== 調整：紫色只到分頁下緣、不要點點 ===== */
+body::before{display:none !important}
+header.top,header.top.stuck{background:
+  radial-gradient(ellipse at 88% -30%,rgba(120,220,210,.25),transparent 45%),
+  radial-gradient(ellipse at 8% -20%,rgba(170,140,255,.35),transparent 50%),
+  linear-gradient(180deg,#36285F 0%,#4A3680 100%);box-shadow:0 4px 16px rgba(24,16,48,.14)}
+.tabs{border-bottom:0}
+.hero{color:var(--ink);padding:24px 2px 2px}
+.hero-s{color:#6B7080;opacity:1}
+main.wrap>.card:first-child{box-shadow:var(--shadow);border-color:var(--line2)}
+.kpi{border:1px solid var(--line2);box-shadow:var(--shadow)}
+/* 專案卡：名稱太長時不要被擠 */
+.sum-top{flex-wrap:nowrap}
+.sum-l{flex:1}
+.sum-l>div:last-child{min-width:0}
+.sum-name{font-size:16px;line-height:1.35}
+.proj .count{flex:none;font-size:15px}
 </style>
 </head>
 <body>
