@@ -828,7 +828,7 @@ function startEdit(cell, p, it, field) {
   } else if (type === 'area') {
     el = h('textarea', { rows: 3 }); el.value = cur;
   } else {
-    el = h('input', { type: 'text' }); el.value = cur;
+    el = h('input', { type: 'text', enterkeyhint: 'done' }); el.value = cur;
   }
   el.className = 'cell-ed';
   const old = [...cell.childNodes];
@@ -861,7 +861,8 @@ function startEdit(cell, p, it, field) {
   el.addEventListener('blur', () => finish(true));
   el.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { e.preventDefault(); finish(false); }
-    if (e.key === 'Enter' && (type === 'text' || (type === 'area' && (e.ctrlKey || e.metaKey)))) { e.preventDefault(); finish(true); }
+    // Enter 直接儲存；長文字欄要換行用 Shift+Enter
+    if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229 && !(type === 'area' && e.shiftKey)) { e.preventDefault(); finish(true); }
   });
 }
 // 重畫時保留捲動位置
@@ -1130,6 +1131,13 @@ function readEdit() {
   return f;
 }
 $('edCancel').onclick = () => $('edMask').classList.remove('on');
+// 手機鍵盤右下角那顆鍵顯示「完成」，按了就儲存
+document.querySelectorAll('#edMask input:not([type=checkbox]):not([type=date])').forEach((el) => el.setAttribute('enterkeyhint', 'done'));
+// 編輯視窗：在單行欄位按 Enter 就儲存（長文字欄 Enter 照樣換行）
+$('edMask').addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229 || e.target.tagName === 'TEXTAREA' || e.target.closest('button')) return;
+  if (e.target.matches('input,select')) { e.preventDefault(); $('edGo').click(); }
+});
 $('edGo').onclick = async () => {
   const now = readEdit(), fields = {};
   for (const k in now) if (now[k] !== ED.orig[k]) fields[k] = now[k];
