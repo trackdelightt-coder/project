@@ -137,7 +137,10 @@ h2.sec{font-size:15px;margin:22px 2px 0;color:var(--mut);font-weight:600}
 .adminbar{display:none;background:#FFF6D6;color:#7A5B00;font-size:13px;text-align:center;padding:6px 10px}
 body.admin .adminbar{display:block}
 .icon-btn.on{background:#FFD866;color:#3E2F63}
-.lb-del{flex:none;margin-left:auto;background:rgba(255,80,80,.25);border:0;color:#fff;border-radius:999px;padding:8px 14px;cursor:pointer}
+.lb-dl{flex:none;background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px;text-decoration:none;white-space:nowrap}
+#lbDl{margin-left:auto}
+@media (max-width:640px){.lb-top{flex-wrap:wrap;row-gap:6px}.lb-count{flex-basis:100%;order:-1}.lb-dl,.lb-del{font-size:12.5px;padding:6px 11px}#lbDl{margin-left:0}}
+.lb-del{flex:none;background:rgba(255,80,80,.25);border:0;color:#fff;border-radius:999px;padding:8px 14px;cursor:pointer}
 .danger{color:var(--bad) !important;border-color:#F1C4C4 !important}
 .headbtns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .ro{color:var(--mut);font-size:12px;margin-top:6px}
@@ -531,6 +534,22 @@ main.wrap>.card:first-child{box-shadow:var(--shadow);border-color:var(--line2)}
 .pgrid{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
 .sum-meta{white-space:nowrap}
 @media (max-width:640px){.tg-mh,.tg-row,.tg-tlayer{grid-template-columns:118px 1fr 66px}.tg-g{min-width:620px}.tg-lg{display:none}.tg-nm .ubadge{display:none}.tg-nm small{display:none}.tg-nm b{font-size:12.5px;white-space:normal;line-height:1.3}.tg-cd{font-size:12px}.tg-nm{position:sticky;left:0;background:#fff;z-index:5}}
+
+/* ===== 完工照片 ===== */
+.fa{margin-top:14px;padding:14px 16px}
+.fa-hd{display:flex;align-items:center;gap:10px}
+.fa-hd h3{margin:0;font-size:15px;letter-spacing:.5px;flex:1;display:flex;align-items:center;gap:8px}
+.fa-n{font-size:12px;font-weight:600;color:#6B7080;background:#F1EFF6;padding:2px 8px;border-radius:999px}
+.fa-up{border:1px solid var(--line2);background:#fff;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600;color:#3D2D68;cursor:pointer}
+.fa-up:hover{border-color:#5B3F8C}
+.fa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;margin-top:12px}
+.fa-ph,.fa-more{aspect-ratio:4/3;border:0;padding:0;border-radius:10px;overflow:hidden;background:#EEEBF3;cursor:zoom-in}
+.fa-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
+.fa-ph:hover img{transform:scale(1.04)}
+.fa-more{cursor:pointer;font-size:15px;font-weight:700;color:#3D2D68}
+.fa-miss{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:12px;color:#8A8F9B}
+.fa-empty{margin-top:10px;font-size:13px;color:#8A8F9B;padding:14px;border:1px dashed #DDD8E8;border-radius:10px;text-align:center}
+@media (max-width:640px){.fa-grid{grid-template-columns:repeat(3,1fr);gap:6px}}
 </style>
 </head>
 <body>
@@ -550,7 +569,7 @@ main.wrap>.card:first-child{box-shadow:var(--shadow);border-color:var(--line2)}
 
 <!-- 照片放大 -->
 <div class="lb" id="lb" aria-hidden="true">
-  <div class="lb-top"><span class="lb-count" id="lbCount"></span><button class="lb-del" id="lbDel">🗑 刪除這張</button><button class="lb-close" id="lbClose" aria-label="關閉">×</button></div>
+  <div class="lb-top"><span class="lb-count" id="lbCount"></span><a class="lb-dl" id="lbDl" href="#" target="_blank" rel="noopener">⬇ 下載這張</a><button class="lb-dl" id="lbZip">⬇ 全部打包</button><button class="lb-del" id="lbDel">🗑 刪除這張</button><button class="lb-close" id="lbClose" aria-label="關閉">×</button></div>
   <div class="lb-stage" id="lbStage">
     <div class="spin" id="lbSpin"></div>
     <img id="lbImg" alt="">
@@ -715,7 +734,7 @@ function unitList() {
 const inUnit = () => S.data.projects.filter((p) => S.unit === '全部' || p.unit === S.unit);
 const ubadge = (u) => h('span', { class: 'ubadge u-' + u }, u);
 
-function go(tab) { S.tab = tab; S.filter = 'all'; localStorage.setItem('km_tab', tab); render(); scrollTo({ top: 0 }); }
+function go(tab) { S.tab = tab; S.filter = 'all'; S.faOpen = false; localStorage.setItem('km_tab', tab); render(); scrollTo({ top: 0 }); }
 
 function render() {
   document.body.classList.toggle('admin', isAdmin());
@@ -974,6 +993,26 @@ function renderOverview() {
       : [h('div', { class: 'empty' }, S.unit + ' 目前沒有專案' + (isAdmin() ? '，可以按「＋ 新增分店專案」建立。' : '。'))]));
 }
 
+
+// ── 完工照片（整家店的成果相簿） ──
+function finishAlbum(p) {
+  const L = p.finishPhotos || [];
+  const max = S.faOpen ? L.length : 8;
+  const up = h('button', { class: 'fa-up', onclick: () => openUpload(p, null, '完工') }, '📷 上傳完工照片');
+  const dl = L.length ? h('button', { class: 'fa-up fa-dl', onclick: (e) => zipDownload(L, p.name + '_完工照片', e.currentTarget) }, '⬇ 全部下載') : null;
+  const grid = L.length
+    ? h('div', { class: 'fa-grid' }, ...L.slice(0, max).map((ph, i) => {
+        const im = h('img', { src: thumbUrl(ph.id, 400), alt: '', loading: 'lazy' });
+        im.onerror = () => { im.replaceWith(h('div', { class: 'fa-miss' }, '處理中')); };
+        return h('button', { class: 'fa-ph', onclick: () => openLB(L, '完工照片｜' + p.name, i) }, im);
+      }),
+      L.length > max ? h('button', { class: 'fa-more', onclick: () => { S.faOpen = true; keepScroll(render); } }, '＋' + (L.length - max) + ' 張') : null)
+    : h('div', { class: 'fa-empty' }, '還沒有完工照片。完工後可以上傳整家店的成果照，主管和同事都看得到。');
+  return h('div', { class: 'card fa' },
+    h('div', { class: 'fa-hd' }, h('h3', null, '完工照片', L.length ? h('span', { class: 'fa-n' }, L.length + ' 張') : null), dl, up),
+    grid);
+}
+
 function renderProject(p) {
   const info = h('div', { class: 'info-grid' },
     [['主辦單位', p.host], ['給檔期限', p.due], ['進場施工日', p.entry], ['開幕／完工日', p.finish]].map(([l, v]) =>
@@ -1002,7 +1041,7 @@ function renderProject(p) {
   const list = F[S.filter][1];
   document.body.classList.toggle('wide', S.view === 'table'); document.body.classList.remove('ov');
   if (S.view === 'table') {
-    $('main').replaceChildren(summary, toolbar, list.length ? tableView(p, list) : h('div', { class: 'empty' }, '沒有符合的項目'));
+    $('main').replaceChildren(summary, finishAlbum(p), toolbar, list.length ? tableView(p, list) : h('div', { class: 'empty' }, '沒有符合的項目'));
     return;
   }
   const out = [];
@@ -1012,7 +1051,7 @@ function renderProject(p) {
     if (st !== stage) { stage = st; out.push(h('div', { class: 'stage-h' }, st)); }
     out.push(itemCard(p, it));
   });
-  $('main').replaceChildren(summary, toolbar, ...(out.length ? out : [h('div', { class: 'empty' }, '沒有符合的項目')]));
+  $('main').replaceChildren(summary, finishAlbum(p), toolbar, ...(out.length ? out : [h('div', { class: 'empty' }, '沒有符合的項目')]));
 }
 
 function tableView(p, list) {
@@ -1235,7 +1274,7 @@ function itemCard(p, it) {
 // ── 放大看照片 ──
 const LB = { list: [], i: 0, title: '' };
 function openLB(list, it, i, kind) {
-  LB.list = list; LB.i = i; LB.title = (kind ? kind + '照片｜' : '') + noLabel(it) + ' ' + it.name;
+  LB.list = list; LB.i = i; LB.title = typeof it === 'string' ? it : (kind ? kind + '照片｜' : '') + noLabel(it) + ' ' + it.name;
   $('lb').classList.add('on'); $('lb').setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
   showLB();
@@ -1247,6 +1286,9 @@ function showLB() {
   img.onload = () => { $('lbSpin').style.display = 'none'; img.style.opacity = '1'; };
   img.onerror = () => { $('lbSpin').style.display = 'none'; toast('這張照片打不開，可能還在處理中'); };
   img.src = thumbUrl(ph.id, 2000);
+  $('lbDl').href = dlUrl(ph.id);
+  $('lbZip').style.display = LB.list.length > 1 ? '' : 'none';
+  $('lbZip').textContent = '⬇ 全部 ' + LB.list.length + ' 張';
   $('lbCount').textContent = LB.title + '　' + (LB.i + 1) + ' / ' + LB.list.length;
   $('lbCap').textContent = [ph.desc, ph.who, ph.time].filter(Boolean).join('　·　');
   $('lbPrev').style.visibility = LB.i > 0 ? 'visible' : 'hidden';
@@ -1303,7 +1345,7 @@ async function post0(payload) {
 const UP = { p: null, it: null, files: [], kind: '' };
 function openUpload(p, it, kind) {
   UP.p = p; UP.it = it; UP.files = []; UP.kind = kind || '';
-  $('upTitle').textContent = (UP.kind === '複驗' ? '上傳複驗照片（改善後）｜' : '上傳驗收照片｜') + noLabel(it) + ' ' + it.name;
+  $('upTitle').textContent = UP.kind === '完工' ? '上傳完工照片（整家店成果）' : (UP.kind === '複驗' ? '上傳複驗照片（改善後）｜' : '上傳驗收照片｜') + noLabel(it) + ' ' + it.name;
   $('upSub').textContent = p.name;
   $('upPrev').replaceChildren(); $('upDesc').value = ''; $('upFile').value = '';
   $('upWho').value = localStorage.getItem('km_who') || '';
@@ -1327,7 +1369,7 @@ $('upGo').onclick = async () => {
     for (const f of UP.files) {
       btn.textContent = '上傳中 ' + (done + 1) + ' / ' + UP.files.length + '…';
       const data = await compress(f);
-      await post({ action: 'upload', kind: UP.kind || '驗收', tab: UP.p.tab, no: UP.it.no, desc: $('upDesc').value.trim(), who, mime: 'image/jpeg', data });
+      await post({ action: 'upload', kind: UP.kind || '驗收', tab: UP.p.tab, no: UP.it ? UP.it.no : '完工', desc: $('upDesc').value.trim(), who, mime: 'image/jpeg', data });
       done++;
     }
     $('upMask').classList.remove('on');
@@ -1453,6 +1495,21 @@ $('edDel').onclick = async () => {
   catch (err) { toast('刪除失敗：' + err.message, 4000); }
 };
 
+// ── 下載 ──
+const dlUrl = (id) => 'https://drive.google.com/uc?export=download&id=' + id;
+async function zipDownload(list, name, btn) {
+  const old = btn && btn.textContent;
+  if (btn) { btn.disabled = true; btn.textContent = '打包中…'; }
+  toast('正在打包 ' + list.length + ' 張照片，請稍等…', 6000);
+  try {
+    const j = await post({ action: 'zip', ids: list.map((x) => x.id), name });
+    const a = h('a', { href: j.zip.url, download: '' }); document.body.append(a); a.click(); a.remove();
+    toast('打包好了（' + j.zip.count + ' 張），開始下載');
+  } catch (err) { toast('打包失敗：' + err.message, 4000); }
+  finally { if (btn) { btn.disabled = false; btn.textContent = old; } }
+}
+$('lbDl').onclick = (e) => e.stopPropagation();
+$('lbZip').onclick = (e) => { e.stopPropagation(); zipDownload(LB.list, LB.title.split('　')[0].replace(/[｜|]/g, '_'), $('lbZip')); };
 $('lbDel').onclick = async (e) => {
   e.stopPropagation();
   const ph = LB.list[LB.i]; if (!ph) return;
