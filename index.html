@@ -550,6 +550,43 @@ main.wrap>.card:first-child{box-shadow:var(--shadow);border-color:var(--line2)}
 .fa-miss{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:12px;color:#8A8F9B}
 .fa-empty{margin-top:10px;font-size:13px;color:#8A8F9B;padding:14px;border:1px dashed #DDD8E8;border-radius:10px;text-align:center}
 @media (max-width:640px){.fa-grid{grid-template-columns:repeat(3,1fr);gap:6px}}
+
+/* 取消的項目：淡化＋刪除線，不算進總數 */
+tr.cancel td{opacity:.5}
+tr.cancel td.c-name{text-decoration:line-through}
+.item.cancel{opacity:.55}
+.item.cancel .it-name{text-decoration:line-through}
+
+/* ===== 🔔 通知 ===== */
+.bell{position:relative}
+.bdg{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#E5485D;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;box-shadow:0 0 0 2px #3D2D68}
+.np{position:fixed;z-index:60;top:64px;right:max(12px,calc(50vw - 600px));width:min(400px,calc(100vw - 24px));max-height:min(70vh,560px);display:flex;flex-direction:column;background:#fff;border-radius:14px;box-shadow:0 18px 50px rgba(24,16,48,.28);overflow:hidden}
+.np[hidden],.npop[hidden]{display:none}
+.np-hd{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #EEEBF3}
+.np-hd b{flex:1;font-size:15px}
+.np-hd button{border:0;background:none;color:#5B3F8C;font-size:12.5px;cursor:pointer;padding:4px 6px;border-radius:6px}
+.np-hd button:hover{background:#F3F0FA}
+#npClose{font-size:20px;line-height:1;color:#8A8F9B}
+.np-list{overflow:auto}
+.np-it{display:flex;gap:10px;width:100%;text-align:left;border:0;background:#fff;padding:11px 14px;border-bottom:1px solid #F3F1F7;cursor:pointer;font:inherit;color:inherit}
+.np-it:hover{background:#F8F6FC}
+.np-it.new{background:#FBF8FF}
+.np-it.new .np-w::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#E5485D;margin-right:6px;vertical-align:1px}
+.np-ic{flex:none;width:22px;text-align:center;font-size:15px;line-height:1.5}
+.np-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.np-w{font-size:13px;font-weight:700;color:#1B1F2A;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.np-c{font-size:13px;color:#3B3F4C;line-height:1.45}
+.np-c s{color:#9A9FAB}
+.np-m{font-size:11.5px;color:#8A8F9B}
+.np-empty{padding:28px;text-align:center;color:#8A8F9B;font-size:13px}
+.npop{position:fixed;z-index:59;right:16px;bottom:16px;width:min(360px,calc(100vw - 32px));background:#fff;border-radius:14px;box-shadow:0 18px 50px rgba(24,16,48,.28);overflow:hidden;animation:npin .25s ease}
+@keyframes npin{from{transform:translateY(16px);opacity:0}}
+.npop-hd{display:flex;align-items:center;gap:4px;padding:11px 14px;font-weight:700;font-size:14px;background:#3D2D68;color:#fff}
+.npop-x{margin-left:auto;border:0;background:none;color:#fff;font-size:20px;line-height:1;cursor:pointer;opacity:.8}
+.npop-all{width:100%;border:0;background:#F6F4FB;color:#3D2D68;font-weight:700;padding:10px;cursor:pointer;font:inherit;font-weight:700}
+.flash,.flash td{animation:flash 2.2s ease}
+@keyframes flash{0%,40%{background:#FFF1B8}100%{background:transparent}}
+@media (max-width:640px){.np{top:58px;right:12px}.npop{right:12px;left:12px;width:auto;bottom:12px}}
 </style>
 </head>
 <body>
@@ -558,6 +595,7 @@ main.wrap>.card:first-child{box-shadow:var(--shadow);border-color:var(--line2)}
   <div class="top-row">
     <h1>執行長室｜設計專案管理表<small><span id="updated">讀取中…</span><span id="online" class="online" hidden></span></small></h1>
     <button class="icon-btn" id="adminBtn" aria-label="管理模式" title="管理模式"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    <button class="icon-btn bell" id="bell" aria-label="更新通知" title="更新通知"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b class="bdg" id="bdg" hidden></b></button>
     <button class="icon-btn" id="reload" aria-label="重新整理">⟳</button>
   </div>
   <nav class="units" id="units"></nav>
@@ -664,6 +702,8 @@ main.wrap>.card:first-child{box-shadow:var(--shadow);border-color:var(--line2)}
   <div class="pv-body" id="pvBody"></div>
 </div>
 
+<div class="np" id="np" hidden><div class="np-hd"><b>更新通知</b><button id="npRead">全部標為已讀</button><button id="npClose" aria-label="關閉">×</button></div><div class="np-list" id="npList"></div></div>
+<div class="npop" id="npop" hidden></div>
 <script>
 // ★ Apps Script「網頁應用程式」網址（/exec 結尾）
 const API_URL = 'https://script.google.com/macros/s/AKfycby6YXSQcu8B2UoixocuK35NYFqOkfYTHknaezodxTc87eb5UEay7IhGfjA6hnlo5k6YLg/exec';
@@ -701,6 +741,7 @@ function chipCls(v) {
 const chip = (label, v) => v ? h('span', { class: chipCls(v) }, label ? label + ' ' : '', h('b', null, v)) : null;
 const waitRecheck = (it) => it.accept === '需改善' && it.rephotos && it.rephotos.length && !it.recheck;
 function needsAttn(it) {
+  if (it.cancelled) return false;
   return it.dueRemind === '逾期' || it.buildRemind === '逾期未施工' || it.buildRemind === '延期' ||
     (it.accept === '需改善' && it.recheck !== '合格') || it.recheck === '仍需改善';
 }
@@ -717,6 +758,7 @@ async function load(silent) {
     S.data = j.data;
     if (S.tab !== OVERVIEW && !S.data.projects.some((p) => p.tab === S.tab)) S.tab = OVERVIEW;
     $('updated').textContent = '更新於 ' + new Date(S.data.updated).toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' });
+    notifyCheck();
     if (silent && document.querySelector('td.editing, .mask.on')) { clearTimeout(S.reloadT); S.reloadT = setTimeout(() => load(true), 3000); return; }
     if (silent) keepScroll(render); else render();
   } catch (err) {
@@ -1028,8 +1070,8 @@ function renderProject(p) {
   const F = {
     all: ['全部', all],
     attn: ['需處理', all.filter(needsAttn)],
-    nogive: ['未給檔', all.filter((i) => i.no !== '其他' && !i.given)],
-    nobuild: ['未完工', all.filter((i) => i.no !== '其他' && i.build !== '已完工')],
+    nogive: ['未給檔', all.filter((i) => i.no !== '其他' && !i.cancelled && !i.given)],
+    nobuild: ['未完工', all.filter((i) => i.no !== '其他' && !i.cancelled && i.build !== '已完工')],
     photo: ['有照片', all.filter((i) => i.photos.length)]
   };
   const toolbar = h('div', { class: 'toolbar' },
@@ -1104,7 +1146,7 @@ function tableView(p, list) {
     if (C.r) row.push(td('cr gs', chips(it.recheck), it.rephotos.length ? h('small', { class: 'c-mut' }, '照片 ' + it.rephotos.length) : null));
     else row.push(td('cr gs', h('div', { class: 'mini' }, miniThumbs(it.rephotos, it, '複驗'), needRe ? reBtn : null)),
       ecell('cr', p, it, '複驗結果', chips(it.recheck)));
-    tb.append(h('tr', { class: needsAttn(it) ? 'attn' : '' }, row));
+    tb.append(h('tr', { id: 'row-' + it.no, class: it.cancelled ? 'cancel' : needsAttn(it) ? 'attn' : '' }, row));
   });
   const table = h('table', { class: 'grid' }, h('thead', null, g, c), tb);
   const wrap = h('div', { class: 'tblwrap' }, table);
@@ -1262,7 +1304,7 @@ function itemCard(p, it) {
       h('button', { class: 'ibtn', style: 'margin-top:8px;border-color:#E9B98A;color:#B4540B', onclick: () => openUpload(p, it, '複驗') }, '📷 上傳複驗照片（改善後）')));
   }
 
-  return h('div', { class: 'item' + (needsAttn(it) ? ' attn' : ''), id: 'it-' + it.no },
+  return h('div', { class: 'item' + (it.cancelled ? ' cancel' : needsAttn(it) ? ' attn' : ''), id: 'it-' + it.no },
     h('div', { class: 'it-head' }, h('div', { class: 'no' }, noLabel(it)),
       h('div', null, h('div', { class: 'it-name' }, it.name), sub ? h('div', { class: 'it-sub' }, sub) : null)),
     blocks,
@@ -1327,7 +1369,16 @@ async function post(payload) {
   try { return await post0(payload); }
   finally { if (payload.action !== 'ping') S.pending--; }
 }
+const DEV = (() => { try { let v = localStorage.getItem('km_dev'); if (!v) { v = Math.random().toString(36).slice(2, 12); localStorage.setItem('km_dev', v); } return v; } catch (e) { return 'x'; } })();
+function myName(ask) {
+  let n = ''; try { n = localStorage.getItem('km_who') || ''; } catch (e) {}
+  if (!n && ask) { n = (prompt('請輸入你的名字（更新通知會顯示是誰改的，只會問一次）') || '').trim(); if (n) try { localStorage.setItem('km_who', n); } catch (e) {} }
+  return n;
+}
 async function post0(payload) {
+  if (/^(update|add|remove|project|create)$/.test(payload.action)) payload.who = myName(true);
+  else if (!payload.who) payload.who = myName(false);
+  payload.dev = DEV;
   const send = () => fetch(API, { method: 'POST', body: JSON.stringify({ ...payload, pin: localStorage.getItem('km_pin') || '', admin: localStorage.getItem('km_admin') || '' }) }).then((r) => r.json());
   let j = await send();
   if (!j.ok && j.error === 'PIN') {
@@ -1626,6 +1677,94 @@ $('reload').onclick = () => load();
 addEventListener('scroll', () => document.querySelector('header.top').classList.toggle('stuck', scrollY > 60), { passive: true });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.data) load(true); });
 
+
+// ── 🔔 更新通知 ─────────────────────────────────
+const NT = { seen: (() => { try { return +localStorage.getItem('km_seen') || 0; } catch (e) { return 0; } })(), popped: 0, first: true };
+const logList = () => (S.data && S.data.log) || [];
+const logMax = () => logList().reduce((m, x) => Math.max(m, x.ts), 0);
+const others = () => logList().filter((x) => x.dev !== DEV);
+const unseen = () => others().filter((x) => x.ts > NT.seen);
+function setSeen(ts) { NT.seen = Math.max(NT.seen, ts); try { localStorage.setItem('km_seen', String(NT.seen)); } catch (e) {} }
+function ago(ts) {
+  const m = Math.round((Date.now() - ts) / 60000);
+  if (m < 1) return '剛剛'; if (m < 60) return m + ' 分鐘前';
+  const h2 = Math.round(m / 60); if (h2 < 24) return h2 + ' 小時前';
+  const d = new Date(ts); return Math.round(h2 / 24) === 1 ? '昨天' : (d.getMonth() + 1) + '/' + d.getDate();
+}
+function nIcon(x) {
+  if (x.type === 'photo') return '📷';
+  if (x.type === 'add') return '➕'; if (x.type === 'remove') return '🗑';
+  if (/合格/.test(x.val) && !/仍需/.test(x.val)) return '✅';
+  if (/需改善|延期|逾期/.test(x.val)) return '🔴';
+  if (/已完工|已給檔|已勾/.test(x.val)) return '🟢';
+  if (x.type === 'project') return '📌';
+  return '✏️';
+}
+function nText(x) {
+  if (x.type === 'photo') return '上傳了 ' + (+x.val || 1) + ' 張' + x.field + '照片';
+  if (x.type === 'add') return '新增項目「' + x.val + '」';
+  if (x.type === 'remove') return '刪除項目「' + x.old + '」';
+  if (x.field === '問題總結') return '更新了問題總結';
+  if (x.field === '多個欄位') return x.val;
+  return h('span', null, x.field + '：', x.old ? h('s', null, x.old) : null, x.old ? ' → ' : '', h('b', null, x.val || '（清空）'));
+}
+function nWhere(x) {
+  const p = S.data.projects.find((q) => q.tab === x.tab);
+  const label = (p ? p.name : x.tab);
+  if (!x.no) return label;
+  return label + '｜' + (x.no === '其他' ? '其他' : x.no === '完工' ? '完工照片' : '#' + x.no) + (x.name && x.no !== '完工' ? ' ' + x.name : '');
+}
+function nGo(x) {
+  $('np').hidden = true; $('npop').hidden = true; setSeen(logMax()); renderBell();
+  if (!S.data.projects.some((p) => p.tab === x.tab)) { toast('找不到這家店（可能已改名或結案）'); return; }
+  go(x.tab);
+  setTimeout(() => {
+    const el = x.no === '完工' ? document.querySelector('.fa') : (document.getElementById('row-' + x.no) || document.getElementById('it-' + x.no)) || (x.field === '問題總結' ? document.querySelector('.sumbox') : null);
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  }, 120);
+}
+function nRow(x, isNew) {
+  return h('button', { class: 'np-it' + (isNew ? ' new' : ''), onclick: () => nGo(x) },
+    h('span', { class: 'np-ic' }, nIcon(x)),
+    h('span', { class: 'np-tx' }, h('span', { class: 'np-w' }, nWhere(x)), h('span', { class: 'np-c' }, nText(x)), h('span', { class: 'np-m' }, (x.who || '有人') + '・' + ago(x.ts))));
+}
+function renderBell() {
+  const n = unseen().length, b = $('bdg');
+  b.hidden = !n; b.textContent = n > 99 ? '99+' : n;
+}
+function openPanel() {
+  const L = others().slice(0, 60);
+  $('npList').replaceChildren(...(L.length ? L.map((x) => nRow(x, x.ts > NT.seen)) : [h('div', { class: 'np-empty' }, '目前沒有其他人的更新')]));
+  $('np').hidden = false; $('npop').hidden = true;
+}
+function notifyCheck() {
+  if (NT.first && !NT.seen) setSeen(logMax());          // 第一次使用：不要一次跳出舊紀錄
+  const U = unseen().filter((x) => x.ts > NT.popped);
+  renderBell();
+  if (!$('np').hidden) openPanel();
+  if (U.length) {
+    NT.popped = Math.max(...U.map((x) => x.ts));
+    const pop = $('npop');
+    pop.replaceChildren(
+      h('div', { class: 'npop-hd' }, '🔔 ', NT.first ? '你上次離開後有 ' + unseen().length + ' 筆更新' : '有 ' + U.length + ' 筆新更新', h('button', { class: 'npop-x', onclick: () => { pop.hidden = true; } }, '×')),
+      ...U.slice(0, 3).map((x) => nRow(x, true)),
+      h('button', { class: 'npop-all', onclick: openPanel }, U.length > 3 ? '查看全部 ' + unseen().length + ' 筆' : '打開通知'));
+    pop.hidden = false;
+    clearTimeout(NT.t); NT.t = setTimeout(() => { pop.hidden = true; }, 9000);
+    pop.onmouseenter = () => clearTimeout(NT.t);
+  }
+  NT.first = false;
+}
+$('bell').onclick = (e) => { e.stopPropagation(); if ($('np').hidden) openPanel(); else $('np').hidden = true; };
+$('npClose').onclick = () => { $('np').hidden = true; };
+$('npRead').onclick = () => { setSeen(logMax()); renderBell(); openPanel(); };
+document.addEventListener('click', (e) => { if (!$('np').hidden && !e.target.closest('#np,#bell')) $('np').hidden = true; });
+// 點開某一筆就算已讀；關掉面板時把看過的全部標為已讀
+new MutationObserver(() => { if ($('np').hidden && !NT.wasHidden) { setSeen(logMax()); renderBell(); } NT.wasHidden = $('np').hidden; }).observe($('np'), { attributes: true, attributeFilter: ['hidden'] });
+NT.wasHidden = true;
+
 // ── 在線人數 ──
 const CID = (() => { try { let v = sessionStorage.getItem('km_cid'); if (!v) { v = Math.random().toString(36).slice(2, 12); sessionStorage.setItem('km_cid', v); } return v; } catch (e) { return Math.random().toString(36).slice(2, 12); } })();
 async function ping() {
@@ -1633,6 +1772,7 @@ async function ping() {
   try {
     const j = await fetch(API, { method: 'POST', body: JSON.stringify({ action: 'ping', id: CID }) }).then((r) => r.json());
     const el = $('online');
+    if (j.ok && j.last && S.data && j.last > logMax()) load(true);
     if (j.ok && typeof j.online === 'number') { el.textContent = j.online + ' 人在線'; el.title = '最近 2 分鐘內開著這個網頁的人數'; el.hidden = false; }
   } catch (e) { /* 在線人數只是參考，失敗就不顯示 */ }
 }
