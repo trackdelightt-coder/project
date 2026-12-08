@@ -587,6 +587,45 @@ tr.cancel td.c-name{text-decoration:line-through}
 .flash,.flash td{animation:flash 2.2s ease}
 @keyframes flash{0%,40%{background:#FFF1B8}100%{background:transparent}}
 @media (max-width:640px){.np{top:58px;right:12px}.npop{right:12px;left:12px;width:auto;bottom:12px}}
+
+/* ===== 簽核圖 ===== */
+td.c-sign{min-width:118px}
+.sgb{display:inline-flex;align-items:center;gap:5px;border:1px solid #D9D0EC;background:#F7F4FD;color:#3D2D68;border-radius:8px;padding:3px 8px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.sgb:hover{border-color:#5B3F8C;background:#EFE9FB}
+.sgb small{font-weight:500;color:#7A7F8C;font-size:11px}
+.sgb-ic{font-size:10px;font-weight:800;color:#fff;background:#5B3F8C;border-radius:4px;padding:1px 4px;line-height:1.4}
+.sg-add{font-size:12px;padding:3px 8px;white-space:nowrap}
+.sg-need{font-size:11px;font-weight:700;color:#A6510F;background:#FBF1E6;border-radius:5px;padding:2px 6px;white-space:nowrap}
+.sg-file{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13px}
+.sg-file img{width:64px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--line2)}
+.sg-file small{display:block;color:#8A8F9B;font-size:11.5px}
+.sg-pdf{width:48px;height:48px;border-radius:8px;background:#C62F43;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.sg-items{display:flex;flex-direction:column;gap:4px;max-height:220px;overflow:auto;border:1px solid var(--line2);border-radius:10px;padding:6px}
+.sg-items .sg-it{display:flex;align-items:center;gap:8px;padding:8px 10px;margin:0;border-radius:8px;font-size:14px;font-weight:400;color:var(--ink);cursor:pointer;letter-spacing:0}
+.sg-it b{font-weight:700;color:#3D2D68}
+.sg-it.on{background:#F3EFFB}
+.sg-it input{width:17px;height:17px;accent-color:#5B3F8C}
+.sg-it small{margin-left:auto;color:#8A8F9B;font-size:11.5px}
+.sgv{position:fixed;inset:0;z-index:90;background:#16111F;display:flex;flex-direction:column}
+.sgv[hidden]{display:none}
+.sgv-top{display:flex;align-items:center;gap:10px;padding:12px 16px;color:#fff}
+.sgv-title{flex:1;min-width:0}
+.sgv-title b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sgv-title small{font-size:12px;opacity:.7}
+.sgv-x{border:0;background:rgba(255,255,255,.14);color:#fff;width:36px;height:36px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer}
+.sgv-vers{display:flex;gap:6px;padding:0 16px 10px;overflow-x:auto}
+.sgv-v{flex:none;border:1px solid rgba(255,255,255,.25);background:none;color:#fff;border-radius:8px;padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer;text-align:left}
+.sgv-v small{display:block;font-weight:400;font-size:11px;opacity:.75}
+.sgv-v.on{background:#fff;color:#3D2D68;border-color:#fff}
+.sgv-body{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 16px}
+.sgv-body img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;border-radius:6px}
+.sgv-body iframe{width:min(1100px,100%);height:100%;border:0;border-radius:6px;background:#fff}
+.sgv-miss{color:#fff;opacity:.8;font-size:14px}
+.sgv-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 16px;color:#fff}
+.sgv-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:13px}
+.sgv-share{font-size:12px;opacity:.75}
+.sgv-btn{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:8px 14px;font-size:13.5px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.sgv-btn.danger{background:rgba(229,72,93,.85)}
 </style>
 </head>
 <body>
@@ -704,6 +743,26 @@ tr.cancel td.c-name{text-decoration:line-through}
 
 <div class="np" id="np" hidden><div class="np-hd"><b>更新通知</b><button id="npRead">全部標為已讀</button><button id="npClose" aria-label="關閉">×</button></div><div class="np-list" id="npList"></div></div>
 <div class="npop" id="npop" hidden></div>
+<!-- 簽核圖：上傳 -->
+<div class="mask" id="sgUpMask">
+  <div class="sheet">
+    <h3 id="sgUpTitle">上傳簽核圖</h3>
+    <div class="sub" id="sgUpSub"></div>
+    <label class="pick" for="sgFile">🖊 選擇簽核圖（圖片或 PDF）</label>
+    <input type="file" id="sgFile" accept="image/*,application/pdf" hidden>
+    <div class="sg-file" id="sgFileInfo"></div>
+    <div class="fld"><label>這份簽核圖用在哪些項目？（可複選）</label><div class="sg-items" id="sgItems"></div></div>
+    <div class="fld"><label for="sgNote">說明（選填）</label><input id="sgNote" placeholder="例如：12/8 劉副總簽核、第二版修改尺寸"></div>
+    <div class="acts"><button class="btn" id="sgUpCancel">取消</button><button class="btn main" id="sgUpGo" disabled>上傳</button></div>
+  </div>
+</div>
+<!-- 簽核圖：檢視 -->
+<div class="sgv" id="sgMask" hidden>
+  <div class="sgv-top"><div class="sgv-title" id="sgTitle"></div><button class="sgv-x" id="sgClose" aria-label="關閉">×</button></div>
+  <div class="sgv-vers" id="sgVers"></div>
+  <div class="sgv-body" id="sgBody"></div>
+  <div class="sgv-bar" id="sgBar"></div>
+</div>
 <script>
 // ★ Apps Script「網頁應用程式」網址（/exec 結尾）
 const API_URL = 'https://script.google.com/macros/s/AKfycby6YXSQcu8B2UoixocuK35NYFqOkfYTHknaezodxTc87eb5UEay7IhGfjA6hnlo5k6YLg/exec';
@@ -1101,7 +1160,7 @@ function tableView(p, list) {
   const tog = (k) => h('button', { class: 'gtog', title: C[k] ? '展開' : '收起', onclick: () => { C[k] = !C[k]; localStorage.setItem('km_col', JSON.stringify(C)); render(); } }, C[k] ? '▸' : '◂');
   // 各區欄位
   const G = {
-    d: { name: '設計進度｜專案設計', cols: C.d ? ['設計'] : ['注意／備註', '設計狀態', '預計給檔', '實際給檔', '設計人員'] },
+    d: { name: '設計進度｜專案設計', cols: C.d ? ['設計'] : ['注意／備註', '設計狀態', '簽核圖', '預計給檔', '實際給檔', '設計人員'] },
     b: { name: '發包與施工｜發包單位', cols: C.b ? ['施工'] : ['施工進度', '施工日期', '廠商', '窗口', '回報／進度'] },
     a: { name: '驗收｜專案設計', cols: C.a ? ['驗收'] : ['驗收結果', '問題說明', '驗收照片'] },
     r: { name: '複驗｜發包單位上傳照片', cols: C.r ? ['複驗'] : ['複驗照片', '複驗結果'] }
@@ -1126,10 +1185,11 @@ function tableView(p, list) {
       td('c-no', noLabel(it)),
       nameCell(p, it, isOther)];
     // 設計
-    if (C.d) row.push(td('cd gs', isOther ? '' : chips(it.design || (it.given ? '已給檔' : ''), it.dueRemind)));
-    else if (isOther) row.push(td('cd gs'), td('cd'), td('cd'), td('cd'), td('cd'));
+    if (C.d) row.push(td('cd gs', isOther ? '' : h('div', { class: 'chips', style: 'margin:0' }, chip('', it.design || (it.given ? '已給檔' : '')), chip('', it.dueRemind), (it.signs || []).length ? signBadge(p, it) : null)));
+    else if (isOther) row.push(td('cd gs'), td('cd'), td('cd'), td('cd'), td('cd'), td('cd'));
     else row.push(ecell('cd gs c-txt c-note', p, it, '注意備註', it.note ? h('div', { class: 'clamp', title: it.note }, it.note) : ''),
       ecell('cd', p, it, '設計狀態', chips(it.design || (it.given ? '已給檔' : ''), it.dueRemind)),
+      td('cd c-sign', signCell(p, it)),
       ecell('cd c-date', p, it, '預計給檔', it.planDate), ecell('cd c-date', p, it, '實際給檔', it.givenDate), ecell('cd', p, it, '設計人員', it.designer));
     // 施工
     if (C.b) row.push(td('cb gs', chips(it.build, it.buildRemind)));
@@ -1212,7 +1272,8 @@ function startEdit(cell, p, it, field) {
     try {
       await post({ action: 'update', tab: p.tab, no: it.no, fields: { [field]: v } });
       it[FMAP[field]] = type === 'date' && v ? isoMD(v) : v;
-      toast('已儲存');
+      if (field === '設計狀態' && v === '已簽核' && !(it.signs || []).length) toast('已儲存 — 記得在「簽核圖」欄上傳 ' + noLabel(it) + ' 的簽核圖', 4500);
+      else toast('已儲存');
       if (document.querySelector('td.editing, .mask.on')) { cell.classList.remove('editing', 'saving'); cell.replaceChildren(h('span', null, type === 'date' && v ? isoMD(v) : v)); }
       else keepScroll(render);
       clearTimeout(S.reloadT); S.reloadT = setTimeout(() => load(true), 1500);   // 讓提醒欄重新計算
@@ -1283,7 +1344,8 @@ function itemCard(p, it) {
     blocks.append(h('div', { class: 'blk d' }, h('h4', null, '設計'),
       it.note ? h('div', { class: 'txt', style: 'margin:0 0 6px' }, it.note) : null,
       h('div', { class: 'row' }, chip('', it.design || (it.given ? '已給檔' : '')), chip('', it.dueRemind),
-        h('span', { class: 't' }, [it.planDate && '預計 ' + it.planDate, it.givenDate && '實際 ' + it.givenDate, it.designer].filter(Boolean).join('　')))));
+        h('span', { class: 't' }, [it.planDate && '預計 ' + it.planDate, it.givenDate && '實際 ' + it.givenDate, it.designer].filter(Boolean).join('　'))),
+      ((it.signs || []).length || isAdmin()) ? h('div', { class: 'row', style: 'margin-top:8px' }, h('span', { class: 't' }, '簽核圖'), signCell(p, it)) : null));
   }
   if (!isOther || it.build || it.report || it.vendor) {
     blocks.append(h('div', { class: 'blk b' }, h('h4', null, '發包・施工'),
@@ -1678,6 +1740,93 @@ addEventListener('scroll', () => document.querySelector('header.top').classList.
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.data) load(true); });
 
 
+
+// ── 簽核圖 ─────────────────────────────────────
+const isPdf = (x) => x.mime === 'application/pdf';
+const md2 = (t) => { const m = String(t || '').match(/(\d{4})\/(\d{2})\/(\d{2})/); return m ? (+m[2]) + '/' + (+m[3]) : ''; };
+function signBadge(p, it) {
+  const L = it.signs || [], last = L[L.length - 1];
+  return h('button', { class: 'sgb', title: '看簽核圖（共 ' + L.length + ' 版）', onclick: (e) => { e.stopPropagation(); openSign(p, it, L.length - 1); } },
+    h('span', { class: 'sgb-ic' }, isPdf(last) ? 'PDF' : '🖊'), 'v' + last.v, h('small', null, md2(last.time)));
+}
+function signCell(p, it) {
+  const L = it.signs || [];
+  const add = isAdmin() ? h('button', { class: 'ibtn plus sg-add', title: L.length ? '上傳新版本' : '上傳簽核圖', onclick: (e) => { e.stopPropagation(); openSignUp(p, it); } }, L.length ? '＋' : '＋簽核圖') : null;
+  const need = !L.length && ['已簽核', '已給檔'].includes(it.design) && !it.cancelled;
+  return h('div', { class: 'mini' }, L.length ? signBadge(p, it) : null, add, need && isAdmin() ? h('span', { class: 'sg-need' }, '未上傳') : null);
+}
+const SG = { p: null, it: null, file: null, data: null };
+function openSignUp(p, it) {
+  SG.p = p; SG.it = it; SG.file = null; SG.data = null;
+  $('sgUpTitle').textContent = '上傳簽核圖｜' + noLabel(it) + ' ' + it.name + ((it.signs || []).length ? '（新版本 v' + (it.signs.length + 1) + '）' : '');
+  $('sgUpSub').textContent = p.name;
+  $('sgFile').value = ''; $('sgFileInfo').replaceChildren(); $('sgNote').value = '';
+  $('sgItems').replaceChildren(...p.items.filter((x) => x.no !== '其他' && !x.cancelled).map((x) =>
+    h('label', { class: 'sg-it' + (x.no === it.no ? ' on' : '') }, (() => { const cb = h('input', { type: 'checkbox', value: x.no, onchange: (e) => e.target.parentNode.classList.toggle('on', e.target.checked) }); cb.checked = x.no === it.no; return cb; })(),
+      h('b', null, '#' + x.no), ' ' + x.name, (x.signs || []).length ? h('small', null, '目前 v' + x.signs.length) : null)));
+  $('sgUpGo').disabled = true; $('sgUpGo').textContent = '上傳';
+  $('sgUpMask').classList.add('on');
+}
+function readAsData(file) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(new Error('讀不到這個檔案')); r.readAsDataURL(file); }); }
+function compressBig(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => { const s = Math.min(1, 2400 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.9)); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('讀不到這張圖')); };
+    img.src = url;
+  });
+}
+$('sgFile').onchange = async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const pdf = f.type === 'application/pdf';
+  if (!pdf && !/^image\//.test(f.type)) { toast('只能上傳圖片或 PDF'); return; }
+  if (pdf && f.size > 25 * 1024 * 1024) { toast('PDF 太大了（超過 25MB），請先壓縮再上傳', 4000); return; }
+  SG.file = f;
+  $('sgFileInfo').replaceChildren(pdf ? h('span', { class: 'sg-pdf' }, 'PDF') : h('img', { src: URL.createObjectURL(f), alt: '' }), h('span', null, f.name, h('small', null, (f.size / 1048576).toFixed(1) + ' MB')));
+  $('sgUpGo').disabled = false;
+};
+$('sgUpCancel').onclick = () => $('sgUpMask').classList.remove('on');
+$('sgUpGo').onclick = async () => {
+  const nos = [...$('sgItems').querySelectorAll('input:checked')].map((x) => x.value);
+  if (!nos.length) { toast('請至少勾一個項目'); return; }
+  const btn = $('sgUpGo'); btn.disabled = true; btn.textContent = '上傳中…';
+  try {
+    const pdf = SG.file.type === 'application/pdf';
+    const data = pdf ? await readAsData(SG.file) : await compressBig(SG.file);
+    await post({ action: 'sign', tab: SG.p.tab, nos, name: SG.file.name, mime: pdf ? 'application/pdf' : 'image/jpeg', data, note: $('sgNote').value.trim() });
+    $('sgUpMask').classList.remove('on');
+    toast('簽核圖已上傳（' + nos.map((n) => '#' + n).join('、') + '）');
+    load(true);
+  } catch (err) { toast('上傳失敗：' + err.message, 4000); btn.disabled = false; btn.textContent = '上傳'; }
+};
+const SV = { p: null, it: null, i: 0 };
+function openSign(p, it, i) {
+  SV.p = p; SV.it = it; SV.i = i;
+  const L = it.signs, x = L[i];
+  $('sgTitle').replaceChildren(h('b', null, '簽核圖｜' + noLabel(it) + ' ' + it.name), h('small', null, p.name));
+  $('sgVers').replaceChildren(...L.map((y, j) => h('button', { class: 'sgv-v' + (j === i ? ' on' : ''), onclick: () => openSign(p, it, j) },
+    'v' + y.v + (j === L.length - 1 ? '（最新）' : ''), h('small', null, md2(y.time) + (y.who ? '・' + y.who : '')))).reverse());
+  const body = $('sgBody');
+  if (isPdf(x)) body.replaceChildren(h('iframe', { src: 'https://drive.google.com/file/d/' + x.id + '/preview', title: '簽核圖 PDF', allow: 'autoplay' }));
+  else { const im = h('img', { src: thumbUrl(x.id, 2000), alt: '簽核圖' }); im.onerror = () => im.replaceWith(h('div', { class: 'sgv-miss' }, '圖片處理中，請稍後再看，或按下方「新分頁開啟」')); body.replaceChildren(im); }
+  const shared = String(x.nos || '').split(',').map((n) => n.trim()).filter((n) => n && n !== it.no);
+  const del = isAdmin() ? h('button', { class: 'sgv-btn danger', onclick: async () => {
+    if (!confirm('把 v' + x.v + ' 從 ' + noLabel(it) + ' 移除？' + (shared.length ? '（其他項目還會保留）' : '（檔案會丟進垃圾桶）'))) return;
+    try { await post({ action: 'unsign', tab: p.tab, no: it.no, id: x.id }); $('sgMask').hidden = true; toast('已移除'); load(true); } catch (err) { toast('移除失敗：' + err.message, 4000); }
+  } }, '🗑 從這一項移除') : null;
+  $('sgBar').replaceChildren(
+    h('div', { class: 'sgv-info' }, x.note ? h('span', null, x.note) : null, shared.length ? h('span', { class: 'sgv-share' }, '同一份也用在：' + shared.map((n) => '#' + n).join('、')) : null),
+    h('a', { class: 'sgv-btn', href: dlUrl(x.id), target: '_blank', rel: 'noopener' }, '⬇ 下載'),
+    h('a', { class: 'sgv-btn', href: 'https://drive.google.com/file/d/' + x.id + '/view', target: '_blank', rel: 'noopener' }, '↗ 新分頁開啟'),
+    del);
+  $('sgMask').hidden = false;
+}
+$('sgClose').onclick = () => { $('sgMask').hidden = true; $('sgBody').replaceChildren(); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('sgMask').hidden) $('sgClose').click(); });
+
 // ── 🔔 更新通知 ─────────────────────────────────
 const NT = { seen: (() => { try { return +localStorage.getItem('km_seen') || 0; } catch (e) { return 0; } })(), popped: 0, first: true };
 const logList = () => (S.data && S.data.log) || [];
@@ -1693,6 +1842,7 @@ function ago(ts) {
 }
 function nIcon(x) {
   if (x.type === 'photo') return '📷';
+  if (x.type === 'sign') return '🖊';
   if (x.type === 'add') return '➕'; if (x.type === 'remove') return '🗑';
   if (/合格/.test(x.val) && !/仍需/.test(x.val)) return '✅';
   if (/需改善|延期|逾期/.test(x.val)) return '🔴';
@@ -1702,6 +1852,7 @@ function nIcon(x) {
 }
 function nText(x) {
   if (x.type === 'photo') return '上傳了 ' + (+x.val || 1) + ' 張' + x.field + '照片';
+  if (x.type === 'sign') return '上傳了簽核圖 ' + x.val + (x.val !== 'v1' ? '（新版本）' : '');
   if (x.type === 'add') return '新增項目「' + x.val + '」';
   if (x.type === 'remove') return '刪除項目「' + x.old + '」';
   if (x.field === '問題總結') return '更新了問題總結';
