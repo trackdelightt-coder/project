@@ -543,7 +543,17 @@ main.wrap>.card:first-child{box-shadow:var(--shadow);border-color:var(--line2)}
 .sc-days span b{display:block;font-size:11.5px;color:#4A4F5C}
 .sc-days span.we,.sc-days span.we b{color:#C62F43}
 .sc-mon{font-size:12px;color:#8A8F9B;font-weight:700;padding:12px 4px 0}
-.sc-sec{grid-column:1/-1;font-size:12px;font-weight:700;color:#5B3F8C;padding:9px 4px 2px;border-bottom:1px solid #F0EEF4}
+.sc-ph-row{display:grid;grid-template-columns:200px 1fr 84px;margin-top:10px}
+.sc-ph-row>.sc-ph-nm{background:var(--pb);border-left:5px solid var(--pc);border-radius:8px 0 0 8px}
+.sc-ph-row>div{padding:7px 8px}
+.sc-ph-nm{font-size:13.5px;font-weight:800;color:var(--pc);white-space:nowrap}
+.sc-ph-nm small{display:block;font-size:11px;font-weight:600;opacity:.85}
+.sc-ph-tl{position:relative;padding:0!important}
+.sc-ph-br{position:absolute;top:50%;height:10px;margin-top:-5px;border-radius:5px;background:var(--pc);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.sc-ph-d{display:flex;align-items:center;justify-content:flex-end;font-size:12px;font-weight:700;color:var(--pc)}
+.sc-row.in-ph>div:first-child{border-left:5px solid var(--pc);padding-left:9px}
+.pv0{--pc:#8A8F9B;--pb:#F0EEF4}.pv1{--pc:#1F3A5F;--pb:#E6EDF6}.pv2{--pc:#2E6F5E;--pb:#E3F1E8}
+.sc-tbl tr.pv0 td:first-child,.sc-tbl tr.pv1 td:first-child,.sc-tbl tr.pv2 td:first-child{border-left:5px solid var(--pc)}
 .sc-rows{position:relative}
 .sc-row>div{border-bottom:1px solid #F0EEF4}
 .sc-nm{padding:8px 10px 8px 4px}
@@ -577,7 +587,7 @@ main.wrap>.card:first-child{box-shadow:var(--shadow);border-color:var(--line2)}
 .sc-dec .sc-st{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:700;color:#A6510F;background:#FCE9DA;padding:1px 8px;border-radius:999px;vertical-align:1px}
 .sc-dec .sc-lb{font-size:12px;font-weight:700;color:#6B7080;margin-top:6px}
 .sc-dec ul{margin:3px 0 0;padding-left:1.2em;font-size:13.5px}
-@media(max-width:600px){.sc-mh,.sc-row,.sc-tl2{grid-template-columns:140px 1fr 64px}.sc-g{min-width:820px}
+@media(max-width:600px){.sc-mh,.sc-row,.sc-tl2,.sc-ph-row{grid-template-columns:140px 1fr 64px}.sc-g{min-width:820px}
  .sc-tbl thead{display:none}.sc-tbl tr{display:grid;padding-block:8px;border-bottom:1px solid #F0EEF4}.sc-tbl td{border:0;padding:2px 0 2px 5.5em;display:flow-root}.sc-tbl td::before{content:attr(data-l);float:left;width:5em;margin-left:-5.5em;color:#8A8F9B;font-size:12px}.sc-tbl td:empty{display:none}}
 .tg-nm .ubadge{flex:none;white-space:nowrap}
 .pgrid{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
@@ -1197,12 +1207,19 @@ function schedBlock(p) {
   const range = (it) => { const s = dd(it.s), e = dd(it.e); return +s === +e ? md(s) + '（' + wk(s) + '）' : md(s) + '（' + wk(s) + '）～' + md(e) + '（' + wk(e) + '）'; };
   const rows = []; let ph = -1;
   C.items.forEach((it) => {
-    if (it.phase !== ph) { ph = it.phase; rows.push(h('div', { class: 'sc-sec' }, C.phases[ph] || '')); }
+    if (it.phase !== ph) {
+      ph = it.phase;
+      const inP = C.items.filter((x) => x.phase === ph), ps = new Date(Math.min(...inP.map((x) => dd(x.s)))), pe = new Date(Math.max(...inP.map((x) => dd(x.e))));
+      const nd = Math.round((pe - ps) / DAY) + 1, lbl = String(C.phases[ph] || '').split(/\s+/);
+      rows.push(h('div', { class: 'sc-ph-row pv' + ph },
+        h('div', { class: 'sc-ph-nm' }, lbl[0], lbl[1] ? h('small', null, lbl.slice(1).join(' ')) : null),
+        h('div'), h('div')));
+    }
     const s = dd(it.s), e = dd(it.e), e1 = new Date(e.getTime() + DAY);
     const a = Math.round((s - T) / DAY), b = Math.round((e - T) / DAY);
     const [cc, ct] = b < 0 ? ['', '已完成'] : a <= 0 ? ['', '施工中'] : [a <= 3 ? 'soon' : '', a + ' 天後'];
     const tip = it.time ? (it.kind === 'build' ? '每日 ' + it.time + ' 開工' : it.time + ' 進場') : '';
-    rows.push(h('div', { class: 'sc-row' },
+    rows.push(h('div', { class: 'sc-row in-ph pv' + it.phase },
       h('div', { class: 'sc-nm' }, h('b', null, it.name + '｜' + it.area), h('small', null, (+s === +e ? md(s) : md(s) + '–' + md(e)) + '・' + (Math.round((e - s) / DAY) + 1) + ' 天')),
       h('div', { class: 'sc-tl' }, ...bg(),
         h('div', { class: 'tg-bar sc-c-' + it.kind, style: 'left:' + X(s) + '%;width:' + (X(e1) - X(s)) + '%' }),
@@ -1216,7 +1233,7 @@ function schedBlock(p) {
   const td = (l, v, cls) => h('td', { 'data-l': l, class: cls || '' }, v);
   const tbl = h('table', { class: 'sc-tbl' },
     h('thead', null, h('tr', null, ...['階段', '工項', '施工區域', '日期', '開工時間', '注意'].map((t) => h('th', null, t)))),
-    h('tbody', null, ...C.items.map((it) => h('tr', null, td('階段', h('span', { class: 'sc-ph sc-ph' + it.phase }, PN[it.phase] || '')), td('工項', h('b', null, it.name)), td('施工區域', it.area), td('日期', range(it), 't'), td('開工時間', it.time || '—', 't'), td('注意', it.note || '')))));
+    h('tbody', null, ...C.items.map((it) => h('tr', { class: 'pv' + it.phase }, td('階段', h('span', { class: 'sc-ph sc-ph' + it.phase }, PN[it.phase] || '')), td('工項', h('b', null, it.name)), td('施工區域', it.area), td('日期', range(it), 't'), td('開工時間', it.time || '—', 't'), td('注意', it.note || '')))));
   return h('div', { class: 'card sc' },
     h('div', { class: 'sc-hd' }, h('h3', null, C.title),
       h('div', { class: 'tg-lg' }, h('span', null, h('i', { class: 'sc-c-prep' }), '備料'), h('span', null, h('i', { class: 'sc-c-demo' }), '拆除'), h('span', null, h('i', { class: 'sc-c-build' }), '施工'),
