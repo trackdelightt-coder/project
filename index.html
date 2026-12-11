@@ -530,6 +530,45 @@ main.wrap>.card:first-child{box-shadow:var(--shadow);border-color:var(--line2)}
 .tg-today span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:700;color:#fff;background:#6A4BB8;padding:1px 7px;border-radius:5px;white-space:nowrap}
 .tg-rows{margin-bottom:24px}
 .tg-cap{font-size:11.5px;color:#8A8F9B}
+
+/* ===== 工程時程（店頁區塊；資料在 SCHED） ===== */
+.sc{padding:16px 18px 14px}
+.sc-hd{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.sc-hd h3{margin:0;font-size:15px;letter-spacing:.5px;flex:1;white-space:nowrap}
+.sc-sub{font-size:12.5px;color:#6B7080;margin-top:4px}
+.sc-g{min-width:760px}
+.sc-mh,.sc-row,.sc-tl2{display:grid;grid-template-columns:200px 1fr 84px}
+.sc-days{position:relative;height:36px;border-bottom:1px solid #E7E4EE}
+.sc-days span{position:absolute;top:2px;transform:translateX(-50%);font-size:10.5px;color:#8A8F9B;text-align:center;line-height:1.25;white-space:nowrap}
+.sc-days span b{display:block;font-size:11.5px;color:#4A4F5C}
+.sc-days span.we,.sc-days span.we b{color:#C62F43}
+.sc-mon{font-size:12px;color:#8A8F9B;font-weight:700;padding:12px 4px 0}
+.sc-sec{grid-column:1/-1;font-size:12px;font-weight:700;color:#5B3F8C;padding:9px 4px 2px;border-bottom:1px solid #F0EEF4}
+.sc-rows{position:relative}
+.sc-row>div{border-bottom:1px solid #F0EEF4}
+.sc-nm{padding:8px 10px 8px 4px}
+.sc-nm b{display:block;font-size:13.5px}
+.sc-nm small{display:block;font-size:11px;color:#8A8F9B}
+.sc-tl{position:relative;height:52px;overflow:hidden}
+.sc-wk{position:absolute;top:0;bottom:0;background:#F7F5FA}
+.sc-c-prep{background:#C9D6EA}.sc-c-demo{background:#E8B98C}.sc-c-build{background:#9ED2BF}
+.tg-lg i.sc-c-prep,.tg-lg i.sc-c-demo,.tg-lg i.sc-c-build{border-radius:4px}
+.sc-tl2{position:absolute;inset:0;pointer-events:none}
+.sc-tcol{position:relative}
+.sc-tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:14px}
+.sc-tbl th{background:#F2EFF8;color:#3D2D68;font-size:12px;text-align:left;padding:7px 10px;white-space:nowrap}
+.sc-tbl td{padding:8px 10px;border-bottom:1px solid #F0EEF4;vertical-align:top}
+.sc-tbl td:nth-child(2){white-space:nowrap}
+.sc-tbl td.t{white-space:nowrap;font-variant-numeric:tabular-nums}
+.sc-ph{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.sc-ph0{background:#F0EEF4;color:#6B7080}.sc-ph1{background:#E6EDF6;color:#1F3A5F}.sc-ph2{background:#E3F1E8;color:#2E6F5E}
+.sc-dec{margin-top:14px;border:1px solid #EEE8F6;background:#FBFAFD;border-radius:12px;padding:12px 14px}
+.sc-dec h4{margin:0;font-size:14.5px;color:#3D2D68}
+.sc-dec .sc-st{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:700;color:#A6510F;background:#FCE9DA;padding:1px 8px;border-radius:999px;vertical-align:1px}
+.sc-dec .sc-lb{font-size:12px;font-weight:700;color:#6B7080;margin-top:6px}
+.sc-dec ul{margin:3px 0 0;padding-left:1.2em;font-size:13.5px}
+@media(max-width:600px){.sc-mh,.sc-row,.sc-tl2{grid-template-columns:140px 1fr 64px}.sc-g{min-width:820px}
+ .sc-tbl thead{display:none}.sc-tbl tr{display:grid;padding-block:8px;border-bottom:1px solid #F0EEF4}.sc-tbl td{border:0;padding:2px 0 2px 5.5em;display:flow-root}.sc-tbl td::before{content:attr(data-l);float:left;width:5em;margin-left:-5.5em;color:#8A8F9B;font-size:12px}.sc-tbl td:empty{display:none}}
 .tg-nm .ubadge{flex:none;white-space:nowrap}
 .pgrid{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
 .sum-meta{white-space:nowrap}
@@ -1114,6 +1153,83 @@ function finishAlbum(p) {
     grid);
 }
 
+
+// ── 工程時程（店頁區塊） ─────────────────────────
+// 依「分頁名稱」對應；要新增別家店的時程，照這個格式再加一組即可。
+// 日期寫 'YYYY-MM-DD'；kind：prep 備料／demo 拆除／build 施工；phase：0 備料、1 第一階段、2 第二階段
+const SCHED = {
+  '蘆洲12月': {
+    title: '工程時程｜2F 試衣間工項',
+    sub: '試衣間 4 間＋男廁、女廁・木工每天 07:00 開工',
+    from: '2026-12-11', to: '2026-12-31',
+    gapNote: '灰底＝週末。12/25（五）～12/27（日）兩階段之間空檔。',
+    phases: ['備料', '第一階段　12/21（一）～12/24（四）', '第二階段　12/28（一）～12/29（二）'],
+    items: [
+      { phase: 0, name: '備料', area: '木作材料、門片五金', s: '2026-12-14', e: '2026-12-20', time: '', kind: 'prep', note: '12/20（日）前材料全部到位，數量、尺寸再確認一次' },
+      { phase: 1, name: '拆除工程', area: '試衣間 4 間＋男廁', s: '2026-12-21', e: '2026-12-21', time: '05:00', kind: 'demo', note: '開店前拆完並清運，賣場地坪與商品做好防塵保護' },
+      { phase: 1, name: '木工施工', area: '試衣間 4 間', s: '2026-12-21', e: '2026-12-24', time: '07:00', kind: 'build', note: '木工每天 07:00 開工' },
+      { phase: 1, name: '木工施工', area: '男廁', s: '2026-12-21', e: '2026-12-24', time: '07:00', kind: 'build', note: '門型依待決事項 #1 決議' },
+      { phase: 2, name: '木工施工', area: '女廁', s: '2026-12-28', e: '2026-12-29', time: '07:00', kind: 'build', note: '若男廁改內推門，女廁可不改拉門（#1）' }
+    ],
+    decisions: [
+      { no: '#1', title: '男廁改內推門，女廁就不用改拉門？', status: '待確認',
+        pros: ['男廁門往內開，就不會跟女廁門互相干涉，女廁可維持原本的門，不用改拉門。', '省下女廁改拉門的門片、軌道與工資；若女廁主要工項就是改門，12/28–12/29 第二階段可能縮短甚至取消。'],
+        checks: ['男廁內部深度：門往內開時不能撞到小便斗／馬桶，人進去後要能把門關上。', '男廁若是無障礙廁所，或有緊急救援需外開的要求，就不適合改內推。', '現有門框、門片能不能沿用，五金要不要換。', '12/20 備料結束前要決定，木工才來得及備對的料；建議木工放樣時請設計一起到現場確認。'] }
+    ]
+  }
+};
+function schedBlock(p) {
+  const C = SCHED[p.tab]; if (!C) return null;
+  const DAY = 864e5, dd = (v) => { const [y, m, d] = v.split('-').map(Number); return new Date(y, m - 1, d); };
+  const A = dd(C.from), B = dd(C.to), n = Math.round((B - A) / DAY) + 1, W = 100 / n;
+  const X = (d) => Math.max(0, Math.min(100, (d - A) / DAY * W));
+  const md = (d) => (d.getMonth() + 1) + '/' + d.getDate(), wk = (d) => '日一二三四五六'[d.getDay()];
+  const T = new Date(); T.setHours(0, 0, 0, 0);
+  const dayList = []; for (let i = 0; i < n; i++) dayList.push(new Date(A.getFullYear(), A.getMonth(), A.getDate() + i));
+  const isWe = (d) => d.getDay() === 0 || d.getDay() === 6;
+  const bg = () => dayList.flatMap((d) => [isWe(d) ? h('div', { class: 'sc-wk', style: 'left:' + X(d) + '%;width:' + W + '%' }) : null, d.getDay() === 1 ? h('div', { class: 'tg-vl', style: 'left:' + X(d) + '%' }) : null]).filter(Boolean);
+  const head = h('div', { class: 'sc-mh' }, h('div', { class: 'sc-mon' }, A.getFullYear() + ' 年 ' + (A.getMonth() + 1) + ' 月'),
+    h('div', { class: 'sc-days' }, ...dayList.map((d) => h('span', { class: isWe(d) ? 'we' : '', style: 'left:' + (X(d) + W / 2) + '%' }, h('b', null, String(d.getDate())), wk(d)))), h('div'));
+  const range = (it) => { const s = dd(it.s), e = dd(it.e); return +s === +e ? md(s) + '（' + wk(s) + '）' : md(s) + '（' + wk(s) + '）～' + md(e) + '（' + wk(e) + '）'; };
+  const rows = []; let ph = -1;
+  C.items.forEach((it) => {
+    if (it.phase !== ph) { ph = it.phase; rows.push(h('div', { class: 'sc-sec' }, C.phases[ph] || '')); }
+    const s = dd(it.s), e = dd(it.e), e1 = new Date(e.getTime() + DAY);
+    const a = Math.round((s - T) / DAY), b = Math.round((e - T) / DAY);
+    const [cc, ct] = b < 0 ? ['', '已完成'] : a <= 0 ? ['', '施工中'] : [a <= 3 ? 'soon' : '', a + ' 天後'];
+    const tip = it.time ? (it.kind === 'build' ? '每日 ' + it.time + ' 開工' : it.time + ' 進場') : '';
+    rows.push(h('div', { class: 'sc-row' },
+      h('div', { class: 'sc-nm' }, h('b', null, it.name + '｜' + it.area), h('small', null, (+s === +e ? md(s) : md(s) + '–' + md(e)) + '・' + (Math.round((e - s) / DAY) + 1) + ' 天')),
+      h('div', { class: 'sc-tl' }, ...bg(),
+        h('div', { class: 'tg-bar sc-c-' + it.kind, style: 'left:' + X(s) + '%;width:' + (X(e1) - X(s)) + '%' }),
+        it.kind !== 'prep' ? h('div', { class: 'tg-ms give', style: 'left:' + X(s) + '%', title: '開工 ' + md(s) }) : null,
+        it.kind !== 'prep' ? h('div', { class: 'tg-ms fin', style: 'left:' + X(e1) + '%', title: '完工 ' + md(e) }) : null,
+        tip ? h('div', { class: 'tg-tip', style: 'left:calc(' + X(s) + '% + 8px);color:#3D2D68' }, tip) : null),
+      h('div', { class: 'tg-cd' + (cc ? ' ' + cc : '') }, ct)));
+  });
+  const today = T >= A && T <= B ? h('div', { class: 'tg-today', style: 'left:' + (X(T) + W / 2) + '%' }, h('span', null, '今天 ' + md(T))) : null;
+  const PN = ['備料', '第一階段', '第二階段'];
+  const td = (l, v, cls) => h('td', { 'data-l': l, class: cls || '' }, v);
+  const tbl = h('table', { class: 'sc-tbl' },
+    h('thead', null, h('tr', null, ...['階段', '工項', '施工區域', '日期', '開工時間', '注意'].map((t) => h('th', null, t)))),
+    h('tbody', null, ...C.items.map((it) => h('tr', null, td('階段', h('span', { class: 'sc-ph sc-ph' + it.phase }, PN[it.phase] || '')), td('工項', h('b', null, it.name)), td('施工區域', it.area), td('日期', range(it), 't'), td('開工時間', it.time || '—', 't'), td('注意', it.note || '')))));
+  const decs = (C.decisions || []).map((d) => h('div', { class: 'sc-dec' },
+    h('h4', null, d.no + '　' + d.title, h('span', { class: 'sc-st' }, d.status)),
+    h('div', { class: 'sc-lb' }, '好處'), h('ul', null, ...d.pros.map((x) => h('li', null, x))),
+    h('div', { class: 'sc-lb' }, '決定前要確認'), h('ul', null, ...d.checks.map((x) => h('li', null, x)))));
+  return h('div', { class: 'card sc' },
+    h('div', { class: 'sc-hd' }, h('h3', null, C.title),
+      h('div', { class: 'tg-lg' }, h('span', null, h('i', { class: 'sc-c-prep' }), '備料'), h('span', null, h('i', { class: 'sc-c-demo' }), '拆除'), h('span', null, h('i', { class: 'sc-c-build' }), '施工'),
+        h('span', null, h('em', { class: 'give' }), '開工'), h('span', null, h('em', { class: 'fin' }), '完工'))),
+    C.sub ? h('div', { class: 'sc-sub' }, C.sub) : null,
+    h('div', { class: 'tg-scroll' }, h('div', { class: 'sc-g' }, head,
+      h('div', { class: 'sc-rows' }, ...rows, h('div', { class: 'sc-tl2' }, h('div'), h('div', { class: 'sc-tcol' }, today), h('div'))))),
+    C.gapNote ? h('div', { class: 'tg-cap', style: 'margin-top:24px' }, C.gapNote) : null,
+    tbl,
+    decs.length ? h('div', { style: 'margin-top:16px;font-size:15px;font-weight:700' }, '待決事項｜需主辦單位確認') : null,
+    ...decs);
+}
+
 function renderProject(p) {
   const info = h('div', { class: 'info-grid' },
     [['主辦單位', p.host], ['給檔期限', p.due], ['進場施工日', p.entry], ['開幕／完工日', p.finish]].map(([l, v]) =>
@@ -1142,7 +1258,7 @@ function renderProject(p) {
   const list = F[S.filter][1];
   document.body.classList.toggle('wide', S.view === 'table'); document.body.classList.remove('ov');
   if (S.view === 'table') {
-    $('main').replaceChildren(summary, finishAlbum(p), toolbar, list.length ? tableView(p, list) : h('div', { class: 'empty' }, '沒有符合的項目'));
+    $('main').replaceChildren(summary, ...[schedBlock(p)].filter(Boolean), finishAlbum(p), toolbar, list.length ? tableView(p, list) : h('div', { class: 'empty' }, '沒有符合的項目'));
     return;
   }
   const out = [];
@@ -1152,7 +1268,7 @@ function renderProject(p) {
     if (st !== stage) { stage = st; out.push(h('div', { class: 'stage-h' }, st)); }
     out.push(itemCard(p, it));
   });
-  $('main').replaceChildren(summary, finishAlbum(p), toolbar, ...(out.length ? out : [h('div', { class: 'empty' }, '沒有符合的項目')]));
+  $('main').replaceChildren(summary, ...[schedBlock(p)].filter(Boolean), finishAlbum(p), toolbar, ...(out.length ? out : [h('div', { class: 'empty' }, '沒有符合的項目')]));
 }
 
 function tableView(p, list) {
