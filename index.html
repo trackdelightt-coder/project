@@ -562,6 +562,16 @@ main.wrap>.card:first-child{box-shadow:var(--shadow);border-color:var(--line2)}
 .sc-tbl td.t{white-space:nowrap;font-variant-numeric:tabular-nums}
 .sc-ph{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}
 .sc-ph0{background:#F0EEF4;color:#6B7080}.sc-ph1{background:#E6EDF6;color:#1F3A5F}.sc-ph2{background:#E3F1E8;color:#2E6F5E}
+.dc-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dc-hd h3{margin:0;font-size:15px;letter-spacing:.5px;flex:1;white-space:nowrap}
+.dc-empty{font-size:13px;color:#8A8F9B;margin-top:10px}
+.sc-dec .dc-top{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.sc-dec .dc-top h4{flex:1;min-width:12em}
+.dc-acts{display:flex;gap:6px}
+.dc-acts button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 9px;font-size:12.5px;cursor:pointer}
+.dc-note{margin-top:8px;font-size:13px;background:#fff;border-left:3px solid #5B3F8C;padding:5px 9px;border-radius:0 6px 6px 0}
+.dc-meta{margin-top:6px;font-size:11px;color:#8A8F9B}
+.sc-dec .sc-st.s-ok{color:#2E6F5E;background:#E3F1E8}.sc-dec .sc-st.s-no{color:#C62F43;background:#FBE0E0}.sc-dec .sc-st.s-re{color:#5B3F8C;background:#EEE8F6}
 .sc-dec{margin-top:14px;border:1px solid #EEE8F6;background:#FBFAFD;border-radius:12px;padding:12px 14px}
 .sc-dec h4{margin:0;font-size:14.5px;color:#3D2D68}
 .sc-dec .sc-st{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:700;color:#A6510F;background:#FCE9DA;padding:1px 8px;border-radius:999px;vertical-align:1px}
@@ -1169,11 +1179,6 @@ const SCHED = {
       { phase: 1, name: '拆除工程', area: '試衣間 4 間＋男廁', s: '2026-12-21', e: '2026-12-21', time: '05:00', kind: 'demo', note: '開店前拆完並清運，賣場地坪與商品做好防塵保護' },
       { phase: 1, name: '木工施工', area: '試衣間 4 間＋男廁', s: '2026-12-21', e: '2026-12-24', time: '07:00', kind: 'build', note: '木工每天 07:00 開工；男廁門型依待決事項 #1 決議' },
       { phase: 2, name: '木工施工', area: '女廁', s: '2026-12-28', e: '2026-12-29', time: '07:00', kind: 'build', note: '若男廁改內推門，女廁可不改拉門（#1）' }
-    ],
-    decisions: [
-      { no: '#1', title: '男廁改內推門，女廁就不用改拉門？', status: '待確認',
-        pros: ['男廁門往內開，就不會跟女廁門互相干涉，女廁可維持原本的門，不用改拉門。', '省下女廁改拉門的門片、軌道與工資；若女廁主要工項就是改門，12/28–12/29 第二階段可能縮短甚至取消。'],
-        checks: ['男廁內部深度：門往內開時不能撞到小便斗／馬桶，人進去後要能把門關上。', '男廁若是無障礙廁所，或有緊急救援需外開的要求，就不適合改內推。', '現有門框、門片能不能沿用，五金要不要換。', '12/20 備料結束前要決定，木工才來得及備對的料；建議木工放樣時請設計一起到現場確認。'] }
     ]
   }
 };
@@ -1212,10 +1217,6 @@ function schedBlock(p) {
   const tbl = h('table', { class: 'sc-tbl' },
     h('thead', null, h('tr', null, ...['階段', '工項', '施工區域', '日期', '開工時間', '注意'].map((t) => h('th', null, t)))),
     h('tbody', null, ...C.items.map((it) => h('tr', null, td('階段', h('span', { class: 'sc-ph sc-ph' + it.phase }, PN[it.phase] || '')), td('工項', h('b', null, it.name)), td('施工區域', it.area), td('日期', range(it), 't'), td('開工時間', it.time || '—', 't'), td('注意', it.note || '')))));
-  const decs = (C.decisions || []).map((d) => h('div', { class: 'sc-dec' },
-    h('h4', null, d.no + '　' + d.title, h('span', { class: 'sc-st' }, d.status)),
-    h('div', { class: 'sc-lb' }, '好處'), h('ul', null, ...d.pros.map((x) => h('li', null, x))),
-    h('div', { class: 'sc-lb' }, '決定前要確認'), h('ul', null, ...d.checks.map((x) => h('li', null, x)))));
   return h('div', { class: 'card sc' },
     h('div', { class: 'sc-hd' }, h('h3', null, C.title),
       h('div', { class: 'tg-lg' }, h('span', null, h('i', { class: 'sc-c-prep' }), '備料'), h('span', null, h('i', { class: 'sc-c-demo' }), '拆除'), h('span', null, h('i', { class: 'sc-c-build' }), '施工'),
@@ -1224,9 +1225,77 @@ function schedBlock(p) {
     h('div', { class: 'tg-scroll' }, h('div', { class: 'sc-g' }, head,
       h('div', { class: 'sc-rows' }, ...rows, h('div', { class: 'sc-tl2' }, h('div'), h('div', { class: 'sc-tcol' }, today), h('div'))))),
     C.gapNote ? h('div', { class: 'tg-cap', style: 'margin-top:24px' }, C.gapNote) : null,
-    tbl,
-    decs.length ? h('div', { style: 'margin-top:16px;font-size:15px;font-weight:700' }, '待決事項｜需主辦單位確認') : null,
-    ...decs);
+    tbl);
+}
+
+
+// ── 待決事項（每家店都可以有；管理模式可新增／編輯／刪除，存在總表「待決事項」分頁） ──
+const DC_ST = ['待確認', '同意', '不同意', '再討論'];
+const dcCls = (st) => 'sc-st' + (st === '同意' ? ' s-ok' : st === '不同意' ? ' s-no' : st === '再討論' ? ' s-re' : '');
+function decisionsBlock(p) {
+  const L = p.decisions, adm = isAdmin();
+  if (!Array.isArray(L)) return adm ? h('div', { class: 'card' }, h('div', { class: 'dc-hd' }, h('h3', null, '待決事項')), h('div', { class: 'dc-empty' }, '後台還是舊版，請到 Apps Script 更新 Code.gs 並部署新版本，才能填寫待決事項。')) : null;
+  if (!L.length && !adm) return null;
+  const card = (d, i) => h('div', { class: 'sc-dec' },
+    h('div', { class: 'dc-top' },
+      h('h4', null, d.no + '　' + d.title, h('span', { class: dcCls(d.status) }, d.status || '待確認')),
+      adm ? h('div', { class: 'dc-acts' }, h('button', { onclick: () => openDec(p, i) }, '✏️ 編輯'), h('button', { onclick: () => delDec(p, i) }, '🗑 刪除')) : null),
+    d.pros && d.pros.length ? [h('div', { class: 'sc-lb' }, '好處'), h('ul', null, ...d.pros.map((x) => h('li', null, x)))] : null,
+    d.checks && d.checks.length ? [h('div', { class: 'sc-lb' }, '決定前要確認'), h('ul', null, ...d.checks.map((x) => h('li', null, x)))] : null,
+    d.note ? h('div', { class: 'dc-note' }, '決議／備註：' + d.note) : null,
+    d.time ? h('div', { class: 'dc-meta' }, '更新 ' + d.time + (d.who ? '・' + d.who : '')) : null);
+  return h('div', { class: 'card' },
+    h('div', { class: 'dc-hd' }, h('h3', null, '待決事項｜需主辦單位確認'),
+      adm ? h('button', { class: 'ibtn plus', onclick: () => openDec(p, -1) }, '＋ 新增待決事項') : null),
+    L.length ? L.map(card) : h('div', { class: 'dc-empty' }, '還沒有待決事項，按右上角「＋ 新增待決事項」。'));
+}
+const DC = { p: null, i: -1 };
+function dcMask() {
+  let m = $('dcMask'); if (m) return m;
+  m = h('div', { class: 'mask', id: 'dcMask' }, h('div', { class: 'sheet' },
+    h('h3', { id: 'dcTitle' }, '待決事項'), h('div', { class: 'sub', id: 'dcSub' }),
+    h('div', { class: 'grp a' },
+      h('div', { class: 'fld' }, h('label', { for: 'dcT' }, '標題（要決定的事）'), h('input', { id: 'dcT', type: 'text' })),
+      h('div', { class: 'fld' }, h('label', { for: 'dcS' }, '狀態'), h('select', { id: 'dcS' }, ...DC_ST.map((v) => h('option', { value: v }, v)))),
+      h('div', { class: 'fld' }, h('label', { for: 'dcP' }, '好處（一行一點）'), h('textarea', { id: 'dcP', rows: 3 })),
+      h('div', { class: 'fld' }, h('label', { for: 'dcC' }, '決定前要確認（一行一點）'), h('textarea', { id: 'dcC', rows: 4 })),
+      h('div', { class: 'fld' }, h('label', { for: 'dcN' }, '決議／備註（例如：12/15 劉副總同意）'), h('input', { id: 'dcN', type: 'text' }))),
+    h('div', { class: 'acts' }, h('button', { class: 'btn', onclick: () => m.classList.remove('on') }, '取消'), h('button', { class: 'btn main', id: 'dcGo', onclick: saveDec }, '儲存'))));
+  m.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('on'); });
+  document.body.append(m); return m;
+}
+function openDec(p, i) {
+  const m = dcMask(); DC.p = p; DC.i = i;
+  const d = i >= 0 ? p.decisions[i] : { title: '', status: '待確認', pros: [], checks: [], note: '' };
+  $('dcTitle').textContent = i >= 0 ? '編輯待決事項 ' + d.no : '新增待決事項';
+  $('dcSub').textContent = p.name;
+  $('dcT').value = d.title || ''; $('dcS').value = d.status || '待確認';
+  $('dcP').value = (d.pros || []).join('\n'); $('dcC').value = (d.checks || []).join('\n'); $('dcN').value = d.note || '';
+  $('dcGo').disabled = false; $('dcGo').textContent = '儲存';
+  m.classList.add('on'); setTimeout(() => $('dcT').focus(), 50);
+}
+const dcLines = (v) => String(v || '').split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+async function sendDec(p, list, okMsg) {
+  const j = await post({ action: 'decisions', tab: p.tab, list });
+  if (!(j.decisions && j.decisions.saved)) throw new Error('後台還是舊版，待決事項沒存進去。請到 Apps Script 更新 Code.gs → 管理部署作業 → 新版本');
+  p.decisions = list; toast(okMsg); keepScroll(render);
+}
+async function saveDec() {
+  const p = DC.p, t = $('dcT').value.trim();
+  if (!t) { toast('請填標題'); $('dcT').focus(); return; }
+  const L = p.decisions.slice();
+  const max = L.reduce((m, d) => Math.max(m, parseInt(String(d.no).replace(/\D/g, ''), 10) || 0), 0);
+  const d = { no: DC.i >= 0 ? L[DC.i].no : '#' + (max + 1), title: t, status: $('dcS').value, pros: dcLines($('dcP').value), checks: dcLines($('dcC').value), note: $('dcN').value.trim() };
+  if (DC.i >= 0) L[DC.i] = d; else L.push(d);
+  const btn = $('dcGo'); btn.disabled = true; btn.textContent = '儲存中…';
+  try { await sendDec(p, L, '已儲存'); $('dcMask').classList.remove('on'); }
+  catch (err) { toast('沒存成功：' + err.message, 5000); btn.disabled = false; btn.textContent = '儲存'; }
+}
+async function delDec(p, i) {
+  const d = p.decisions[i];
+  if (!confirm('確定刪除待決事項 ' + d.no + '「' + d.title + '」？')) return;
+  try { await sendDec(p, p.decisions.filter((_, k) => k !== i), '已刪除'); }
+  catch (err) { toast('沒刪成功：' + err.message, 5000); }
 }
 
 function renderProject(p) {
@@ -1257,7 +1326,7 @@ function renderProject(p) {
   const list = F[S.filter][1];
   document.body.classList.toggle('wide', S.view === 'table'); document.body.classList.remove('ov');
   if (S.view === 'table') {
-    $('main').replaceChildren(summary, ...[schedBlock(p)].filter(Boolean), finishAlbum(p), toolbar, list.length ? tableView(p, list) : h('div', { class: 'empty' }, '沒有符合的項目'));
+    $('main').replaceChildren(summary, ...[schedBlock(p), decisionsBlock(p)].filter(Boolean), finishAlbum(p), toolbar, list.length ? tableView(p, list) : h('div', { class: 'empty' }, '沒有符合的項目'));
     return;
   }
   const out = [];
@@ -1267,7 +1336,7 @@ function renderProject(p) {
     if (st !== stage) { stage = st; out.push(h('div', { class: 'stage-h' }, st)); }
     out.push(itemCard(p, it));
   });
-  $('main').replaceChildren(summary, ...[schedBlock(p)].filter(Boolean), finishAlbum(p), toolbar, ...(out.length ? out : [h('div', { class: 'empty' }, '沒有符合的項目')]));
+  $('main').replaceChildren(summary, ...[schedBlock(p), decisionsBlock(p)].filter(Boolean), finishAlbum(p), toolbar, ...(out.length ? out : [h('div', { class: 'empty' }, '沒有符合的項目')]));
 }
 
 function tableView(p, list) {
