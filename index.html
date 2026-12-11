@@ -561,8 +561,8 @@ main.wrap>.card:first-child{box-shadow:var(--shadow);border-color:var(--line2)}
 .sc-nm small{display:block;font-size:11px;color:#8A8F9B}
 .sc-tl{position:relative;height:52px;overflow:hidden}
 .sc-wk{position:absolute;top:0;bottom:0;background:#F7F5FA}
-.sc-c-prep{background:#C9D6EA}.sc-c-demo{background:#E8B98C}.sc-c-build{background:#9ED2BF}.sc-c-paint{background:#EDC96A}
-.tg-lg i.sc-c-prep,.tg-lg i.sc-c-demo,.tg-lg i.sc-c-build,.tg-lg i.sc-c-paint{border-radius:4px}
+.sc-c-prep{background:#C9D6EA}.sc-c-demo{background:#E8B98C}.sc-c-build{background:#9ED2BF}.sc-c-paint{background:#EDC96A}.sc-c-mirror{background:#B9A7DC}.sc-c-sticker{background:#EFA3B4}
+.tg-lg i.sc-c-prep,.tg-lg i.sc-c-demo,.tg-lg i.sc-c-build,.tg-lg i.sc-c-paint,.tg-lg i.sc-c-mirror,.tg-lg i.sc-c-sticker{border-radius:4px}
 .sc-tl2{position:absolute;inset:0;pointer-events:none}
 .sc-tcol{position:relative}
 .sc-tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:14px}
@@ -1176,11 +1176,11 @@ function finishAlbum(p) {
 
 // ── 工程時程（店頁區塊） ─────────────────────────
 // 依「分頁名稱」對應；要新增別家店的時程，照這個格式再加一組即可。
-// 日期寫 'YYYY-MM-DD'；kind：prep 備料／demo 拆除／build 木工／paint 油漆；phase：0 備料、1 第一階段、2 第二階段
+// 日期寫 'YYYY-MM-DD'；kind：prep 備料／demo 拆除／build 木工／paint 油漆／mirror 鏡子／sticker 貼圖；phase：0 備料、1 第一階段、2 第二階段
 const SCHED = {
   '蘆洲12月': {
     title: '工程時程｜2F 試衣間工項',
-    sub: '試衣間 4 間＋男廁、女廁、油漆・木工每天 07:00 開工',
+    sub: '試衣間 4 間＋男廁、鏡子、貼圖、女廁、油漆・木工每天 07:00 開工',
     from: '2026-12-11', to: '2026-12-31',
     gapNote: '灰底＝週末。12/25（五）～12/27（日）兩階段之間空檔。',
     phases: ['備料', '第一階段　12/21（一）～12/24（四）', '第二階段　12/28（一）～12/29（二）'],
@@ -1188,6 +1188,8 @@ const SCHED = {
       { phase: 0, name: '備料', area: '木作材料、門片五金', s: '2026-12-14', e: '2026-12-20', time: '', kind: 'prep', note: '12/20（日）前材料全部到位，數量、尺寸再確認一次' },
       { phase: 1, name: '拆除工程', area: '試衣間 4 間＋男廁', s: '2026-12-21', e: '2026-12-21', time: '05:00', kind: 'demo', note: '開店前拆完並清運，賣場地坪與商品做好防塵保護' },
       { phase: 1, name: '木工施工', area: '試衣間 4 間＋男廁', s: '2026-12-21', e: '2026-12-24', time: '07:00', kind: 'build', note: '木工每天 07:00 開工；男廁門型依待決事項 #1 決議' },
+      { phase: 1, name: '鏡子安裝', area: '', s: '2026-12-24', e: '2026-12-24', time: '', kind: 'mirror', note: '' },
+      { phase: 1, name: '貼圖', area: '', s: '2026-12-24', e: '2026-12-24', time: '下午', kind: 'sticker', note: '' },
       { phase: 2, name: '木工施工', area: '女廁', s: '2026-12-28', e: '2026-12-29', time: '07:00', kind: 'build', note: '若男廁改內推門，女廁可不改拉門（#1）' },
       { phase: 2, name: '油漆', area: '', s: '2026-12-28', e: '2026-12-29', time: '', kind: 'paint', note: '' }
     ]
@@ -1219,7 +1221,7 @@ function schedBlock(p) {
     const s = dd(it.s), e = dd(it.e), e1 = new Date(e.getTime() + DAY);
     const a = Math.round((s - T) / DAY), b = Math.round((e - T) / DAY);
     const [cc, ct] = b < 0 ? ['', '已完成'] : a <= 0 ? ['', '施工中'] : [a <= 3 ? 'soon' : '', a + ' 天後'];
-    const tip = it.time ? (it.kind === 'build' || it.kind === 'paint' ? '每日 ' + it.time + ' 開工' : it.time + ' 進場') : '';
+    const tip = it.time ? (!/^\d/.test(it.time) ? it.time + '施工' : it.kind === 'build' || it.kind === 'paint' ? '每日 ' + it.time + ' 開工' : it.time + ' 進場') : '';
     rows.push(h('div', { class: 'sc-row in-ph pv' + it.phase },
       h('div', { class: 'sc-nm' }, h('b', null, it.name + (it.area ? '｜' + it.area : '')), h('small', null, (+s === +e ? md(s) : md(s) + '–' + md(e)) + '・' + (Math.round((e - s) / DAY) + 1) + ' 天')),
       h('div', { class: 'sc-tl' }, ...bg(),
@@ -1237,7 +1239,7 @@ function schedBlock(p) {
     h('tbody', null, ...C.items.map((it) => h('tr', { class: 'pv' + it.phase }, td('階段', h('span', { class: 'sc-ph sc-ph' + it.phase }, PN[it.phase] || '')), td('工項', h('b', null, it.name)), td('施工區域', it.area || '—'), td('日期', range(it), 't'), td('開工時間', it.time || '—', 't'), td('注意', it.note || '')))));
   return h('div', { class: 'card sc' },
     h('div', { class: 'sc-hd' }, h('h3', null, C.title),
-      h('div', { class: 'tg-lg' }, h('span', null, h('i', { class: 'sc-c-prep' }), '備料'), h('span', null, h('i', { class: 'sc-c-demo' }), '拆除'), h('span', null, h('i', { class: 'sc-c-build' }), '木工'), h('span', null, h('i', { class: 'sc-c-paint' }), '油漆'),
+      h('div', { class: 'tg-lg' }, h('span', null, h('i', { class: 'sc-c-prep' }), '備料'), h('span', null, h('i', { class: 'sc-c-demo' }), '拆除'), h('span', null, h('i', { class: 'sc-c-build' }), '木工'), h('span', null, h('i', { class: 'sc-c-paint' }), '油漆'), h('span', null, h('i', { class: 'sc-c-mirror' }), '鏡子'), h('span', null, h('i', { class: 'sc-c-sticker' }), '貼圖'),
         h('span', null, h('em', { class: 'give' }), '開工'), h('span', null, h('em', { class: 'fin' }), '完工'))),
     C.sub ? h('div', { class: 'sc-sub' }, C.sub) : null,
     h('div', { class: 'tg-scroll' }, h('div', { class: 'sc-g' }, head,
