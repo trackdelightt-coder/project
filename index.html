@@ -530,65 +530,6 @@ main.wrap>.card:first-child{box-shadow:var(--shadow);border-color:var(--line2)}
 .tg-today span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:700;color:#fff;background:#6A4BB8;padding:1px 7px;border-radius:5px;white-space:nowrap}
 .tg-rows{margin-bottom:24px}
 .tg-cap{font-size:11.5px;color:#8A8F9B}
-
-/* ===== 工程時程（店頁區塊；資料在 SCHED） ===== */
-.sc{padding:16px 18px 14px}
-.sc-hd{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.sc-hd h3{margin:0;font-size:15px;letter-spacing:.5px;flex:1;white-space:nowrap}
-.sc-sub{font-size:12.5px;color:#6B7080;margin-top:4px}
-.sc-g{min-width:760px}
-.sc-mh,.sc-row,.sc-tl2{display:grid;grid-template-columns:200px 1fr 84px}
-.sc-days{position:relative;height:36px;border-bottom:1px solid #E7E4EE}
-.sc-days span{position:absolute;top:2px;transform:translateX(-50%);font-size:10.5px;color:#8A8F9B;text-align:center;line-height:1.25;white-space:nowrap}
-.sc-days span b{display:block;font-size:11.5px;color:#4A4F5C}
-.sc-days span.we,.sc-days span.we b{color:#C62F43}
-.sc-mon{font-size:12px;color:#8A8F9B;font-weight:700;padding:12px 4px 0}
-.sc-ph-row{display:grid;grid-template-columns:200px 1fr 84px;margin-top:10px}
-.sc-ph-row>.sc-ph-nm{background:var(--pb);border-left:5px solid var(--pc);border-radius:8px 0 0 8px}
-.sc-ph-row>div{padding:7px 8px}
-.sc-ph-nm{font-size:13.5px;font-weight:800;color:var(--pc);white-space:nowrap}
-.sc-ph-nm small{display:block;font-size:11px;font-weight:600;opacity:.85}
-.sc-ph-tl{position:relative;padding:0!important}
-.sc-ph-br{position:absolute;top:50%;height:10px;margin-top:-5px;border-radius:5px;background:var(--pc);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
-.sc-ph-d{display:flex;align-items:center;justify-content:flex-end;font-size:12px;font-weight:700;color:var(--pc)}
-.sc-row.in-ph>div:first-child{border-left:5px solid var(--pc);padding-left:9px}
-.pv0{--pc:#8A8F9B;--pb:#F0EEF4}.pv1{--pc:#1F3A5F;--pb:#E6EDF6}.pv2{--pc:#2E6F5E;--pb:#E3F1E8}
-.sc-tbl tr.pv0 td:first-child,.sc-tbl tr.pv1 td:first-child,.sc-tbl tr.pv2 td:first-child{border-left:5px solid var(--pc)}
-.sc-rows{position:relative}
-.sc-row>div{border-bottom:1px solid #F0EEF4}
-.sc-nm{padding:8px 10px 8px 4px}
-.sc-nm b{display:block;font-size:13.5px}
-.sc-nm small{display:block;font-size:11px;color:#8A8F9B}
-.sc-tl{position:relative;height:52px;overflow:hidden}
-.sc-wk{position:absolute;top:0;bottom:0;background:#F7F5FA}
-.sc-c-prep{background:#C9D6EA}.sc-c-demo{background:#E8B98C}.sc-c-build{background:#9ED2BF}.sc-c-paint{background:#EDC96A}.sc-c-mirror{background:#B9A7DC}.sc-c-sticker{background:#EFA3B4}
-.tg-lg i.sc-c-prep,.tg-lg i.sc-c-demo,.tg-lg i.sc-c-build,.tg-lg i.sc-c-paint,.tg-lg i.sc-c-mirror,.tg-lg i.sc-c-sticker{border-radius:4px}
-.sc-tl2{position:absolute;inset:0;pointer-events:none}
-.sc-tcol{position:relative}
-.sc-tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:14px}
-.sc-tbl th{background:#F2EFF8;color:#3D2D68;font-size:12px;text-align:left;padding:7px 10px;white-space:nowrap}
-.sc-tbl td{padding:8px 10px;border-bottom:1px solid #F0EEF4;vertical-align:top}
-.sc-tbl td:nth-child(2){white-space:nowrap}
-.sc-tbl td.t{white-space:nowrap;font-variant-numeric:tabular-nums}
-.sc-ph{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}
-.sc-ph0{background:#F0EEF4;color:#6B7080}.sc-ph1{background:#E6EDF6;color:#1F3A5F}.sc-ph2{background:#E3F1E8;color:#2E6F5E}
-.dc-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.dc-hd h3{margin:0;font-size:15px;letter-spacing:.5px;flex:1;white-space:nowrap}
-.dc-empty{font-size:13px;color:#8A8F9B;margin-top:10px}
-.sc-dec .dc-top{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
-.sc-dec .dc-top h4{flex:1;min-width:12em}
-.dc-acts{display:flex;gap:6px}
-.dc-acts button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 9px;font-size:12.5px;cursor:pointer}
-.dc-note{margin-top:8px;font-size:13px;background:#fff;border-left:3px solid #5B3F8C;padding:5px 9px;border-radius:0 6px 6px 0}
-.dc-meta{margin-top:6px;font-size:11px;color:#8A8F9B}
-.sc-dec .sc-st.s-ok{color:#2E6F5E;background:#E3F1E8}.sc-dec .sc-st.s-no{color:#C62F43;background:#FBE0E0}.sc-dec .sc-st.s-re{color:#5B3F8C;background:#EEE8F6}
-.sc-dec{margin-top:14px;border:1px solid #EEE8F6;background:#FBFAFD;border-radius:12px;padding:12px 14px}
-.sc-dec h4{margin:0;font-size:14.5px;color:#3D2D68}
-.sc-dec .sc-st{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:700;color:#A6510F;background:#FCE9DA;padding:1px 8px;border-radius:999px;vertical-align:1px}
-.sc-dec .sc-lb{font-size:12px;font-weight:700;color:#6B7080;margin-top:6px}
-.sc-dec ul{margin:3px 0 0;padding-left:1.2em;font-size:13.5px}
-@media(max-width:600px){.sc-mh,.sc-row,.sc-tl2,.sc-ph-row{grid-template-columns:140px 1fr 64px}.sc-g{min-width:820px}
- .sc-tbl thead{display:none}.sc-tbl tr{display:grid;padding-block:8px;border-bottom:1px solid #F0EEF4}.sc-tbl td{border:0;padding:2px 0 2px 5.5em;display:flow-root}.sc-tbl td::before{content:attr(data-l);float:left;width:5em;margin-left:-5.5em;color:#8A8F9B;font-size:12px}.sc-tbl td:empty{display:none}}
 .tg-nm .ubadge{flex:none;white-space:nowrap}
 .pgrid{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
 .sum-meta{white-space:nowrap}
@@ -685,6 +626,25 @@ td.c-sign{min-width:118px}
 .sgv-share{font-size:12px;opacity:.75}
 .sgv-btn{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:8px 14px;font-size:13.5px;text-decoration:none;cursor:pointer;white-space:nowrap}
 .sgv-btn.danger{background:rgba(229,72,93,.85)}
+
+/* ===== 結案歸檔 ===== */
+.arc{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;border-radius:10px;border:1px dashed #CFC6E2;background:#FAF8FD}
+.arc.done{border-style:solid;border-color:#CFE7DC;background:#F3FAF6}
+.arc-ic{font-size:22px}
+.arc-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.arc-tx b{font-size:14px}
+.arc-tx small{font-size:12px;color:#6B7080}
+.arc-btn{flex:none;border:1px solid var(--line2);background:#fff;color:#3D2D68;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+.arc-btn.main{background:#5B3F8C;border-color:#5B3F8C;color:#fff}
+.arc-ov{position:fixed;inset:0;z-index:95;background:rgba(20,10,40,.5);display:flex;align-items:center;justify-content:center;padding:16px}
+.arc-box{background:#fff;border-radius:16px;padding:26px 24px;width:min(440px,100%);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.arc-box b{display:block;font-size:16px;margin:10px 0 6px}
+.arc-box p{font-size:13px;color:#6B7080;line-height:1.6;margin:0}
+.arc-box ul{text-align:left;font-size:12.5px;color:#3B3F4C;margin:10px 0 16px;padding-left:20px;line-height:1.7;word-break:break-all}
+.arc-acts{display:flex;gap:8px;justify-content:center}
+.arc-spin{width:36px;height:36px;margin:0 auto;border-radius:50%;border:4px solid #EEEBF3;border-top-color:#5B3F8C;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:640px){.arc{flex-wrap:wrap}.arc-tx{flex-basis:calc(100% - 40px)}}
 </style>
 </head>
 <body>
@@ -1173,151 +1133,6 @@ function finishAlbum(p) {
     grid);
 }
 
-
-// ── 工程時程（店頁區塊） ─────────────────────────
-// 依「分頁名稱」對應；要新增別家店的時程，照這個格式再加一組即可。
-// 日期寫 'YYYY-MM-DD'；kind：prep 備料／demo 拆除／build 木工／paint 油漆／mirror 鏡子／sticker 貼圖；phase：0 備料、1 第一階段、2 第二階段
-const SCHED = {
-  '蘆洲12月': {
-    title: '工程時程｜2F 試衣間工項',
-    sub: '試衣間 4 間＋男廁、鏡子、貼圖、女廁、油漆・木工每天 07:00 開工',
-    from: '2026-12-11', to: '2026-12-31',
-    gapNote: '灰底＝週末。12/25（五）～12/27（日）兩階段之間空檔。',
-    phases: ['備料', '第一階段　12/21（一）～12/24（四）', '第二階段　12/28（一）～12/29（二）'],
-    items: [
-      { phase: 0, name: '備料', area: '木作材料、門片五金', s: '2026-12-14', e: '2026-12-20', time: '', kind: 'prep', note: '12/20（日）前材料全部到位，數量、尺寸再確認一次' },
-      { phase: 1, name: '拆除工程', area: '試衣間 4 間＋男廁', s: '2026-12-21', e: '2026-12-21', time: '05:00', kind: 'demo', note: '開店前拆完並清運，賣場地坪與商品做好防塵保護' },
-      { phase: 1, name: '木工施工', area: '試衣間 4 間＋男廁', s: '2026-12-21', e: '2026-12-24', time: '07:00', kind: 'build', note: '木工每天 07:00 開工；男廁門型依待決事項 #1 決議' },
-      { phase: 1, name: '鏡子安裝', area: '', s: '2026-12-24', e: '2026-12-24', time: '', kind: 'mirror', note: '' },
-      { phase: 1, name: '貼圖', area: '', s: '2026-12-24', e: '2026-12-24', time: '下午', kind: 'sticker', note: '' },
-      { phase: 2, name: '木工施工', area: '女廁', s: '2026-12-28', e: '2026-12-29', time: '07:00', kind: 'build', note: '若男廁改內推門，女廁可不改拉門（#1）' },
-      { phase: 2, name: '油漆', area: '', s: '2026-12-28', e: '2026-12-29', time: '', kind: 'paint', note: '' }
-    ]
-  }
-};
-function schedBlock(p) {
-  const C = SCHED[p.tab]; if (!C) return null;
-  const DAY = 864e5, dd = (v) => { const [y, m, d] = v.split('-').map(Number); return new Date(y, m - 1, d); };
-  const A = dd(C.from), B = dd(C.to), n = Math.round((B - A) / DAY) + 1, W = 100 / n;
-  const X = (d) => Math.max(0, Math.min(100, (d - A) / DAY * W));
-  const md = (d) => (d.getMonth() + 1) + '/' + d.getDate(), wk = (d) => '日一二三四五六'[d.getDay()];
-  const T = new Date(); T.setHours(0, 0, 0, 0);
-  const dayList = []; for (let i = 0; i < n; i++) dayList.push(new Date(A.getFullYear(), A.getMonth(), A.getDate() + i));
-  const isWe = (d) => d.getDay() === 0 || d.getDay() === 6;
-  const bg = () => dayList.flatMap((d) => [isWe(d) ? h('div', { class: 'sc-wk', style: 'left:' + X(d) + '%;width:' + W + '%' }) : null, d.getDay() === 1 ? h('div', { class: 'tg-vl', style: 'left:' + X(d) + '%' }) : null]).filter(Boolean);
-  const head = h('div', { class: 'sc-mh' }, h('div', { class: 'sc-mon' }, A.getFullYear() + ' 年 ' + (A.getMonth() + 1) + ' 月'),
-    h('div', { class: 'sc-days' }, ...dayList.map((d) => h('span', { class: isWe(d) ? 'we' : '', style: 'left:' + (X(d) + W / 2) + '%' }, h('b', null, String(d.getDate())), wk(d)))), h('div'));
-  const range = (it) => { const s = dd(it.s), e = dd(it.e); return +s === +e ? md(s) + '（' + wk(s) + '）' : md(s) + '（' + wk(s) + '）～' + md(e) + '（' + wk(e) + '）'; };
-  const rows = []; let ph = -1;
-  C.items.forEach((it) => {
-    if (it.phase !== ph) {
-      ph = it.phase;
-      const inP = C.items.filter((x) => x.phase === ph), ps = new Date(Math.min(...inP.map((x) => dd(x.s)))), pe = new Date(Math.max(...inP.map((x) => dd(x.e))));
-      const nd = Math.round((pe - ps) / DAY) + 1, lbl = String(C.phases[ph] || '').split(/\s+/);
-      rows.push(h('div', { class: 'sc-ph-row pv' + ph },
-        h('div', { class: 'sc-ph-nm' }, lbl[0], lbl[1] ? h('small', null, lbl.slice(1).join(' ')) : null),
-        h('div'), h('div')));
-    }
-    const s = dd(it.s), e = dd(it.e), e1 = new Date(e.getTime() + DAY);
-    const a = Math.round((s - T) / DAY), b = Math.round((e - T) / DAY);
-    const [cc, ct] = b < 0 ? ['', '已完成'] : a <= 0 ? ['', '施工中'] : [a <= 3 ? 'soon' : '', a + ' 天後'];
-    const tip = it.time ? (!/^\d/.test(it.time) ? it.time + '施工' : it.kind === 'build' || it.kind === 'paint' ? '每日 ' + it.time + ' 開工' : it.time + ' 進場') : '';
-    rows.push(h('div', { class: 'sc-row in-ph pv' + it.phase },
-      h('div', { class: 'sc-nm' }, h('b', null, it.name + (it.area ? '｜' + it.area : '')), h('small', null, (+s === +e ? md(s) : md(s) + '–' + md(e)) + '・' + (Math.round((e - s) / DAY) + 1) + ' 天')),
-      h('div', { class: 'sc-tl' }, ...bg(),
-        h('div', { class: 'tg-bar sc-c-' + it.kind, style: 'left:' + X(s) + '%;width:' + (X(e1) - X(s)) + '%' }),
-        it.kind !== 'prep' ? h('div', { class: 'tg-ms give', style: 'left:' + X(s) + '%', title: '開工 ' + md(s) }) : null,
-        it.kind !== 'prep' ? h('div', { class: 'tg-ms fin', style: 'left:' + X(e1) + '%', title: '完工 ' + md(e) }) : null,
-        tip ? h('div', { class: 'tg-tip', style: 'left:calc(' + X(s) + '% + 8px);color:#3D2D68' }, tip) : null),
-      h('div', { class: 'tg-cd' + (cc ? ' ' + cc : '') }, ct)));
-  });
-  const today = T >= A && T <= B ? h('div', { class: 'tg-today', style: 'left:' + (X(T) + W / 2) + '%' }, h('span', null, '今天 ' + md(T))) : null;
-  const PN = ['備料', '第一階段', '第二階段'];
-  const td = (l, v, cls) => h('td', { 'data-l': l, class: cls || '' }, v);
-  const tbl = h('table', { class: 'sc-tbl' },
-    h('thead', null, h('tr', null, ...['階段', '工項', '施工區域', '日期', '開工時間', '注意'].map((t) => h('th', null, t)))),
-    h('tbody', null, ...C.items.map((it) => h('tr', { class: 'pv' + it.phase }, td('階段', h('span', { class: 'sc-ph sc-ph' + it.phase }, PN[it.phase] || '')), td('工項', h('b', null, it.name)), td('施工區域', it.area || '—'), td('日期', range(it), 't'), td('開工時間', it.time || '—', 't'), td('注意', it.note || '')))));
-  return h('div', { class: 'card sc' },
-    h('div', { class: 'sc-hd' }, h('h3', null, C.title),
-      h('div', { class: 'tg-lg' }, h('span', null, h('i', { class: 'sc-c-prep' }), '備料'), h('span', null, h('i', { class: 'sc-c-demo' }), '拆除'), h('span', null, h('i', { class: 'sc-c-build' }), '木工'), h('span', null, h('i', { class: 'sc-c-paint' }), '油漆'), h('span', null, h('i', { class: 'sc-c-mirror' }), '鏡子'), h('span', null, h('i', { class: 'sc-c-sticker' }), '貼圖'),
-        h('span', null, h('em', { class: 'give' }), '開工'), h('span', null, h('em', { class: 'fin' }), '完工'))),
-    C.sub ? h('div', { class: 'sc-sub' }, C.sub) : null,
-    h('div', { class: 'tg-scroll' }, h('div', { class: 'sc-g' }, head,
-      h('div', { class: 'sc-rows' }, ...rows, h('div', { class: 'sc-tl2' }, h('div'), h('div', { class: 'sc-tcol' }, today), h('div'))))),
-    C.gapNote ? h('div', { class: 'tg-cap', style: 'margin-top:24px' }, C.gapNote) : null,
-    tbl);
-}
-
-
-// ── 待決事項（每家店都可以有；管理模式可新增／編輯／刪除，存在總表「待決事項」分頁） ──
-const DC_ST = ['待確認', '同意', '不同意', '再討論'];
-const dcCls = (st) => 'sc-st' + (st === '同意' ? ' s-ok' : st === '不同意' ? ' s-no' : st === '再討論' ? ' s-re' : '');
-function decisionsBlock(p) {
-  const L = p.decisions, adm = isAdmin();
-  if (!Array.isArray(L)) return adm ? h('div', { class: 'card' }, h('div', { class: 'dc-hd' }, h('h3', null, '待決事項')), h('div', { class: 'dc-empty' }, '後台還是舊版，請到 Apps Script 更新 Code.gs 並部署新版本，才能填寫待決事項。')) : null;
-  if (!L.length && !adm) return null;
-  const card = (d, i) => h('div', { class: 'sc-dec' },
-    h('div', { class: 'dc-top' },
-      h('h4', null, d.no + '　' + d.title, h('span', { class: dcCls(d.status) }, d.status || '待確認')),
-      adm ? h('div', { class: 'dc-acts' }, h('button', { onclick: () => openDec(p, i) }, '✏️ 編輯'), h('button', { onclick: () => delDec(p, i) }, '🗑 刪除')) : null),
-    d.pros && d.pros.length ? [h('div', { class: 'sc-lb' }, '好處'), h('ul', null, ...d.pros.map((x) => h('li', null, x)))] : null,
-    d.checks && d.checks.length ? [h('div', { class: 'sc-lb' }, '決定前要確認'), h('ul', null, ...d.checks.map((x) => h('li', null, x)))] : null,
-    d.note ? h('div', { class: 'dc-note' }, '決議／備註：' + d.note) : null,
-    d.time ? h('div', { class: 'dc-meta' }, '更新 ' + d.time + (d.who ? '・' + d.who : '')) : null);
-  return h('div', { class: 'card' },
-    h('div', { class: 'dc-hd' }, h('h3', null, '待決事項｜需主辦單位確認'),
-      adm ? h('button', { class: 'ibtn plus', onclick: () => openDec(p, -1) }, '＋ 新增待決事項') : null),
-    L.length ? L.map(card) : h('div', { class: 'dc-empty' }, '還沒有待決事項，按右上角「＋ 新增待決事項」。'));
-}
-const DC = { p: null, i: -1 };
-function dcMask() {
-  let m = $('dcMask'); if (m) return m;
-  m = h('div', { class: 'mask', id: 'dcMask' }, h('div', { class: 'sheet' },
-    h('h3', { id: 'dcTitle' }, '待決事項'), h('div', { class: 'sub', id: 'dcSub' }),
-    h('div', { class: 'grp a' },
-      h('div', { class: 'fld' }, h('label', { for: 'dcT' }, '標題（要決定的事）'), h('input', { id: 'dcT', type: 'text' })),
-      h('div', { class: 'fld' }, h('label', { for: 'dcS' }, '狀態'), h('select', { id: 'dcS' }, ...DC_ST.map((v) => h('option', { value: v }, v)))),
-      h('div', { class: 'fld' }, h('label', { for: 'dcP' }, '好處（一行一點）'), h('textarea', { id: 'dcP', rows: 3 })),
-      h('div', { class: 'fld' }, h('label', { for: 'dcC' }, '決定前要確認（一行一點）'), h('textarea', { id: 'dcC', rows: 4 })),
-      h('div', { class: 'fld' }, h('label', { for: 'dcN' }, '決議／備註（例如：12/15 劉副總同意）'), h('input', { id: 'dcN', type: 'text' }))),
-    h('div', { class: 'acts' }, h('button', { class: 'btn', onclick: () => m.classList.remove('on') }, '取消'), h('button', { class: 'btn main', id: 'dcGo', onclick: saveDec }, '儲存'))));
-  m.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('on'); });
-  document.body.append(m); return m;
-}
-function openDec(p, i) {
-  const m = dcMask(); DC.p = p; DC.i = i;
-  const d = i >= 0 ? p.decisions[i] : { title: '', status: '待確認', pros: [], checks: [], note: '' };
-  $('dcTitle').textContent = i >= 0 ? '編輯待決事項 ' + d.no : '新增待決事項';
-  $('dcSub').textContent = p.name;
-  $('dcT').value = d.title || ''; $('dcS').value = d.status || '待確認';
-  $('dcP').value = (d.pros || []).join('\n'); $('dcC').value = (d.checks || []).join('\n'); $('dcN').value = d.note || '';
-  $('dcGo').disabled = false; $('dcGo').textContent = '儲存';
-  m.classList.add('on'); setTimeout(() => $('dcT').focus(), 50);
-}
-const dcLines = (v) => String(v || '').split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
-async function sendDec(p, list, okMsg) {
-  const j = await post({ action: 'decisions', tab: p.tab, list });
-  if (!(j.decisions && j.decisions.saved)) throw new Error('後台還是舊版，待決事項沒存進去。請到 Apps Script 更新 Code.gs → 管理部署作業 → 新版本');
-  p.decisions = list; toast(okMsg); keepScroll(render);
-}
-async function saveDec() {
-  const p = DC.p, t = $('dcT').value.trim();
-  if (!t) { toast('請填標題'); $('dcT').focus(); return; }
-  const L = p.decisions.slice();
-  const max = L.reduce((m, d) => Math.max(m, parseInt(String(d.no).replace(/\D/g, ''), 10) || 0), 0);
-  const d = { no: DC.i >= 0 ? L[DC.i].no : '#' + (max + 1), title: t, status: $('dcS').value, pros: dcLines($('dcP').value), checks: dcLines($('dcC').value), note: $('dcN').value.trim() };
-  if (DC.i >= 0) L[DC.i] = d; else L.push(d);
-  const btn = $('dcGo'); btn.disabled = true; btn.textContent = '儲存中…';
-  try { await sendDec(p, L, '已儲存'); $('dcMask').classList.remove('on'); }
-  catch (err) { toast('沒存成功：' + err.message, 5000); btn.disabled = false; btn.textContent = '儲存'; }
-}
-async function delDec(p, i) {
-  const d = p.decisions[i];
-  if (!confirm('確定刪除待決事項 ' + d.no + '「' + d.title + '」？')) return;
-  try { await sendDec(p, p.decisions.filter((_, k) => k !== i), '已刪除'); }
-  catch (err) { toast('沒刪成功：' + err.message, 5000); }
-}
-
 function renderProject(p) {
   const info = h('div', { class: 'info-grid' },
     [['主辦單位', p.host], ['給檔期限', p.due], ['進場施工日', p.entry], ['開幕／完工日', p.finish]].map(([l, v]) =>
@@ -1327,7 +1142,7 @@ function renderProject(p) {
     isAdmin() ? h('div', { class: 'headbtns' }, h('button', { class: 'btn', style: 'flex:none', onclick: () => openProject(p) }, '✏️ 編輯專案資訊／狀態')) : null);
   if (S.pinfoOpen) more.open = true;
   more.addEventListener('toggle', () => { S.pinfoOpen = more.open; });
-  const summary = h('div', { class: 'card' }, projHead(p), bars(p), alertChips(p), summaryBox(p), more);
+  const summary = h('div', { class: 'card' }, projHead(p), bars(p), alertChips(p), summaryBox(p), archiveBar(p), more);
 
   const all = p.items;
   const F = {
@@ -1346,7 +1161,7 @@ function renderProject(p) {
   const list = F[S.filter][1];
   document.body.classList.toggle('wide', S.view === 'table'); document.body.classList.remove('ov');
   if (S.view === 'table') {
-    $('main').replaceChildren(summary, ...[schedBlock(p), decisionsBlock(p)].filter(Boolean), finishAlbum(p), toolbar, list.length ? tableView(p, list) : h('div', { class: 'empty' }, '沒有符合的項目'));
+    $('main').replaceChildren(summary, finishAlbum(p), toolbar, list.length ? tableView(p, list) : h('div', { class: 'empty' }, '沒有符合的項目'));
     return;
   }
   const out = [];
@@ -1356,7 +1171,7 @@ function renderProject(p) {
     if (st !== stage) { stage = st; out.push(h('div', { class: 'stage-h' }, st)); }
     out.push(itemCard(p, it));
   });
-  $('main').replaceChildren(summary, ...[schedBlock(p), decisionsBlock(p)].filter(Boolean), finishAlbum(p), toolbar, ...(out.length ? out : [h('div', { class: 'empty' }, '沒有符合的項目')]));
+  $('main').replaceChildren(summary, finishAlbum(p), toolbar, ...(out.length ? out : [h('div', { class: 'empty' }, '沒有符合的項目')]));
 }
 
 function tableView(p, list) {
@@ -1916,10 +1731,40 @@ $('pjGo').onclick = async () => {
       if (!Object.keys(fields).length && !contacts.length) { $('pjMask').classList.remove('on'); return; }
       btn.disabled = true; btn.textContent = '儲存中…';
       await post({ action: 'project', tab: PJ.p.tab, fields, contacts });
-      $('pjMask').classList.remove('on'); toast('已儲存'); load(true);
+      $('pjMask').classList.remove('on'); toast('已儲存');
+      if (fields['狀態'] === '結案' && !PJ.p.archive && confirm('「' + PJ.p.name + '」已改成結案。\n要現在產生結案歸檔嗎？（結案報告 PDF、Excel、照片與簽核圖）')) { PJ.p.status = '結案'; runArchive(PJ.p); }
+      else load(true);
     }
   } catch (err) { toast('失敗：' + err.message, 4000); btn.disabled = false; btn.textContent = PJ.mode === 'create' ? '建立' : '儲存'; }
 };
+
+
+// ── 結案歸檔 ──
+function archiveBar(p) {
+  const a = p.archive, adm = isAdmin();
+  if (!a && !(adm && p.status === '結案')) return null;
+  return h('div', { class: 'arc' + (a ? ' done' : '') },
+    h('span', { class: 'arc-ic' }, '📦'),
+    h('div', { class: 'arc-tx' }, a ? h('b', null, '已結案歸檔') : h('b', null, '這個案子已結案，還沒歸檔'),
+      h('small', null, a ? a.time + (a.who ? '・' + a.who : '') + '　結案報告 PDF、Excel、照片與簽核圖壓縮檔' : '歸檔會產生結案報告 PDF、Excel、照片與簽核圖壓縮檔，存到雲端「結案歸檔」資料夾')),
+    a && adm ? h('a', { class: 'arc-btn', href: a.url, target: '_blank', rel: 'noopener' }, '打開資料夾') : null,
+    adm ? h('button', { class: 'arc-btn main', onclick: () => runArchive(p) }, a ? '重新歸檔' : '📦 結案歸檔') : null);
+}
+async function runArchive(p) {
+  if (p.archive && !confirm('這個案子 ' + p.archive.time + ' 已經歸檔過，要再產生一份新的嗎？（舊的會保留）')) return;
+  const ov = h('div', { class: 'arc-ov' }, h('div', { class: 'arc-box' }, h('div', { class: 'arc-spin' }), h('b', null, '正在歸檔「' + p.name + '」'),
+    h('p', null, '產生結案報告 PDF、Excel，並打包所有照片與簽核圖。照片多的話約需 1～3 分鐘，請不要關閉這個頁面。')));
+  document.body.append(ov);
+  try {
+    const j = await post({ action: 'archive', tab: p.tab });
+    ov.remove();
+    const done = h('div', { class: 'arc-ov' }, h('div', { class: 'arc-box' }, h('div', { style: 'font-size:34px' }, '✅'), h('b', null, '歸檔完成'),
+      h('ul', null, ...j.archive.files.map((f) => h('li', null, f))),
+      h('div', { class: 'arc-acts' }, h('a', { class: 'arc-btn main', href: j.archive.url, target: '_blank', rel: 'noopener' }, '打開歸檔資料夾'), h('button', { class: 'arc-btn', onclick: () => done.remove() }, '關閉'))));
+    document.body.append(done);
+    load(true);
+  } catch (err) { ov.remove(); toast('歸檔失敗：' + err.message, 6000); }
+}
 
 // ── 登入／離開管理模式 ──
 async function adminLogin(msg) {
