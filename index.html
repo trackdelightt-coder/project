@@ -704,6 +704,59 @@ td.c-sign{min-width:118px}
 .arc-spin{width:36px;height:36px;margin:0 auto;border-radius:50%;border:4px solid #EEEBF3;border-top-color:#5B3F8C;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (max-width:640px){.arc{flex-wrap:wrap}.arc-tx{flex-basis:calc(100% - 40px)}}
+
+/* ===== 工程時程（可編輯）＋列印 ===== */
+.sc-c-elec{background:#8FC1E3}.sc-c-other{background:#C9CCD6}
+.pv3{--pc:#A6510F;--pb:#FBF1E6}.pv4{--pc:#5B3F8C;--pb:#EEE8F6}
+.sc-ph3{background:#FBF1E6;color:#A6510F}.sc-ph4{background:#EEE8F6;color:#5B3F8C}
+.sc-tbl tr.pv3 td:first-child,.sc-tbl tr.pv4 td:first-child{border-left:5px solid var(--pc)}
+.dc-acts button.pri{background:#5B3F8C;border-color:#5B3F8C;color:#fff;font-weight:600}
+.sc-print{border:1px solid var(--line2);background:#fff;color:#3D2D68;border-radius:8px;padding:3px 10px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.sc-op{white-space:nowrap;width:1%}
+.sc-op button{border:0;background:none;cursor:pointer;font-size:14px;padding:2px 4px;border-radius:6px}
+.sc-op button:hover{background:#F3F0FA}
+.pg-add{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;padding:10px 14px;border:1px dashed #CFC6E2;border-radius:12px;background:#FAF8FD;font-size:13px;color:#6B7080}
+.pg-add button{border:1px solid #D9D0EC;background:#fff;color:#3D2D68;border-radius:8px;padding:5px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.sheet .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.pr-blk{font-size:11px;color:#111}
+.pr-bh{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:2px solid #3D2D68;padding-bottom:6px;margin-bottom:10px}
+.pr-bh small{font-size:10px;color:#555}.pr-bh h1{font-size:18px;margin:2px 0 0}.pr-bd{font-size:10px;color:#555}
+@media print{
+  #printArea .card{box-shadow:none !important;border:1px solid #ccc !important;margin:0 0 8px !important;break-inside:auto}
+  #printArea .tg-scroll{overflow:visible !important}
+  #printArea .sc-g{min-width:0 !important}
+  #printArea .sc-dec{break-inside:avoid}
+  #printArea .sc-tbl tr{break-inside:avoid}
+  #printArea .tg-today span{display:none}
+  #printArea .card{padding:10px 12px !important}
+  #printArea .sc-hd h3,#printArea .dc-hd h3{font-size:13px}
+  #printArea .sc-sub{font-size:10px;margin-top:2px}
+  #printArea .tg-lg{font-size:9.5px;gap:8px}
+  #printArea .sc-mh,#printArea .sc-row,#printArea .sc-tl2,#printArea .sc-ph-row{grid-template-columns:165px 1fr 58px !important}
+  #printArea .sc-days{height:28px}#printArea .sc-days span{font-size:8.5px}#printArea .sc-days span b{font-size:9.5px}
+  #printArea .sc-mon{font-size:10px;padding-top:8px}
+  #printArea .sc-ph-row{margin-top:3px}#printArea .sc-ph-row>div{padding:2px 6px}
+  #printArea .sc-ph-nm{font-size:10.5px}#printArea .sc-ph-nm small{font-size:8.5px;display:inline;margin-left:6px}
+  #printArea .sc-nm{padding:2px 6px 2px 4px}#printArea .sc-nm b{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#printArea .sc-nm small{font-size:8.5px}
+  #printArea .sc-tl{height:30px}
+  #printArea .sc-tl .tg-bar{top:12px;height:9px}
+  #printArea .sc-tl .tg-ms{top:11px;width:8px;height:8px;margin-left:-4px}
+  #printArea .sc-tl .tg-tip{top:0;font-size:8.5px;padding:0 3px}
+  #printArea .tg-cd{font-size:10px}
+  #printArea .tg-cap{margin-top:6px !important;font-size:9.5px}
+  #printArea .sc-tbl{font-size:10px;margin-top:8px}#printArea .sc-tbl th{font-size:9.5px;padding:4px 6px}#printArea .sc-tbl td{padding:4px 6px}
+  #printArea .sc-dec{margin-top:6px;padding:7px 10px}#printArea .sc-dec h4{font-size:11.5px}#printArea .sc-dec ul,#printArea .dc-note{font-size:10.5px}
+  #printArea .dc-hd{break-after:avoid}
+  #printArea *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* ===== 搜尋＋期間篩選 ===== */
+.fbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.fbar input[type=search]{flex:1 1 260px;min-width:0;border:1px solid var(--line2);border-radius:10px;padding:9px 12px;font-size:14px;background:#fff}
+.fbar input[type=search]:focus{outline:none;border-color:#5B3F8C;box-shadow:0 0 0 3px rgba(91,63,140,.12)}
+.fbar select{border:1px solid var(--line2);border-radius:8px;padding:7px 10px;font-size:13.5px;background:#fff}
+.fseg button{padding:6px 14px}
+.fclr{border:0;background:none;color:#5B3F8C;font-size:13px;cursor:pointer;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -910,7 +963,46 @@ function unitList() {
   S.data.projects.forEach((p) => { if (p.unit && !base.includes(p.unit)) base.push(p.unit); });
   return base;
 }
-const inUnit = () => S.data.projects.filter((p) => S.unit === '全部' || p.unit === S.unit);
+// ── 搜尋＋期間篩選（依完工日；沒有完工日就看給檔期限） ──
+const PER = (() => { try { return JSON.parse(localStorage.getItem('km_per')) || { mode: 'all' }; } catch (e) { return { mode: 'all' }; } })();
+let Q = '';
+function pDate(p) { const v = toISO(p.finish, p) || toISO(p.due, p); if (!v) return null; const [y, m] = v.split('-').map(Number); return { y, m }; }
+function perLabel() {
+  if (PER.mode === 'year') return (PER.y - 1911) + ' 年';
+  if (PER.mode === 'quarter') return (PER.y - 1911) + ' 年 第 ' + PER.n + ' 季（' + (PER.n * 3 - 2) + '–' + PER.n * 3 + ' 月）';
+  if (PER.mode === 'month') return (PER.y - 1911) + ' 年 ' + PER.n + ' 月';
+  return '';
+}
+function inPeriod(p) {
+  if (PER.mode === 'all') return true;
+  const d = pDate(p); if (!d || d.y !== PER.y) return false;
+  if (PER.mode === 'quarter') return Math.ceil(d.m / 3) === PER.n;
+  if (PER.mode === 'month') return d.m === PER.n;
+  return true;
+}
+function inSearch(p) {
+  const q = Q.trim().toLowerCase(); if (!q) return true;
+  return q.split(/\s+/).every((w) => [p.name, p.tab, p.host, p.unit, p.summary, ...p.items.map((it) => it.name + ' ' + (it.vendor || ''))].join(' ').toLowerCase().includes(w));
+}
+const filtering = () => PER.mode !== 'all' || !!Q.trim();
+const inUnit = () => S.data.projects.filter((p) => (S.unit === '全部' || p.unit === S.unit) && inPeriod(p) && inSearch(p));
+function setPer(o) { Object.assign(PER, o); try { localStorage.setItem('km_per', JSON.stringify(PER)); } catch (e) {} render(); }
+function filterBar() {
+  const now = new Date(), Y = now.getFullYear();
+  const years = [...new Set(S.data.projects.map((p) => (pDate(p) || {}).y).filter(Boolean).concat([Y]))].sort((a, b) => b - a);
+  const seg = (m, l) => h('button', { class: PER.mode === m ? 'on' : '', onclick: () => setPer(m === 'all' ? { mode: 'all' } : { mode: m, y: PER.y || Y, n: m === 'quarter' ? (PER.mode === 'month' ? Math.ceil(PER.n / 3) : PER.n && PER.mode === 'quarter' ? PER.n : Math.ceil((now.getMonth() + 1) / 3)) : m === 'month' ? (PER.mode === 'month' ? PER.n : now.getMonth() + 1) : undefined }) }, l);
+  const sel = (opts, v, f) => { const e = h('select', { onchange: (ev) => f(+ev.target.value) }, ...opts.map(([val, l]) => h('option', { value: val }, l))); e.value = String(v); return e; };
+  const q = h('input', { id: 'ovQ', type: 'search', placeholder: '🔍 搜尋店名、專案、項目、廠商…', value: Q, autocomplete: 'off' });
+  const run = () => { Q = q.value; const pos = q.selectionStart; render(); const n = $('ovQ'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} } };
+  q.addEventListener('input', (e) => { if (!e.isComposing) run(); });
+  q.addEventListener('compositionend', run);
+  return h('div', { class: 'fbar' }, q,
+    h('div', { class: 'vtog fseg' }, seg('all', '全部'), seg('year', '年'), seg('quarter', '季'), seg('month', '月')),
+    PER.mode !== 'all' ? sel(years.map((y) => [y, (y - 1911) + ' 年']), PER.y || Y, (v) => setPer({ y: v })) : null,
+    PER.mode === 'quarter' ? sel([1, 2, 3, 4].map((n) => [n, '第 ' + n + ' 季']), PER.n, (v) => setPer({ n: v })) : null,
+    PER.mode === 'month' ? sel([...Array(12)].map((_, i) => [i + 1, (i + 1) + ' 月']), PER.n, (v) => setPer({ n: v })) : null,
+    filtering() ? h('button', { class: 'fclr', onclick: () => { Q = ''; setPer({ mode: 'all' }); } }, '清除篩選') : null);
+}
 const ubadge = (u) => h('span', { class: 'ubadge u-' + u }, u);
 
 function go(tab) { S.tab = tab; S.filter = 'all'; S.faOpen = false; localStorage.setItem('km_tab', tab); render(); scrollTo({ top: 0 }); }
@@ -921,7 +1013,7 @@ function render() {
   const units = unitList();
   if (S.unit !== '全部' && !units.includes(S.unit)) S.unit = '全部';
   $('units').replaceChildren(...['全部'].concat(units).map((u) => {
-    const n = u === '全部' ? S.data.projects.filter((p) => p.status !== '結案').length : S.data.projects.filter((p) => p.unit === u && p.status !== '結案').length;
+    const n = S.data.projects.filter((p) => (u === '全部' || p.unit === u) && inPeriod(p) && inSearch(p) && (filtering() || p.status !== '結案')).length;
     return h('button', { class: 'unit' + (S.unit === u ? ' on' : ''), onclick: () => { S.unit = u; localStorage.setItem('km_unit', u); go(OVERVIEW); } }, u, h('small', null, n));
   }));
   const P = inUnit();
@@ -1157,7 +1249,10 @@ function renderOverview() {
   const d = new Date(), wk = '日一二三四五六'[d.getDay()];
   $('main').replaceChildren(
     h('div', { class: 'hero' }, h('div', { class: 'hero-t' }, S.unit === '全部' ? '專案總覽' : S.unit + '｜專案總覽'),
-      h('div', { class: 'hero-s' }, (d.getFullYear() - 1911) + ' 年 ' + (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日（' + wk + '）　·　' + act.length + ' 個進行中專案' + (attn ? '，' + attn + ' 項需要處理' : '，目前都正常'))),
+      h('div', { class: 'hero-s' }, filtering()
+        ? '篩選：' + [perLabel(), Q.trim() && '「' + Q.trim() + '」'].filter(Boolean).join('、') + '　·　符合 ' + P.length + ' 個專案（進行中 ' + act.length + '、結案 ' + (P.length - act.length) + '）'
+        : (d.getFullYear() - 1911) + ' 年 ' + (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日（' + wk + '）　·　' + act.length + ' 個進行中專案' + (attn ? '，' + attn + ' 項需要處理' : '，目前都正常'))),
+    filterBar(),
     h('div', { class: 'kpis' },
       (() => { const k = kpi('進行中專案', act.length + ' 個', false, 'proj'); const f = act.filter((p) => p.status === '完工後改善').length; if (f) k.append(h('div', { class: 'ksub' }, '含完工後改善 ' + f)); return k; })(),
       kpi('設計給檔', sum('delivered') + ' / ' + sum('total'), false, 'design', pc(sum('delivered'), sum('total'))),
@@ -1169,7 +1264,7 @@ function renderOverview() {
     ...(sorted.length ? (S.unit === '全部'
       ? unitList().filter((u) => sorted.some((p) => p.unit === u)).flatMap((u) => [h('h2', { class: 'unit-h' }, ubadge(u), u === '佳瑪' ? '佳瑪生活百貨' : u === '艾瑪特' ? '艾瑪特服飾' : u === 'JCPARK' ? 'JCPARK 食尚廣場' : u), pgrid(sorted.filter((p) => p.unit === u))])
       : [pgrid(sorted)])
-      : [h('div', { class: 'empty' }, S.unit + ' 目前沒有專案' + (isAdmin() ? '，可以按「＋ 新增分店專案」建立。' : '。'))]));
+      : [h('div', { class: 'empty' }, filtering() ? '沒有符合篩選條件的專案。' : S.unit + ' 目前沒有專案' + (isAdmin() ? '，可以按「＋ 新增分店專案」建立。' : '。'))]));
 }
 
 
@@ -1196,77 +1291,194 @@ function finishAlbum(p) {
 // ── 工程時程（店頁區塊） ─────────────────────────
 // 依「分頁名稱」對應；要新增別家店的時程，照這個格式再加一組即可。
 // 日期寫 'YYYY-MM-DD'；kind：prep 備料／demo 拆除／build 木工／paint 油漆／mirror 鏡子／sticker 貼圖；phase：0 備料、1 第一階段、2 第二階段
-const SCHED = {
-  '蘆洲12月': {
-    title: '工程時程｜2F 試衣間工項',
-    sub: '試衣間 4 間＋男廁、鏡子、貼圖、女廁、油漆・木工每天 07:00 開工',
-    from: '2026-12-11', to: '2026-12-31',
-    gapNote: '灰底＝週末。12/25（五）～12/27（日）兩階段之間空檔。',
-    phases: ['備料', '第一階段　12/21（一）～12/24（四）', '第二階段　12/28（一）～12/29（二）'],
-    items: [
-      { phase: 0, name: '備料', area: '木作材料、門片五金', s: '2026-12-14', e: '2026-12-20', time: '', kind: 'prep', note: '12/20（日）前材料全部到位，數量、尺寸再確認一次' },
-      { phase: 1, name: '拆除工程', area: '試衣間 4 間＋男廁', s: '2026-12-21', e: '2026-12-21', time: '05:00', kind: 'demo', note: '開店前拆完並清運，賣場地坪與商品做好防塵保護' },
-      { phase: 1, name: '木工施工', area: '試衣間 4 間＋男廁', s: '2026-12-21', e: '2026-12-24', time: '07:00', kind: 'build', note: '木工每天 07:00 開工；男廁門型依待決事項 #1 決議' },
-      { phase: 1, name: '鏡子安裝', area: '', s: '2026-12-24', e: '2026-12-24', time: '', kind: 'mirror', note: '' },
-      { phase: 1, name: '貼圖', area: '', s: '2026-12-24', e: '2026-12-24', time: '下午', kind: 'sticker', note: '' },
-      { phase: 2, name: '木工施工', area: '女廁', s: '2026-12-28', e: '2026-12-29', time: '07:00', kind: 'build', note: '若男廁改內推門，女廁可不改拉門（#1）' },
-      { phase: 2, name: '油漆', area: '', s: '2026-12-28', e: '2026-12-29', time: '', kind: 'paint', note: '' }
-    ]
-  }
-};
+// ── 工程時程（每家店都可以有；資料存在總表「工程時程」分頁，管理模式可新增／編輯／刪除） ──
+const SC_KINDS = ['備料', '拆除', '木工', '油漆', '鏡子', '貼圖', '水電', '其他'];
+const SC_CLS = { 備料: 'prep', 拆除: 'demo', 木工: 'build', 油漆: 'paint', 鏡子: 'mirror', 貼圖: 'sticker', 水電: 'elec', 其他: 'other' };
+const scDate = (v) => { const [y, m, d] = String(v).split('-').map(Number); return new Date(y, m - 1, d); };
+const scWk = (d) => '日一二三四五六'[d.getDay()];
+const scMd = (d) => (d.getMonth() + 1) + '/' + d.getDate();
+const scRange = (s, e) => +s === +e ? scMd(s) + '（' + scWk(s) + '）' : scMd(s) + '（' + scWk(s) + '）～' + scMd(e) + '（' + scWk(e) + '）';
+function pageShow(p, key) {           // 'sched' | 'dec'：這家店要不要顯示這個區塊
+  const pg = p.page || {}, v = pg[key];
+  if (v === true || v === false) return v;
+  return key === 'sched' ? (p.sched || []).length > 0 : (p.decisions || []).length > 0;
+}
+// 依階段分組：階段照最早開始日排序；名字有「備料」的用灰色，其他依序藍／綠／橘／紫
+function scPhases(L) {
+  const m = new Map();
+  L.forEach((it, k) => { const g = m.get(it.phase) || { name: it.phase, items: [], first: k }; g.items.push(it); m.set(it.phase, g); });
+  const P = [...m.values()].map((g) => {
+    g.items.sort((a, b) => scDate(a.s) - scDate(b.s));
+    g.s = new Date(Math.min(...g.items.map((x) => scDate(x.s)))); g.e = new Date(Math.max(...g.items.map((x) => scDate(x.e || x.s))));
+    return g;
+  }).sort((a, b) => a.s - b.s || a.first - b.first);
+  let c = 0; P.forEach((g) => { g.pv = /備料|準備/.test(g.name) ? 0 : (c++ % 4) + 1; });
+  return P;
+}
 function schedBlock(p) {
-  const C = SCHED[p.tab]; if (!C) return null;
-  const DAY = 864e5, dd = (v) => { const [y, m, d] = v.split('-').map(Number); return new Date(y, m - 1, d); };
-  const A = dd(C.from), B = dd(C.to), n = Math.round((B - A) / DAY) + 1, W = 100 / n;
+  const adm = isAdmin();
+  if (!Array.isArray(p.sched)) return adm ? h('div', { class: 'card' }, h('div', { class: 'dc-hd' }, h('h3', null, '工程時程')), h('div', { class: 'dc-empty' }, '後台還是舊版，請到 Apps Script 更新 Code.gs 並部署新版本，才能編輯工程時程。')) : null;
+  if (!pageShow(p, 'sched')) return null;
+  const L = p.sched, pg = p.page || {};
+  if (!L.length && !adm) return null;
+  const title = pg.title || '工程時程', sub = pg.sub || '';
+  const tools = adm ? h('div', { class: 'dc-acts no-print' },
+    h('button', { onclick: () => openSchedHead(p) }, '✏️ 標題'),
+    h('button', { class: 'pri', onclick: () => openSched(p, -1) }, '＋ 新增工項'),
+    h('button', { onclick: () => setPage(p, { sched: false }, '工程時程已從店頁移除（資料還在，隨時可以加回來）') }, '隱藏')) : null;
+  const printBtn = h('button', { class: 'sc-print no-print', onclick: () => printBlocks(p) }, '🖨 列印');
+  if (!L.length) return h('div', { class: 'card sc', id: 'blk-sched' },
+    h('div', { class: 'sc-hd' }, h('h3', null, title), tools),
+    h('div', { class: 'dc-empty' }, '還沒有工項。按「＋ 新增工項」開始排，例如：備料、拆除、木工、油漆…'));
+  const DAY = 864e5, P = scPhases(L);
+  const minS = new Date(Math.min(...P.map((g) => g.s))), maxE = new Date(Math.max(...P.map((g) => g.e)));
+  const A = new Date(minS.getTime() - 3 * DAY), B = new Date(maxE.getTime() + 2 * DAY);
+  const n = Math.round((B - A) / DAY) + 1, W = 100 / n, dense = n > 36;
   const X = (d) => Math.max(0, Math.min(100, (d - A) / DAY * W));
-  const md = (d) => (d.getMonth() + 1) + '/' + d.getDate(), wk = (d) => '日一二三四五六'[d.getDay()];
   const T = new Date(); T.setHours(0, 0, 0, 0);
   const dayList = []; for (let i = 0; i < n; i++) dayList.push(new Date(A.getFullYear(), A.getMonth(), A.getDate() + i));
   const isWe = (d) => d.getDay() === 0 || d.getDay() === 6;
   const bg = () => dayList.flatMap((d) => [isWe(d) ? h('div', { class: 'sc-wk', style: 'left:' + X(d) + '%;width:' + W + '%' }) : null, d.getDay() === 1 ? h('div', { class: 'tg-vl', style: 'left:' + X(d) + '%' }) : null]).filter(Boolean);
-  const head = h('div', { class: 'sc-mh' }, h('div', { class: 'sc-mon' }, A.getFullYear() + ' 年 ' + (A.getMonth() + 1) + ' 月'),
-    h('div', { class: 'sc-days' }, ...dayList.map((d) => h('span', { class: isWe(d) ? 'we' : '', style: 'left:' + (X(d) + W / 2) + '%' }, h('b', null, String(d.getDate())), wk(d)))), h('div'));
-  const range = (it) => { const s = dd(it.s), e = dd(it.e); return +s === +e ? md(s) + '（' + wk(s) + '）' : md(s) + '（' + wk(s) + '）～' + md(e) + '（' + wk(e) + '）'; };
-  const rows = []; let ph = -1;
-  C.items.forEach((it) => {
-    if (it.phase !== ph) {
-      ph = it.phase;
-      const inP = C.items.filter((x) => x.phase === ph), ps = new Date(Math.min(...inP.map((x) => dd(x.s)))), pe = new Date(Math.max(...inP.map((x) => dd(x.e))));
-      const nd = Math.round((pe - ps) / DAY) + 1, lbl = String(C.phases[ph] || '').split(/\s+/);
-      rows.push(h('div', { class: 'sc-ph-row pv' + ph },
-        h('div', { class: 'sc-ph-nm' }, lbl[0], lbl[1] ? h('small', null, lbl.slice(1).join(' ')) : null),
-        h('div'), h('div')));
-    }
-    const s = dd(it.s), e = dd(it.e), e1 = new Date(e.getTime() + DAY);
-    const a = Math.round((s - T) / DAY), b = Math.round((e - T) / DAY);
-    const [cc, ct] = b < 0 ? ['', '已完成'] : a <= 0 ? ['', '施工中'] : [a <= 3 ? 'soon' : '', a + ' 天後'];
-    const tip = it.time ? (!/^\d/.test(it.time) ? it.time + '施工' : it.kind === 'build' || it.kind === 'paint' ? '每日 ' + it.time + ' 開工' : it.time + ' 進場') : '';
-    rows.push(h('div', { class: 'sc-row in-ph pv' + it.phase },
-      h('div', { class: 'sc-nm' }, h('b', null, it.name + (it.area ? '｜' + it.area : '')), h('small', null, (+s === +e ? md(s) : md(s) + '–' + md(e)) + '・' + (Math.round((e - s) / DAY) + 1) + ' 天')),
-      h('div', { class: 'sc-tl' }, ...bg(),
-        h('div', { class: 'tg-bar sc-c-' + it.kind, style: 'left:' + X(s) + '%;width:' + (X(e1) - X(s)) + '%' }),
-        it.kind !== 'prep' ? h('div', { class: 'tg-ms give', style: 'left:' + X(s) + '%', title: '開工 ' + md(s) }) : null,
-        it.kind !== 'prep' ? h('div', { class: 'tg-ms fin', style: 'left:' + X(e1) + '%', title: '完工 ' + md(e) }) : null,
-        tip ? h('div', { class: 'tg-tip', style: 'left:calc(' + X(s) + '% + 8px);color:#3D2D68' }, tip) : null),
-      h('div', { class: 'tg-cd' + (cc ? ' ' + cc : '') }, ct)));
+  const months = [...new Set(dayList.map((d) => d.getFullYear() + ' 年 ' + (d.getMonth() + 1) + ' 月'))];
+  const head = h('div', { class: 'sc-mh' }, h('div', { class: 'sc-mon' }, months.length > 1 ? months[0] + '～' + months[months.length - 1].replace(/^\d+ 年 /, '') : months[0]),
+    h('div', { class: 'sc-days' }, ...dayList.map((d) => (dense && d.getDay() !== 1 && d.getDate() !== 1) ? null :
+      h('span', { class: isWe(d) ? 'we' : '', style: 'left:' + (X(d) + W / 2) + '%' }, h('b', null, d.getDate() === 1 || d === dayList[0] ? (d.getMonth() + 1) + '/' + d.getDate() : String(d.getDate())), scWk(d))).filter(Boolean)), h('div'));
+  const tipOf = (it) => !it.time ? '' : !/^\d/.test(it.time) ? it.time + '施工' : ['木工', '油漆', '水電'].includes(it.kind) ? '每日 ' + it.time + ' 開工' : it.time + ' 進場';
+  const rows = [];
+  P.forEach((g) => {
+    const nd = Math.round((g.e - g.s) / DAY) + 1;
+    rows.push(h('div', { class: 'sc-ph-row pv' + g.pv },
+      h('div', { class: 'sc-ph-nm' }, g.name, h('small', null, scRange(g.s, g.e) + '・' + nd + ' 天')), h('div'), h('div')));
+    g.items.forEach((it) => {
+      const s = scDate(it.s), e = scDate(it.e || it.s), e1 = new Date(e.getTime() + DAY);
+      const a = Math.round((s - T) / DAY), b = Math.round((e - T) / DAY);
+      const [cc, ct] = b < 0 ? ['', '已完成'] : a <= 0 ? ['', '施工中'] : [a <= 3 ? 'soon' : '', a + ' 天後'];
+      const tip = tipOf(it), k = SC_CLS[it.kind] || 'other';
+      rows.push(h('div', { class: 'sc-row in-ph pv' + g.pv },
+        h('div', { class: 'sc-nm' }, h('b', null, it.name + (it.area ? '｜' + it.area : '')), h('small', null, (+s === +e ? scMd(s) : scMd(s) + '–' + scMd(e)) + '・' + (Math.round((e - s) / DAY) + 1) + ' 天')),
+        h('div', { class: 'sc-tl' }, ...bg(),
+          h('div', { class: 'tg-bar sc-c-' + k, style: 'left:' + X(s) + '%;width:' + (X(e1) - X(s)) + '%' }),
+          k !== 'prep' ? h('div', { class: 'tg-ms give', style: 'left:' + X(s) + '%', title: '開工 ' + scMd(s) }) : null,
+          k !== 'prep' ? h('div', { class: 'tg-ms fin', style: 'left:' + X(e1) + '%', title: '完工 ' + scMd(e) }) : null,
+          tip ? h('div', { class: 'tg-tip', style: 'left:calc(' + X(s) + '% + 8px);color:#3D2D68' }, tip) : null),
+        h('div', { class: 'tg-cd' + (cc ? ' ' + cc : '') }, ct)));
+    });
   });
-  const today = T >= A && T <= B ? h('div', { class: 'tg-today', style: 'left:' + (X(T) + W / 2) + '%' }, h('span', null, '今天 ' + md(T))) : null;
-  const PN = ['備料', '第一階段', '第二階段'];
+  // 空檔說明：兩個階段之間空了幾天
+  const gaps = [];
+  for (let i = 1; i < P.length; i++) {
+    const a = new Date(P[i - 1].e.getTime() + DAY), b = new Date(P[i].s.getTime() - DAY);
+    if (b >= a) gaps.push(scRange(a, b) + ' ' + P[i - 1].name + '與' + P[i].name + '之間空檔');
+  }
+  const today = T >= A && T <= B ? h('div', { class: 'tg-today', style: 'left:' + (X(T) + W / 2) + '%' }, h('span', null, '今天 ' + scMd(T))) : null;
+  const usedKinds = SC_KINDS.filter((k) => L.some((x) => x.kind === k));
   const td = (l, v, cls) => h('td', { 'data-l': l, class: cls || '' }, v);
+  const flat = P.flatMap((g) => g.items.map((it) => [g, it]));
   const tbl = h('table', { class: 'sc-tbl' },
-    h('thead', null, h('tr', null, ...['階段', '工項', '施工區域', '日期', '開工時間', '注意'].map((t) => h('th', null, t)))),
-    h('tbody', null, ...C.items.map((it) => h('tr', { class: 'pv' + it.phase }, td('階段', h('span', { class: 'sc-ph sc-ph' + it.phase }, PN[it.phase] || '')), td('工項', h('b', null, it.name)), td('施工區域', it.area || '—'), td('日期', range(it), 't'), td('開工時間', it.time || '—', 't'), td('注意', it.note || '')))));
-  return h('div', { class: 'card sc' },
-    h('div', { class: 'sc-hd' }, h('h3', null, C.title),
-      h('div', { class: 'tg-lg' }, h('span', null, h('i', { class: 'sc-c-prep' }), '備料'), h('span', null, h('i', { class: 'sc-c-demo' }), '拆除'), h('span', null, h('i', { class: 'sc-c-build' }), '木工'), h('span', null, h('i', { class: 'sc-c-paint' }), '油漆'), h('span', null, h('i', { class: 'sc-c-mirror' }), '鏡子'), h('span', null, h('i', { class: 'sc-c-sticker' }), '貼圖'),
-        h('span', null, h('em', { class: 'give' }), '開工'), h('span', null, h('em', { class: 'fin' }), '完工'))),
-    C.sub ? h('div', { class: 'sc-sub' }, C.sub) : null,
+    h('thead', null, h('tr', null, ...['階段', '工項', '施工區域', '日期', '開工時間', '注意'].map((t) => h('th', null, t)), adm ? h('th', { class: 'no-print' }) : null)),
+    h('tbody', null, ...flat.map(([g, it]) => h('tr', { class: 'pv' + g.pv },
+      td('階段', h('span', { class: 'sc-ph sc-ph' + g.pv }, g.name)), td('工項', h('b', null, it.name)), td('施工區域', it.area || '—'),
+      td('日期', scRange(scDate(it.s), scDate(it.e || it.s)), 't'), td('開工時間', it.time || '—', 't'), td('注意', it.note || ''),
+      adm ? h('td', { class: 'no-print sc-op' }, h('button', { title: '編輯', onclick: () => openSched(p, L.indexOf(it)) }, '✏️'), h('button', { title: '刪除', onclick: () => delSched(p, L.indexOf(it)) }, '🗑')) : null))));
+  return h('div', { class: 'card sc', id: 'blk-sched' },
+    h('div', { class: 'sc-hd' }, h('h3', null, title),
+      h('div', { class: 'tg-lg' }, ...usedKinds.map((k) => h('span', null, h('i', { class: 'sc-c-' + SC_CLS[k] }), k)),
+        h('span', null, h('em', { class: 'give' }), '開工'), h('span', null, h('em', { class: 'fin' }), '完工')),
+      printBtn, tools),
+    sub ? h('div', { class: 'sc-sub' }, sub) : null,
     h('div', { class: 'tg-scroll' }, h('div', { class: 'sc-g' }, head,
       h('div', { class: 'sc-rows' }, ...rows, h('div', { class: 'sc-tl2' }, h('div'), h('div', { class: 'sc-tcol' }, today), h('div'))))),
-    C.gapNote ? h('div', { class: 'tg-cap', style: 'margin-top:24px' }, C.gapNote) : null,
+    h('div', { class: 'tg-cap', style: 'margin-top:24px' }, '灰底＝週末。' + gaps.join('；') + (gaps.length ? '。' : '')),
     tbl);
 }
-
+// 管理模式：還沒加進店頁的區塊，給一個「加入」按鈕
+function pageAddBar(p) {
+  if (!isAdmin() || !Array.isArray(p.sched)) return null;
+  const b = [];
+  if (!pageShow(p, 'sched')) b.push(h('button', { onclick: () => setPage(p, { sched: true }, '已加入工程時程') }, '＋ 加入工程時程'));
+  if (Array.isArray(p.decisions) && !pageShow(p, 'dec')) b.push(h('button', { onclick: () => setPage(p, { dec: true }, '已加入待決事項') }, '＋ 加入待決事項'));
+  return b.length ? h('div', { class: 'pg-add' }, h('span', null, '這家店還可以加：'), ...b) : null;
+}
+async function setPage(p, f, msg) {
+  try {
+    const j = await post({ action: 'pageset', tab: p.tab, ...f });
+    if (!(j.page && j.page.saved)) throw new Error('後台還是舊版，請更新 Code.gs 並部署新版本');
+    p.page = { ...(p.page || {}), ...f }; toast(msg); keepScroll(render);
+  } catch (err) { toast('沒存成功：' + err.message, 5000); }
+}
+async function sendSched(p, list, okMsg, extra) {
+  const j = await post({ action: 'sched', tab: p.tab, list, ...(extra || {}) });
+  if (!(j.sched && j.sched.saved)) throw new Error('後台還是舊版，工程時程沒存進去。請到 Apps Script 更新 Code.gs → 管理部署作業 → 新版本');
+  p.sched = list; if (extra) p.page = { ...(p.page || {}), ...extra };
+  toast(okMsg); keepScroll(render);
+}
+const SC = { p: null, i: -1 };
+function scMask() {
+  let m = $('scMask'); if (m) return m;
+  const fld = (l, el) => h('div', { class: 'fld' }, h('label', { for: el.id }, l), el);
+  m = h('div', { class: 'mask', id: 'scMask' }, h('div', { class: 'sheet' },
+    h('h3', { id: 'scTitle' }, '工項'), h('div', { class: 'sub', id: 'scSub' }),
+    h('div', { class: 'grp a' },
+      fld('階段（例如：備料、第一階段、第二階段）', h('input', { id: 'scPh', type: 'text', list: 'scPhList' })), h('datalist', { id: 'scPhList' }),
+      h('div', { class: 'two' }, fld('工項', h('input', { id: 'scNm', type: 'text', placeholder: '例如：木工施工' })), fld('類型（決定顏色）', h('select', { id: 'scKd' }, ...SC_KINDS.map((k) => h('option', { value: k }, k))))),
+      fld('施工區域', h('input', { id: 'scAr', type: 'text', placeholder: '例如：試衣間 4 間＋男廁' })),
+      h('div', { class: 'two' }, fld('開始', h('input', { id: 'scS', type: 'date' })), fld('結束（一天的話跟開始一樣）', h('input', { id: 'scE', type: 'date' }))),
+      fld('開工時間', h('input', { id: 'scTm', type: 'text', placeholder: '例如：07:00、05:00、下午' })),
+      fld('注意', h('textarea', { id: 'scNt', rows: 2 }))),
+    h('div', { class: 'acts' }, h('button', { class: 'btn', onclick: () => m.classList.remove('on') }, '取消'), h('button', { class: 'btn main', id: 'scGo', onclick: saveSched }, '儲存'))));
+  m.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('on'); });
+  document.body.append(m);
+  $('scS').addEventListener('change', () => { if (!$('scE').value || $('scE').value < $('scS').value) $('scE').value = $('scS').value; });
+  $('scNm').addEventListener('input', () => { const k = SC_KINDS.find((x) => $('scNm').value.includes(x)); if (k && SC.i < 0) $('scKd').value = k; });
+  return m;
+}
+function openSched(p, i) {
+  const m = scMask(); SC.p = p; SC.i = i;
+  const L = p.sched, last = L[L.length - 1];
+  const it = i >= 0 ? L[i] : { phase: last ? last.phase : '第一階段', name: '', area: '', s: '', e: '', time: '', kind: '其他', note: '' };
+  $('scTitle').textContent = i >= 0 ? '編輯工項' : '新增工項'; $('scSub').textContent = p.name;
+  const phs = [...new Set(L.map((x) => x.phase).concat(['備料', '第一階段', '第二階段', '第三階段']))];
+  $('scPhList').replaceChildren(...phs.map((x) => h('option', { value: x })));
+  $('scPh').value = it.phase; $('scNm').value = it.name; $('scAr').value = it.area || ''; $('scS').value = it.s || ''; $('scE').value = it.e || it.s || '';
+  $('scTm').value = it.time || ''; $('scKd').value = SC_KINDS.includes(it.kind) ? it.kind : '其他'; $('scNt').value = it.note || '';
+  $('scGo').disabled = false; $('scGo').textContent = '儲存';
+  m.classList.add('on'); setTimeout(() => (i >= 0 ? $('scNm') : $('scNm')).focus(), 50);
+}
+async function saveSched() {
+  const p = SC.p, nm = $('scNm').value.trim(), s = $('scS').value;
+  if (!nm) { toast('請填工項'); $('scNm').focus(); return; }
+  if (!s) { toast('請選開始日期'); $('scS').focus(); return; }
+  const e = $('scE').value && $('scE').value >= s ? $('scE').value : s;
+  const it = { phase: $('scPh').value.trim() || '施工', name: nm, area: $('scAr').value.trim(), s, e, time: $('scTm').value.trim(), kind: $('scKd').value, note: $('scNt').value.trim() };
+  const L = p.sched.slice(); if (SC.i >= 0) L[SC.i] = it; else L.push(it);
+  const btn = $('scGo'); btn.disabled = true; btn.textContent = '儲存中…';
+  try { await sendSched(p, L, '已儲存'); $('scMask').classList.remove('on'); }
+  catch (err) { toast('沒存成功：' + err.message, 5000); btn.disabled = false; btn.textContent = '儲存'; }
+}
+async function delSched(p, i) {
+  const it = p.sched[i];
+  if (!confirm('確定刪除工項「' + it.name + (it.area ? '｜' + it.area : '') + '」？')) return;
+  try { await sendSched(p, p.sched.filter((_, k) => k !== i), '已刪除'); } catch (err) { toast('沒刪成功：' + err.message, 5000); }
+}
+function openSchedHead(p) {
+  const pg = p.page || {};
+  const t = prompt('工程時程的標題：', pg.title || '工程時程'); if (t === null) return;
+  const sub = prompt('說明（顯示在標題下面，可以空白）：', pg.sub || ''); if (sub === null) return;
+  sendSched(p, p.sched, '已更新標題', { title: t.trim() || '工程時程', sub: sub.trim() }).catch((err) => toast('沒存成功：' + err.message, 5000));
+}
+// 列印：工程時程＋待決事項（A4 橫式）
+function printBlocks(p) {
+  const parts = ['blk-sched', 'blk-dec'].map((id) => document.getElementById(id)).filter(Boolean).map((el) => {
+    const c = el.cloneNode(true); c.querySelectorAll('.no-print').forEach((x) => x.remove()); c.removeAttribute('id'); return c;
+  });
+  if (!parts.length) { toast('沒有可以列印的內容'); return; }
+  const d = new Date();
+  $('printArea').replaceChildren(h('div', { class: 'pr-blk' },
+    h('div', { class: 'pr-bh' }, h('div', null, h('small', null, '執行長室｜設計專案管理表'), h('h1', null, p.name)),
+      h('div', { class: 'pr-bd' }, '列印日期 ' + (d.getFullYear() - 1911) + '/' + (d.getMonth() + 1) + '/' + d.getDate())),
+    ...parts));
+  setTimeout(() => window.print(), 80);
+}
 
 // ── 待決事項（每家店都可以有；管理模式可新增／編輯／刪除，存在總表「待決事項」分頁） ──
 const DC_ST = ['待確認', '同意', '不同意', '再討論'];
@@ -1274,18 +1486,21 @@ const dcCls = (st) => 'sc-st' + (st === '同意' ? ' s-ok' : st === '不同意' 
 function decisionsBlock(p) {
   const L = p.decisions, adm = isAdmin();
   if (!Array.isArray(L)) return adm ? h('div', { class: 'card' }, h('div', { class: 'dc-hd' }, h('h3', null, '待決事項')), h('div', { class: 'dc-empty' }, '後台還是舊版，請到 Apps Script 更新 Code.gs 並部署新版本，才能填寫待決事項。')) : null;
+  if (!pageShow(p, 'dec')) return null;
   if (!L.length && !adm) return null;
   const card = (d, i) => h('div', { class: 'sc-dec' },
     h('div', { class: 'dc-top' },
       h('h4', null, d.no + '　' + d.title, h('span', { class: dcCls(d.status) }, d.status || '待確認')),
-      adm ? h('div', { class: 'dc-acts' }, h('button', { onclick: () => openDec(p, i) }, '✏️ 編輯'), h('button', { onclick: () => delDec(p, i) }, '🗑 刪除')) : null),
+      adm ? h('div', { class: 'dc-acts no-print' }, h('button', { onclick: () => openDec(p, i) }, '✏️ 編輯'), h('button', { onclick: () => delDec(p, i) }, '🗑 刪除')) : null),
     d.pros && d.pros.length ? [h('div', { class: 'sc-lb' }, '好處'), h('ul', null, ...d.pros.map((x) => h('li', null, x)))] : null,
     d.checks && d.checks.length ? [h('div', { class: 'sc-lb' }, '決定前要確認'), h('ul', null, ...d.checks.map((x) => h('li', null, x)))] : null,
     d.note ? h('div', { class: 'dc-note' }, '決議／備註：' + d.note) : null,
     d.time ? h('div', { class: 'dc-meta' }, '更新 ' + d.time + (d.who ? '・' + d.who : '')) : null);
-  return h('div', { class: 'card' },
+  return h('div', { class: 'card', id: 'blk-dec' },
     h('div', { class: 'dc-hd' }, h('h3', null, '待決事項｜需主辦單位確認'),
-      adm ? h('button', { class: 'ibtn plus', onclick: () => openDec(p, -1) }, '＋ 新增待決事項') : null),
+      !pageShow(p, 'sched') || !(p.sched || []).length ? h('button', { class: 'sc-print no-print', onclick: () => printBlocks(p) }, '🖨 列印') : null,
+      adm ? h('div', { class: 'dc-acts no-print' }, h('button', { class: 'pri', onclick: () => openDec(p, -1) }, '＋ 新增待決事項'),
+        h('button', { onclick: () => setPage(p, { dec: false }, '待決事項已從店頁移除（資料還在，隨時可以加回來）') }, '隱藏')) : null),
     L.length ? L.map(card) : h('div', { class: 'dc-empty' }, '還沒有待決事項，按右上角「＋ 新增待決事項」。'));
 }
 const DC = { p: null, i: -1 };
@@ -1365,7 +1580,7 @@ function renderProject(p) {
   const list = F[S.filter][1];
   document.body.classList.toggle('wide', S.view === 'table'); document.body.classList.remove('ov');
   if (S.view === 'table') {
-    $('main').replaceChildren(summary, ...[schedBlock(p), decisionsBlock(p)].filter(Boolean), finishAlbum(p), toolbar, list.length ? tableView(p, list) : h('div', { class: 'empty' }, '沒有符合的項目'));
+    $('main').replaceChildren(summary, ...[schedBlock(p), decisionsBlock(p), pageAddBar(p)].filter(Boolean), finishAlbum(p), toolbar, list.length ? tableView(p, list) : h('div', { class: 'empty' }, '沒有符合的項目'));
     return;
   }
   const out = [];
@@ -1375,7 +1590,7 @@ function renderProject(p) {
     if (st !== stage) { stage = st; out.push(h('div', { class: 'stage-h' }, st)); }
     out.push(itemCard(p, it));
   });
-  $('main').replaceChildren(summary, ...[schedBlock(p), decisionsBlock(p)].filter(Boolean), finishAlbum(p), toolbar, ...(out.length ? out : [h('div', { class: 'empty' }, '沒有符合的項目')]));
+  $('main').replaceChildren(summary, ...[schedBlock(p), decisionsBlock(p), pageAddBar(p)].filter(Boolean), finishAlbum(p), toolbar, ...(out.length ? out : [h('div', { class: 'empty' }, '沒有符合的項目')]));
 }
 
 function tableView(p, list) {
