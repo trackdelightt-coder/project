@@ -2161,7 +2161,7 @@ $('pjGo').onclick = async () => {
       btn.disabled = true; btn.textContent = '儲存中…';
       await post({ action: 'project', tab: PJ.p.tab, fields, contacts });
       $('pjMask').classList.remove('on'); toast('已儲存');
-      if (fields['狀態'] === '結案' && !PJ.p.archive && confirm('「' + PJ.p.name + '」已改成結案。\n要現在產生結案歸檔嗎？（結案報告 PDF、Excel、照片與簽核圖）')) { PJ.p.status = '結案'; runArchive(PJ.p); }
+      if (fields['狀態'] === '結案' && !PJ.p.archive && confirm('「' + PJ.p.name + '」已改成結案。\n要現在產生結案歸檔嗎？（結案報告 PDF，含簽核圖與照片）')) { PJ.p.status = '結案'; runArchive(PJ.p); }
       else load(true);
     }
   } catch (err) { toast('失敗：' + err.message, 4000); btn.disabled = false; btn.textContent = PJ.mode === 'create' ? '建立' : '儲存'; }
@@ -2175,42 +2175,9 @@ function archiveBar(p) {
   return h('div', { class: 'arc' + (a ? ' done' : '') },
     h('span', { class: 'arc-ic' }, '📦'),
     h('div', { class: 'arc-tx' }, a ? h('b', null, '已結案歸檔') : h('b', null, '這個案子已結案，還沒歸檔'),
-      h('small', null, a ? a.time + (a.who ? '・' + a.who : '') + '　結案報告 PDF、Excel、照片與簽核圖壓縮檔' : '歸檔會產生結案報告 PDF、Excel、照片與簽核圖壓縮檔，存到雲端「結案歸檔」資料夾')),
+      h('small', null, a ? a.time + (a.who ? '・' + a.who : '') + '　結案報告 PDF（含簽核圖與照片）' : '歸檔會產生一份結案報告 PDF（含簽核圖、完工照片、驗收／複驗照片），存到雲端「結案歸檔」資料夾')),
     a && adm ? h('button', { class: 'arc-btn', onclick: () => (a.files && a.files.length ? archiveDlBox(p, a.files) : window.open(a.url, '_blank')) }, '⬇ 下載到電腦') : null,
     adm ? h('button', { class: 'arc-btn main', onclick: () => runArchive(p) }, a ? '重新歸檔' : '📦 結案歸檔') : null);
-}
-// Excel 在網頁上產生（用 SheetJS），同時存一份到雲端歸檔、一份直接下載到電腦
-let XLSXP = null;
-function loadXlsx() {
-  if (window.XLSX) return Promise.resolve(window.XLSX);
-  if (!XLSXP) XLSXP = new Promise((res, rej) => {
-    const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
-    sc.onload = () => res(window.XLSX); sc.onerror = () => { XLSXP = null; rej(new Error('Excel 元件載入失敗，請檢查網路後再試')); };
-    document.head.append(sc);
-  });
-  return XLSXP;
-}
-async function buildXlsx(p) {
-  const X = await loadXlsx(), wb = X.utils.book_new(), now = new Date();
-  const sheet = (rows, widths, name) => { const ws = X.utils.aoa_to_sheet(rows); ws['!cols'] = widths.map((w) => ({ wch: w })); X.utils.book_append_sheet(wb, ws, name); };
-  sheet([['項目', '內容'], ['專案名稱', p.name], ['分頁', p.tab], ['事業單位', p.unit], ['主辦單位', p.host || ''], ['給檔期限', p.due || ''], ['進場施工日', p.entry || ''],
-    ['開幕／完工日', p.finish || ''], ['專案狀態', p.status], ...p.contacts.filter((c) => c.who).map((c) => [c.unit, c.who]),
-    ['問題總結', p.summary || ''], ['匯出時間', now.toLocaleString('zh-TW')]], [16, 70], '專案資訊');
-  const cols = ['階段', '項次', '項目', '點位數', '圖面編號', '注意／備註', '設計狀態', '簽核版本', '預計給檔', '實際給檔', '設計人員', '發包窗口', '施工廠商', '施工日期', '施工進度', '回報／進度', '驗收結果', '問題說明', '複驗結果', '驗收照片', '複驗照片'];
-  sheet([cols, ...p.items.map((it) => [it.stage || '', it.no, it.name + (it.cancelled ? '（取消）' : ''), it.qty || it.points || '', it.drawing || '', it.note || '', it.design || (it.given ? '已給檔' : ''),
-    (it.signs || []).length ? 'v' + it.signs[it.signs.length - 1].v : '', it.planDate || '', it.givenDate || '', it.designer || '', it.contact || '', it.vendor || '', it.buildDate || '',
-    it.build || '', it.report || '', it.accept || '', it.issue || '', it.recheck || '', (it.photos || []).length || '', (it.rephotos || []).length || ''])],
-    [8, 6, 22, 7, 10, 30, 9, 8, 9, 9, 9, 9, 12, 9, 9, 30, 9, 30, 9, 8, 8], '項目明細');
-  if ((p.sched || []).length) sheet([['階段', '工項', '施工區域', '開始', '結束', '開工時間', '類型', '注意'], ...p.sched.map((x) => [x.phase, x.name, x.area || '', x.s, x.e || x.s, x.time || '', x.kind, x.note || ''])], [10, 16, 22, 11, 11, 9, 7, 36], '工程時程');
-  if ((p.decisions || []).length) sheet([['編號', '標題', '狀態', '好處', '決定前要確認', '決議／備註', '更新'], ...p.decisions.map((d) => [d.no, d.title, d.status, (d.pros || []).join('\n'), (d.checks || []).join('\n'), d.note || '', (d.time || '') + ' ' + (d.who || '')])], [6, 30, 8, 40, 40, 24, 18], '待決事項');
-  const b64 = X.write(wb, { bookType: 'xlsx', type: 'base64' });
-  const name = p.name.replace(/[\\/:*?"<>|]/g, '_') + '_資料_' + now.getFullYear() + String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0') + '.xlsx';
-  return { b64, name };
-}
-function saveB64(b64, name, mime) {
-  const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-  const url = URL.createObjectURL(new Blob([u], { type: mime }));
-  const a = h('a', { href: url, download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
 function dlDrive(id) { const a = h('a', { href: dlUrl(id), target: '_blank', rel: 'noopener' }); document.body.append(a); a.click(); a.remove(); }
 const fIcon = (n) => /\.pdf$/i.test(n) ? '📄' : /\.xlsx$/i.test(n) ? '📊' : /\.zip$/i.test(n) ? '🗂' : '📎';
@@ -2220,34 +2187,67 @@ function archiveDlBox(p, files, opt) {
   const box = h('div', { class: 'arc-ov' });
   const all = () => {
     let k = 0;
-    if (opt.xlsx) { saveB64(opt.xlsx.b64, opt.xlsx.name, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); k++; }
-    files.filter((f) => !(opt.xlsx && /\.xlsx$/i.test(f.name))).forEach((f, i) => setTimeout(() => dlDrive(f.id), 700 * (i + k)));
+    files.forEach((f, i) => setTimeout(() => dlDrive(f.id), 700 * (i + k)));
     toast('開始下載，檔案會存到電腦的「下載」資料夾', 4000);
   };
   box.append(h('div', { class: 'arc-box' },
     h('div', { style: 'font-size:34px' }, opt.title ? '✅' : '💾'), h('b', null, opt.title || '下載到這台電腦'),
     h('p', null, p.name + (p.archive && !opt.title ? '　歸檔於 ' + p.archive.time : '')),
-    h('div', { class: 'arc-files' }, ...files.map((f) => h('button', { class: 'arc-file', onclick: () => (opt.xlsx && /\.xlsx$/i.test(f.name) ? saveB64(opt.xlsx.b64, f.name, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet') : dlDrive(f.id)) },
+    h('div', { class: 'arc-files' }, ...files.map((f) => h('button', { class: 'arc-file', onclick: () => dlDrive(f.id) },
       h('span', null, fIcon(f.name)), h('span', { class: 'arc-fn' }, f.name), h('span', { class: 'arc-dl' }, '⬇')))),
     ...(opt.warn || []).map((w) => h('p', { class: 'arc-warn' }, '⚠️ ' + w)),
-    h('p', { class: 'arc-tip' }, '檔案會存到電腦的「下載」資料夾。第一次按「全部下載」時，瀏覽器可能會問「是否允許下載多個檔案」，請按允許。'),
+    h('p', { class: 'arc-tip' }, files.length > 1 ? '檔案會存到電腦的「下載」資料夾。第一次按「全部下載」時，瀏覽器可能會問「是否允許下載多個檔案」，請按允許。' : '檔案會存到電腦的「下載」資料夾。'),
     h('div', { class: 'arc-acts' },
-      files.length ? h('button', { class: 'arc-btn main', onclick: all }, '⬇ 全部下載到電腦') : null,
+      files.length ? h('button', { class: 'arc-btn main', onclick: all }, files.length > 1 ? '⬇ 全部下載到電腦' : '⬇ 下載到電腦') : null,
       p.archive || opt.url ? h('a', { class: 'arc-btn', href: opt.url || p.archive.url, target: '_blank', rel: 'noopener' }, '雲端資料夾') : null,
       h('button', { class: 'arc-btn', onclick: () => box.remove() }, '關閉'))));
   document.body.append(box);
 }
+// PDF 簽核圖 → 圖片（用 pdf.js 在網頁上轉，放進結案報告）
+let PDFJS = null;
+function loadPdfjs() {
+  return PDFJS || (PDFJS = new Promise((res, rej) => {
+    const sc = document.createElement('script');
+    sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    sc.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; res(window.pdfjsLib); };
+    sc.onerror = () => { PDFJS = null; rej(new Error('PDF 元件載入失敗')); };
+    document.head.append(sc);
+  }));
+}
+async function pdfToJpgs(b64, maxPages) {
+  const lib = await loadPdfjs();
+  const bin = atob(b64), u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  const doc = await lib.getDocument({ data: u8 }).promise, out = [];
+  for (let n = 1; n <= Math.min(doc.numPages, maxPages || 10); n++) {
+    const pg = await doc.getPage(n), v1 = pg.getViewport({ scale: 1 });
+    const vp = pg.getViewport({ scale: Math.min(3, 1600 / Math.max(v1.width, v1.height)) });
+    const c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+    await pg.render({ canvasContext: g, viewport: vp }).promise;
+    out.push(c.toDataURL('image/jpeg', 0.85));
+  }
+  return out;
+}
 async function runArchive(p) {
   if (p.archive && !confirm('這個案子 ' + p.archive.time + ' 已經歸檔過，要再產生一份新的嗎？（舊的會保留）')) return;
-  const ov = h('div', { class: 'arc-ov' }, h('div', { class: 'arc-box' }, h('div', { class: 'arc-spin' }), h('b', null, '正在歸檔「' + p.name + '」'),
-    h('p', null, '產生結案報告 PDF、Excel，並打包所有照片與簽核圖。照片多的話約需 1～3 分鐘，請不要關閉這個頁面。')));
+  const msg = h('p', null, '把簽核圖、完工照片、驗收／複驗照片都放進結案報告 PDF。照片多的話約需 1～3 分鐘，請不要關閉這個頁面。');
+  const ov = h('div', { class: 'arc-ov' }, h('div', { class: 'arc-box' }, h('div', { class: 'arc-spin' }), h('b', null, '正在歸檔「' + p.name + '」'), msg));
   document.body.append(ov);
   try {
-    const xl = await buildXlsx(p);
-    const j = await post({ action: 'archive', tab: p.tab, xlsx: xl.b64 });
+    // 每組項目最新版的 PDF 簽核圖，先在網頁上轉成圖片
+    const seen = {}, pdfs = [];
+    p.items.forEach((it) => { const L = it.signs || [], x = L[L.length - 1]; if (x && isPdf(x) && !seen[x.id]) { seen[x.id] = 1; pdfs.push(x.id); } });
+    const signImgs = {};
+    for (let k = 0; k < pdfs.length; k++) {
+      msg.textContent = '轉換 PDF 簽核圖（' + (k + 1) + ' / ' + pdfs.length + '）…';
+      try { const f = await post({ action: 'signfile', id: pdfs[k] }); signImgs[pdfs[k]] = await pdfToJpgs(f.file.b64, 10); } catch (e) { /* 轉不成功就讓後台用縮圖代替 */ }
+    }
+    msg.textContent = '產生結案報告 PDF（含簽核圖與所有照片），約需 1～3 分鐘，請不要關閉這個頁面…';
+    const j = await post({ action: 'archive', tab: p.tab, signImgs });
     ov.remove();
     const files = (j.archive.files || []).map((f) => (typeof f === 'string' ? { name: f, id: '' } : f));
-    archiveDlBox(p, files, { title: '歸檔完成', xlsx: xl, warn: j.archive.warn, url: j.archive.url });
+    archiveDlBox(p, files, { title: '歸檔完成', warn: j.archive.warn, url: j.archive.url });
     load(true);
   } catch (err) { ov.remove(); toast('歸檔失敗：' + err.message, 6000); }
 }
