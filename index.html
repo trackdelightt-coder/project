@@ -866,7 +866,7 @@ td.c-sign{min-width:118px}
     <h3 id="pjTitle">專案資訊</h3>
     <div class="sub" id="pjSub"></div>
     <div id="pjBody"></div>
-    <div class="acts"><button class="btn" id="pjCancel">取消</button><button class="btn main" id="pjGo">儲存</button></div>
+    <div class="acts"><button class="btn danger" id="pjDel">🗑 刪除專案</button><button class="btn" id="pjCancel">取消</button><button class="btn main" id="pjGo">儲存</button></div>
   </div>
 </div>
 
@@ -2118,7 +2118,7 @@ function openProject(p) {
     h('div', { class: 'two' }, p.contacts.map((c, i) => { const x = pjField(c.unit, 'pjc' + i, c.who); x.el.dataset.cell = c.cell; x.el.dataset.orig = c.who; return x.box; })));
   $('pjBody').replaceChildren(h('div', { class: 'grp i' }, h('h4', null, '基本資訊'), f.map((x) => x.box)), p.contacts.length ? cg : '');
   PJ.orig = readPJ();
-  $('pjGo').textContent = '儲存'; $('pjGo').disabled = false;
+  $('pjGo').textContent = '儲存'; $('pjGo').disabled = false; $('pjDel').style.display = '';
   $('pjMask').classList.add('on');
 }
 function openCreate() {
@@ -2134,7 +2134,7 @@ function openCreate() {
     pjField('專案狀態（補登舊案請選「結案」）', 'pj狀態', '', 'select')];
   const st = f[6].el; (S.data.options['專案狀態'] || ['進行中', '完工後改善', '結案']).forEach((v) => st.append(h('option', { value: v }, v))); st.value = '進行中';
   $('pjBody').replaceChildren(h('div', { class: 'grp i' }, f.map((x) => x.box)));
-  $('pjGo').textContent = '建立'; $('pjGo').disabled = false;
+  $('pjGo').textContent = '建立'; $('pjGo').disabled = false; $('pjDel').style.display = 'none';
   $('pjMask').classList.add('on');
 }
 function readPJ() {
@@ -2143,6 +2143,20 @@ function readPJ() {
   return f;
 }
 $('pjCancel').onclick = () => $('pjMask').classList.remove('on');
+$('pjDel').onclick = async () => {
+  const p = PJ.p; if (!p) return;
+  const typed = prompt('確定要刪除「' + p.name + '」嗎？\n\n刪除後網頁上不會再顯示這個專案。\n（資料不會真的消失：試算表分頁會改名「已刪除_…」並隱藏，照片、簽核圖都還在雲端，需要時可以救回來）\n\n請輸入分頁名稱「' + p.tab + '」確認：');
+  if (typed === null) return;
+  if (typed.trim() !== p.tab) { toast('分頁名稱不對，沒有刪除', 4000); return; }
+  const btn = $('pjDel'); btn.disabled = true; btn.textContent = '刪除中…';
+  try {
+    await post({ action: 'delproj', tab: p.tab, confirm: typed.trim() });
+    $('pjMask').classList.remove('on'); toast('已刪除「' + p.name + '」');
+    if (S.tab === p.tab) { S.tab = OVERVIEW; localStorage.setItem('km_tab', OVERVIEW); }
+    load(true);
+  } catch (err) { toast('刪除失敗：' + err.message, 5000); }
+  btn.disabled = false; btn.textContent = '🗑 刪除專案';
+};
 $('pjGo').onclick = async () => {
   const btn = $('pjGo'); const now = readPJ();
   try {
@@ -2235,9 +2249,9 @@ async function runArchive(p) {
   const ov = h('div', { class: 'arc-ov' }, h('div', { class: 'arc-box' }, h('div', { class: 'arc-spin' }), h('b', null, '正在歸檔「' + p.name + '」'), msg));
   document.body.append(ov);
   try {
-    // 每組項目最新版的 PDF 簽核圖，先在網頁上轉成圖片
+    // 所有 PDF 簽核圖，先在網頁上轉成圖片
     const seen = {}, pdfs = [];
-    p.items.forEach((it) => { const L = it.signs || [], x = L[L.length - 1]; if (x && isPdf(x) && !seen[x.id]) { seen[x.id] = 1; pdfs.push(x.id); } });
+    p.items.forEach((it) => (it.signs || []).forEach((x) => { if (isPdf(x) && !seen[x.id]) { seen[x.id] = 1; pdfs.push(x.id); } }));
     const signImgs = {};
     for (let k = 0; k < pdfs.length; k++) {
       msg.textContent = '轉換 PDF 簽核圖（' + (k + 1) + ' / ' + pdfs.length + '）…';
