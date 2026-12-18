@@ -767,7 +767,9 @@ td.c-sign{min-width:118px}
 .arc-tip{font-size:11.5px !important;color:#8A8F9B !important;margin:0 0 12px !important;text-align:left}
 .tab.multi .tab-n{font-size:11px;opacity:.75;margin-left:4px}.tab .tab-v{font-size:10px;margin-left:3px;opacity:.8}
 .tab .tab-u{font-size:10px;opacity:.7;margin-left:3px}.tab .tab-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#FF7A7A;margin-left:4px;vertical-align:top}
-.tab.done{opacity:.7}
+.tab.done{opacity:.55}
+.tab-sep{flex:none;align-self:center;font-size:11px;font-weight:700;letter-spacing:.5px;color:#3D2D68;background:rgba(255,255,255,.78);border-radius:6px;padding:2px 7px;margin:0 2px 0 10px}
+.tab-sep:first-of-type{margin-left:4px}
 .tab-pop{position:fixed;z-index:80;width:290px;max-height:62vh;overflow:auto;background:#fff;border-radius:12px;box-shadow:0 14px 36px rgba(24,16,48,.28);padding:6px}
 .tp-h{font-size:12px;color:#8A8597;padding:6px 10px 4px}
 .tp-i{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:8px;cursor:pointer;color:#2A2340;font:inherit}
@@ -1023,6 +1025,8 @@ function filterBar() {
 const ubadge = (u) => h('span', { class: 'ubadge u-' + u }, u);
 
 // ── 店名：從「店家清單」或專案名稱抓出店名；分頁列一家店一個，同店多案用下拉選 ──
+// 店名去掉多打的「店」：中壢店→中壢、新店店→新店，但「新店」本身不動
+const storeName = (v) => { const s = String(v || '').trim(); return s.length >= 3 && s.endsWith('店') ? s.slice(0, -1) : s; };
 function storeOf(p) {
   if (p._st) return p._st;
   const nm = String(p.name || '');
@@ -1044,7 +1048,8 @@ function storeGroups(P) {
     g.done = g.list.every((p) => p.status === '結案'); g.dup = cnt[g.name] > 1;
     g.warn = g.list.some((p) => p.status !== '結案' && (p.lateGive || p.lateBuild || p.delayed || p.recheck));
   });
-  return G.sort((a, b) => a.done - b.done);
+  const U = unitList();   // 依事業單位排，同單位內進行中的在前、全部結案的在後
+  return G.sort((a, b) => (U.indexOf(a.unit) - U.indexOf(b.unit)) || (a.done - b.done));
 }
 function tabPop(btn, g) {
   const old = $('tabPop'); if (old) { const same = old.dataset.k === g.key; old.remove(); if (same) return; }
@@ -1076,12 +1081,14 @@ function render() {
   if (S.tab !== OVERVIEW && !P.some((p) => p.tab === S.tab)) S.tab = OVERVIEW;
   $('tabs').replaceChildren(
     h('button', { class: 'tab' + (S.tab === OVERVIEW ? ' on' : ''), onclick: () => go(OVERVIEW) }, S.unit === '全部' ? '總覽' : S.unit + '總覽'),
-    ...storeGroups(P).map((g) => {
+    ...storeGroups(P).flatMap((g, i, G) => {
       const on = g.list.some((p) => p.tab === S.tab), cls = 'tab' + (on ? ' on' : '') + (g.done ? ' done' : '');
-      const lab = [g.name, g.dup && S.unit === '全部' ? h('small', { class: 'tab-u' }, g.unit) : null, g.warn ? h('i', { class: 'tab-dot', title: '有逾期或待複驗' }) : null];
-      if (g.list.length === 1) return h('button', { class: cls, title: g.list[0].name, onclick: () => go(g.list[0].tab) }, lab, g.done ? '（結案）' : '');
-      return h('button', { class: cls + ' multi', title: g.list.map((p) => p.name).join('\n'), onclick: (e) => tabPop(e.currentTarget, g) }, lab, h('small', { class: 'tab-n' }, g.list.length), h('span', { class: 'tab-v' }, '▾'));
-    }));
+      const sep = S.unit === '全部' && (i === 0 || G[i - 1].unit !== g.unit) ? h('span', { class: 'tab-sep' }, g.unit) : null;
+      const lab = [g.name, g.warn ? h('i', { class: 'tab-dot', title: '有逾期或待複驗' }) : null];
+      if (g.list.length === 1) return [sep, h('button', { class: cls, title: g.list[0].name + (g.done ? '（已結案）' : ''), onclick: () => go(g.list[0].tab) }, lab)];
+      return [sep, h('button', { class: cls + ' multi', title: g.list.map((p) => p.name).join('\n'), onclick: (e) => tabPop(e.currentTarget, g) }, lab, h('small', { class: 'tab-n' }, g.list.length), h('span', { class: 'tab-v' }, '▾'))];
+    }).filter(Boolean));
+
   if (S.tab === OVERVIEW) { renderOverview(); requestAnimationFrame(tlScroll); return; }
   const p = P.find((x) => x.tab === S.tab);
   if (p) renderProject(p);
@@ -2191,7 +2198,7 @@ function openCreate() {
   let prefix = '';
   const curStore = () => {
     const v = sf.el.value;
-    if (v === '__new') return { name: $('pjStoreName').value.trim().replace(/店$/, ''), no: $('pjStoreNo').value.trim() };
+    if (v === '__new') return { name: storeName($('pjStoreName').value), no: $('pjStoreNo').value.trim() };
     if (!v) return null;
     const [name, no] = v.split('|'); return { name, no };
   };
@@ -2246,7 +2253,7 @@ $('pjGo').onclick = async () => {
     if (PJ.mode === 'create') {
       if (!now['主辦單位']) { toast('請選事業單位'); return; }
       const sv = $('pjStore').value, isNew = sv === '__new';
-      const store = isNew ? $('pjStoreName').value.trim().replace(/店$/, '') : sv.split('|')[0];
+      const store = isNew ? storeName($('pjStoreName').value) : sv.split('|')[0];
       const storeNo = isNew ? $('pjStoreNo').value.trim() : (sv.split('|')[1] || '');
       if (!store) { toast(isNew ? '請填新的店名' : '請選店名'); return; }
       if (!/[^0-9\s]{2}店/.test(now['專案名稱'])) { toast('專案名稱要包含「XX店」'); return; }
