@@ -765,6 +765,15 @@ td.c-sign{min-width:118px}
 .arc-fn{flex:1;min-width:0;word-break:break-all;color:#1B1F2A}
 .arc-dl{color:#5B3F8C;font-weight:700}
 .arc-tip{font-size:11.5px !important;color:#8A8F9B !important;margin:0 0 12px !important;text-align:left}
+.tab.multi .tab-n{font-size:11px;opacity:.75;margin-left:4px}.tab .tab-v{font-size:10px;margin-left:3px;opacity:.8}
+.tab .tab-u{font-size:10px;opacity:.7;margin-left:3px}.tab .tab-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#FF7A7A;margin-left:4px;vertical-align:top}
+.tab.done{opacity:.7}
+.tab-pop{position:fixed;z-index:80;width:290px;max-height:62vh;overflow:auto;background:#fff;border-radius:12px;box-shadow:0 14px 36px rgba(24,16,48,.28);padding:6px}
+.tp-h{font-size:12px;color:#8A8597;padding:6px 10px 4px}
+.tp-i{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:8px;cursor:pointer;color:#2A2340;font:inherit}
+.tp-i b{display:block;font-size:14px;font-weight:600;line-height:1.35}.tp-i small{font-size:11.5px;color:#8A8597}
+.tp-i:hover{background:#F4F0FB}.tp-i.on{background:#EDE6FA}.tp-i.on b{color:#4A3680}.tp-i.done{opacity:.55}
+.pj-tip{font-size:12px;color:#6A4BB8;margin:-2px 0 10px;min-height:1em}
 </style>
 </head>
 <body>
@@ -957,7 +966,7 @@ async function load(silent) {
     if (S.tab !== OVERVIEW && !S.data.projects.some((p) => p.tab === S.tab)) S.tab = OVERVIEW;
     $('updated').textContent = '更新於 ' + new Date(S.data.updated).toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' });
     notifyCheck();
-    if (silent && document.querySelector('td.editing, .mask.on')) { clearTimeout(S.reloadT); S.reloadT = setTimeout(() => load(true), 3000); return; }
+    if (silent && document.querySelector('td.editing, .mask.on, #tabPop')) { clearTimeout(S.reloadT); S.reloadT = setTimeout(() => load(true), 3000); return; }
     if (silent) keepScroll(render); else render();
   } catch (err) {
     $('updated').textContent = '讀取失敗';
@@ -1013,7 +1022,46 @@ function filterBar() {
 }
 const ubadge = (u) => h('span', { class: 'ubadge u-' + u }, u);
 
-function go(tab) { S.tab = tab; S.filter = 'all'; S.faOpen = false; localStorage.setItem('km_tab', tab); render(); scrollTo({ top: 0 }); }
+// ── 店名：從「店家清單」或專案名稱抓出店名；分頁列一家店一個，同店多案用下拉選 ──
+function storeOf(p) {
+  if (p._st) return p._st;
+  const nm = String(p.name || '');
+  const L = (S.data.stores || []).filter((x) => !x.unit || !p.unit || x.unit === p.unit).sort((a, b) => b.name.length - a.name.length);
+  let st = null;
+  for (const x of L) { const i = nm.indexOf(x.name + '店'); if (i >= 0) { st = { name: x.name, no: x.no, cut: i + x.name.length + 1 }; break; } }
+  if (!st) { const m = nm.match(/^(\d{3,4})?\s*([^\d\s_\-｜|()（）\/]{2,3})店/); if (m) st = { name: m[2], no: m[1] || '', cut: m.index + m[0].length }; }
+  if (!st) st = { name: String(p.tab).replace(/^\d{5}|\d{1,2}月$|-\d+$/g, '') || p.tab, no: '', cut: 0 };
+  st.short = nm.slice(st.cut).replace(/^\d{3,4}/, '').replace(/^[\s_\-｜|:：]+/, '').trim() || nm;
+  return (p._st = st);
+}
+function storeGroups(P) {
+  const G = [], idx = {};
+  P.forEach((p) => { const st = storeOf(p), k = p.unit + '|' + st.name; if (!(k in idx)) { idx[k] = G.length; G.push({ key: k, name: st.name, unit: p.unit, list: [] }); } G[idx[k]].list.push(p); });
+  const dk = (p) => toISO(p.finish, p) || toISO(p.due, p) || '';
+  const cnt = {}; G.forEach((g) => { cnt[g.name] = (cnt[g.name] || 0) + 1; });
+  G.forEach((g) => {
+    g.list.sort((a, b) => (a.status === '結案') - (b.status === '結案') || dk(b).localeCompare(dk(a)));
+    g.done = g.list.every((p) => p.status === '結案'); g.dup = cnt[g.name] > 1;
+    g.warn = g.list.some((p) => p.status !== '結案' && (p.lateGive || p.lateBuild || p.delayed || p.recheck));
+  });
+  return G.sort((a, b) => a.done - b.done);
+}
+function tabPop(btn, g) {
+  const old = $('tabPop'); if (old) { const same = old.dataset.k === g.key; old.remove(); if (same) return; }
+  const r = btn.getBoundingClientRect();
+  const pop = h('div', { id: 'tabPop', class: 'tab-pop', 'data-k': g.key, style: 'left:' + Math.max(8, Math.min(r.left, innerWidth - 300)) + 'px;top:' + (r.bottom + 6) + 'px' },
+    h('div', { class: 'tp-h' }, g.name + (g.dup ? '（' + g.unit + '）' : '') + '｜' + g.list.length + ' 個專案'),
+    g.list.map((p) => {
+      const d = toISO(p.finish, p), ym = d ? (+d.slice(0, 4) - 1911) + '/' + +d.slice(5, 7) + ' 完工' : '';
+      return h('button', { class: 'tp-i' + (p.tab === S.tab ? ' on' : '') + (p.status === '結案' ? ' done' : ''), onclick: () => { close(); go(p.tab); } },
+        h('b', null, storeOf(p).short), h('small', null, [ym, p.status, p.total ? '進度 ' + Math.round((p.delivered + p.built + p.accepted) / (3 * p.total) * 100) + '%' : ''].filter(Boolean).join('・')));
+    }));
+  const off = (e) => { if (!pop.contains(e.target) && !btn.contains(e.target)) close(); };
+  const close = () => { pop.remove(); removeEventListener('pointerdown', off, true); removeEventListener('resize', close); };
+  document.body.append(pop);
+  addEventListener('pointerdown', off, true); addEventListener('resize', close);
+}
+function go(tab) { const tp = $('tabPop'); if (tp) tp.remove(); S.tab = tab; S.filter = 'all'; S.faOpen = false; localStorage.setItem('km_tab', tab); render(); scrollTo({ top: 0 }); }
 
 function render() {
   document.body.classList.toggle('admin', isAdmin());
@@ -1028,7 +1076,12 @@ function render() {
   if (S.tab !== OVERVIEW && !P.some((p) => p.tab === S.tab)) S.tab = OVERVIEW;
   $('tabs').replaceChildren(
     h('button', { class: 'tab' + (S.tab === OVERVIEW ? ' on' : ''), onclick: () => go(OVERVIEW) }, S.unit === '全部' ? '總覽' : S.unit + '總覽'),
-    ...P.map((p) => h('button', { class: 'tab' + (p.tab === S.tab ? ' on' : ''), onclick: () => go(p.tab) }, p.tab + (p.status === '結案' ? '（結案）' : ''))));
+    ...storeGroups(P).map((g) => {
+      const on = g.list.some((p) => p.tab === S.tab), cls = 'tab' + (on ? ' on' : '') + (g.done ? ' done' : '');
+      const lab = [g.name, g.dup && S.unit === '全部' ? h('small', { class: 'tab-u' }, g.unit) : null, g.warn ? h('i', { class: 'tab-dot', title: '有逾期或待複驗' }) : null];
+      if (g.list.length === 1) return h('button', { class: cls, title: g.list[0].name, onclick: () => go(g.list[0].tab) }, lab, g.done ? '（結案）' : '');
+      return h('button', { class: cls + ' multi', title: g.list.map((p) => p.name).join('\n'), onclick: (e) => tabPop(e.currentTarget, g) }, lab, h('small', { class: 'tab-n' }, g.list.length), h('span', { class: 'tab-v' }, '▾'));
+    }));
   if (S.tab === OVERVIEW) { renderOverview(); requestAnimationFrame(tlScroll); return; }
   const p = P.find((x) => x.tab === S.tab);
   if (p) renderProject(p);
@@ -1105,7 +1158,7 @@ function buildReport(unit) {
     rows.length ? h('table', null,
       h('thead', null, h('tr', null, ['分店', '項次', '項目', '狀況', '說明／回報', '負責'].map((t) => h('th', null, t)))),
       h('tbody', null, rows.map(([p, it, r]) => h('tr', null,
-        h('td', null, p.tab), h('td', null, noLabel(it)), h('td', null, it.name), h('td', { class: 'bad' }, r.join('、')),
+        h('td', null, storeOf(p).name + '｜' + storeOf(p).short), h('td', null, noLabel(it)), h('td', null, it.name), h('td', { class: 'bad' }, r.join('、')),
         h('td', null, [it.issue, it.report].filter(Boolean).join('\n')),
         h('td', null, r.some((x) => /施工|驗收|複驗/.test(x)) ? (it.vendor || it.contact || '發包單位') : (it.designer || '設計')))))) : h('div', null, '目前沒有需要處理的項目。'),
     h('div', { class: 'sign' }, h('div', null, '製表'), h('div', null, '審核'), h('div', null, '核准')));
@@ -2124,16 +2177,46 @@ function openProject(p) {
 function openCreate() {
   PJ.mode = 'create'; PJ.p = null;
   $('pjTitle').textContent = '新增分店專案'; $('pjSub').textContent = '會從「範本」分頁複製一份，並加進總表';
-  const f = [
-    pjField('分頁名稱（例如：楊梅1月）', 'pjTab', ''),
-    pjField('專案名稱（要包含「XX店」，例如：502楊梅店改裝）', 'pj專案名稱', ''),
-    pjUnit(S.unit !== '全部' ? S.unit : ''),
+  $('pjSub').textContent = '選店名就好，分頁名稱會自動取（例如 11512新莊）';
+  const u = pjUnit(S.unit !== '全部' ? S.unit : ''), sf = pjField('店名', 'pjStore', '', 'select');
+  const nw = h('div', { class: 'two', id: 'pjNewStore', style: 'display:none' }, pjField('店號（例如 1006）', 'pjStoreNo', '').box, pjField('店名（例如 新莊）', 'pjStoreName', '').box);
+  const nmF = pjField('專案名稱（選店後會自動帶「店號＋店名店」，接著打內容）', 'pj專案名稱', '');
+  const f = [u, sf, nmF,
     pjField('給檔期限', 'pj給檔期限', '', 'date'),
     pjField('進場施工日', 'pj進場施工日', '', 'date'),
     pjField('開幕／完工日', 'pj完工日', '', 'date'),
     pjField('專案狀態（補登舊案請選「結案」）', 'pj狀態', '', 'select')];
   const st = f[6].el; (S.data.options['專案狀態'] || ['進行中', '完工後改善', '結案']).forEach((v) => st.append(h('option', { value: v }, v))); st.value = '進行中';
-  $('pjBody').replaceChildren(h('div', { class: 'grp i' }, f.map((x) => x.box)));
+  const preview = h('div', { class: 'pj-tip' });
+  let prefix = '';
+  const curStore = () => {
+    const v = sf.el.value;
+    if (v === '__new') return { name: $('pjStoreName').value.trim().replace(/店$/, ''), no: $('pjStoreNo').value.trim() };
+    if (!v) return null;
+    const [name, no] = v.split('|'); return { name, no };
+  };
+  const refresh = () => {
+    const x = curStore();
+    nw.style.display = sf.el.value === '__new' ? '' : 'none';
+    const nmEl = nmF.el, pre = x && x.name ? (x.no || '') + x.name + '店' : '';
+    if (pre !== prefix && (!nmEl.value.trim() || nmEl.value === prefix || nmEl.value.startsWith(prefix) && prefix)) nmEl.value = pre + nmEl.value.slice(nmEl.value.startsWith(prefix) ? prefix.length : 0);
+    prefix = pre;
+    const fd = $('pj完工日').value, t = fd ? new Date(fd + 'T00:00') : new Date();
+    const base = x && x.name ? (t.getFullYear() - 1911) + String(t.getMonth() + 1).padStart(2, '0') + x.name : '';
+    const n = base ? S.data.projects.filter((p) => p.tab === base || p.tab.startsWith(base + '-')).length : 0;
+    preview.textContent = base ? '分頁名稱會自動取：' + base + (n ? '-' + (n + 1) : '') + (n ? '（這個月這家店已經有 ' + n + ' 個）' : '') : '';
+  };
+  const fill = () => {
+    const unit = u.el.value, cur = sf.el.value;
+    const L = (S.data.stores || []).filter((x) => !unit || !x.unit || x.unit === unit);
+    sf.el.replaceChildren(new Option(unit ? '請選擇店名' : '請先選事業單位', ''), ...L.map((x) => new Option((x.no ? x.no + ' ' : '') + x.name, x.name + '|' + (x.no || ''))), new Option('＋ 新增店名…', '__new'));
+    sf.el.value = [...sf.el.options].some((o) => o.value === cur) ? cur : '';
+    refresh();
+  };
+  u.el.addEventListener('change', fill); sf.el.addEventListener('change', refresh);
+  nw.addEventListener('input', refresh); $('pjBody').addEventListener('change', (e) => { if (e.target.id === 'pj完工日') refresh(); });
+  $('pjBody').replaceChildren(h('div', { class: 'grp i' }, u.box, sf.box, nw, preview, f.slice(2).map((x) => x.box)));
+  fill();
   $('pjGo').textContent = '建立'; $('pjGo').disabled = false; $('pjDel').style.display = 'none';
   $('pjMask').classList.add('on');
 }
@@ -2161,20 +2244,27 @@ $('pjGo').onclick = async () => {
   const btn = $('pjGo'); const now = readPJ();
   try {
     if (PJ.mode === 'create') {
-      const tab = $('pjTab').value.trim();
-      if (!tab) { toast('請填分頁名稱'); return; }
-      if (!/[^0-9\s]{2}店/.test(now['專案名稱'])) { toast('專案名稱要包含「XX店」'); return; }
       if (!now['主辦單位']) { toast('請選事業單位'); return; }
+      const sv = $('pjStore').value, isNew = sv === '__new';
+      const store = isNew ? $('pjStoreName').value.trim().replace(/店$/, '') : sv.split('|')[0];
+      const storeNo = isNew ? $('pjStoreNo').value.trim() : (sv.split('|')[1] || '');
+      if (!store) { toast(isNew ? '請填新的店名' : '請選店名'); return; }
+      if (!/[^0-9\s]{2}店/.test(now['專案名稱'])) { toast('專案名稱要包含「XX店」'); return; }
+      const before = new Set(S.data.projects.map((x) => x.tab));
+      let tab = '';
       btn.disabled = true; btn.textContent = '建立中…';
       const slow = setTimeout(() => { btn.textContent = 'Google 回應比較慢，請稍候…'; }, 15000);
       try {
         // 最多等 60 秒；沒回應或出錯時，先看看試算表裡是不是其實已經建好了
-        await Promise.race([post0({ action: 'create', tab, fields: now }), new Promise((_, rej) => setTimeout(() => rej(new Error('Google 沒有回應，請稍後再試')), 60000))]);
+        const j = await Promise.race([post0({ action: 'create', auto: true, store, storeNo, fields: now }), new Promise((_, rej) => setTimeout(() => rej(new Error('Google 沒有回應，請稍後再試')), 60000))]);
+        tab = j.project.tab;
       } catch (err) {
         const j = await fetch(API, { cache: 'no-store' }).then((r) => r.json()).catch(() => null);
-        if (!(j && j.ok && j.data.projects.some((x) => x.tab === tab))) throw err;
+        const hit = j && j.ok && j.data.projects.find((x) => !before.has(x.tab) && x.name === now['專案名稱']);
+        if (!hit) throw err;
+        tab = hit.tab;
       } finally { clearTimeout(slow); }
-      $('pjMask').classList.remove('on'); toast('已建立「' + tab + '」'); S.tab = tab; S.unit = now['主辦單位'] || S.unit; localStorage.setItem('km_tab', tab); localStorage.setItem('km_unit', S.unit); load(true);
+      $('pjMask').classList.remove('on'); toast('已建立「' + now['專案名稱'] + '」（分頁：' + tab + '）'); S.tab = tab; S.unit = now['主辦單位'] || S.unit; localStorage.setItem('km_tab', tab); localStorage.setItem('km_unit', S.unit); load(true);
     } else {
       const fields = {}; for (const k in now) if (now[k] !== PJ.orig[k]) fields[k] = now[k];
       const contacts = [...document.querySelectorAll('#pjBody input[data-cell]')].filter((el) => el.value.trim() !== el.dataset.orig).map((el) => ({ cell: el.dataset.cell, who: el.value.trim() }));
