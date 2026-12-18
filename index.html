@@ -2166,7 +2166,14 @@ $('pjGo').onclick = async () => {
       if (!/[^0-9\s]{2}店/.test(now['專案名稱'])) { toast('專案名稱要包含「XX店」'); return; }
       if (!now['主辦單位']) { toast('請選事業單位'); return; }
       btn.disabled = true; btn.textContent = '建立中…';
-      await post({ action: 'create', tab, fields: now });
+      const slow = setTimeout(() => { btn.textContent = 'Google 回應比較慢，請稍候…'; }, 15000);
+      try {
+        // 最多等 60 秒；沒回應或出錯時，先看看試算表裡是不是其實已經建好了
+        await Promise.race([post0({ action: 'create', tab, fields: now }), new Promise((_, rej) => setTimeout(() => rej(new Error('Google 沒有回應，請稍後再試')), 60000))]);
+      } catch (err) {
+        const j = await fetch(API, { cache: 'no-store' }).then((r) => r.json()).catch(() => null);
+        if (!(j && j.ok && j.data.projects.some((x) => x.tab === tab))) throw err;
+      } finally { clearTimeout(slow); }
       $('pjMask').classList.remove('on'); toast('已建立「' + tab + '」'); S.tab = tab; S.unit = now['主辦單位'] || S.unit; localStorage.setItem('km_tab', tab); localStorage.setItem('km_unit', S.unit); load(true);
     } else {
       const fields = {}; for (const k in now) if (now[k] !== PJ.orig[k]) fields[k] = now[k];
