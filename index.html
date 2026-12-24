@@ -790,6 +790,7 @@ body.admin{--tabbg:#FFF6D6}
 .tab.done{opacity:.6}
 .tab.on .tab-n{opacity:.6}
 .tab-sep{align-self:center;margin-bottom:4px}
+.wk-link{display:inline-flex;align-items:center;justify-content:center;color:#fff;text-decoration:none}
 </style>
 </head>
 <body>
@@ -797,6 +798,7 @@ body.admin{--tabbg:#FFF6D6}
 <header class="top">
   <div class="top-row">
     <h1>執行長室｜設計專案管理表<small><span id="updated">讀取中…</span><span id="online" class="online" hidden></span></small></h1>
+    <a class="icon-btn wk-link" href="https://trackdelightt-coder.github.io/DesignRW/weekly.html" target="_blank" rel="noopener" title="設計專案週報（可從這裡自動帶入）" aria-label="設計專案週報"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></a>
     <button class="icon-btn" id="adminBtn" aria-label="管理模式" title="管理模式"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     <button class="icon-btn bell" id="bell" aria-label="更新通知" title="更新通知"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b class="bdg" id="bdg" hidden></b></button>
     <button class="icon-btn" id="reload" aria-label="重新整理">⟳</button>
